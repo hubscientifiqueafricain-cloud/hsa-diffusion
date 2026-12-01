@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace organisation HSA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#140701}
+a{color:var(--ort)}a:hover{color:#ffe27a}
+.hsa{--nuit:#140701;--brun:#230e02;--or:#ffcc00;--or2:#ffb347;--texte:#f6eee3;--doux:#d4c1ab;--faible:#ad977f;--verre:rgba(255,255,255,.055);--verre2:rgba(255,255,255,.10);--bord:rgba(255,255,255,.13);--ok:#4ade80;--info:#8ccaff;--ort:#ffcc00;--grille:rgba(255,255,255,.12);--vide:rgba(255,255,255,.07);--piste:rgba(255,255,255,.08);--fond-side:rgba(10,4,0,.55);--fond-top:rgba(20,7,1,.6);--fond-pop:#241003;--champ:rgba(0,0,0,.28);--ombre:0 14px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07);
+font-family:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif;color:var(--texte);line-height:1.5;min-height:100vh;
+background:radial-gradient(120% 60% at 60% 0%,#371806 0%,#1c0a02 55%,#120601 100%);display:flex;align-items:stretch;position:relative;overflow-x:hidden}
+.hsa *{box-sizing:border-box}
+.hsa.clair{--texte:#23140a;--doux:#5a4433;--faible:#6f5a48;--verre:rgba(255,255,255,.62);--verre2:rgba(255,255,255,.75);--bord:rgba(255,255,255,.85);--ok:#15803d;--info:#1d5f9e;--ort:#8a5600;--grille:rgba(60,35,10,.12);--vide:rgba(60,35,10,.07);--piste:rgba(60,35,10,.09);--champ:rgba(255,255,255,.7);--ombre:0 10px 34px rgba(60,35,10,.09),inset 0 1px 0 rgba(255,255,255,.9);
+background:#1a0a02;color-scheme:light}
+.hsa.clair .main{background:radial-gradient(38% 30% at 12% 6%,rgba(255,204,0,.30),transparent 70%),radial-gradient(34% 30% at 92% 14%,rgba(255,150,90,.22),transparent 70%),radial-gradient(40% 36% at 78% 72%,rgba(140,202,255,.26),transparent 70%),radial-gradient(36% 30% at 20% 88%,rgba(255,214,140,.28),transparent 70%),#fbfaf8}
+.hsa.clair .side,.hsa.clair .top{--texte:#fbf4ea;--doux:#e0cdb7;--faible:#b9a28a;--verre:rgba(255,255,255,.07);--verre2:rgba(255,255,255,.12);--bord:rgba(255,255,255,.14);--ort:#ffcc00;--champ:rgba(0,0,0,.3);--fond-pop:#241003;color:var(--texte)}
+.hsa.clair .side{background:linear-gradient(180deg,#2a1204,#170801)}
+.hsa.clair .top{background:linear-gradient(90deg,#2a1204,#1d0b02);border-bottom-color:rgba(255,255,255,.08)}
+.hsa.clair .carte{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.85)}
+.hsa.clair .carte .carte,.hsa.clair .niv,.hsa.clair .etape,.hsa.clair .bdg{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9)}
+.hsa.clair .bdg{border-color:rgba(60,35,10,.15)}
+.hsa.clair .ligne,.hsa.clair .toggle,.hsa.clair .table td,.hsa.clair .table th{border-color:rgba(60,35,10,.1)}
+.hsa.clair .main .champ input,.hsa.clair .main .champ select,.hsa.clair .main .champ textarea,.hsa.clair .onglets,.hsa.clair .copie,.hsa.clair .chip{border-color:rgba(60,35,10,.12)}
+.hsa.clair .vig{background:rgba(255,204,0,.16);color:#8a5600}
+.hsa.clair h1 em{color:var(--ort)}
+.hsa.clair .p-ok{background:rgba(22,163,74,.12);color:#15803d}
+.hsa.clair .p-in,.hsa.clair .demo{background:rgba(29,95,158,.1);color:#1d5f9e;border-color:rgba(29,95,158,.25)}
+.hsa.clair .carte.score,.hsa.clair .carte.chaud{background:linear-gradient(135deg,rgba(255,224,130,.55),rgba(255,255,255,.6) 65%)!important;border-color:rgba(255,255,255,.9)!important}
+.hsa.clair .lanceur,.hsa.clair .modale{border-color:rgba(255,204,0,.3);box-shadow:0 24px 60px rgba(30,15,0,.35)}
+.hsa.clair .modale{--champ:rgba(0,0,0,.3);--grille:rgba(255,255,255,.14);--texte:#fbf4ea;--doux:#e0cdb7;--faible:#b9a28a;--verre:rgba(255,255,255,.07);--verre2:rgba(255,255,255,.12);--bord:rgba(255,255,255,.14);--ort:#ffcc00;color:var(--texte)}
+.hsa.clair .voile{background:rgba(20,8,0,.45)}
+.hsa.clair .demo-sw{background:rgba(255,255,255,.05)}
+.hsa.clair .main .btn-v{background:#fff;border:1px solid rgba(60,35,10,.16);box-shadow:0 2px 8px rgba(60,35,10,.06)}
+.hsa.clair .main .btn-v:hover{border-color:rgba(205,147,5,.6)}
+
+.hsa h1,.hsa h2,.hsa h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;margin:0;line-height:1.15}
+.hsa p{margin:0}
+.side{width:252px;flex:none;background:var(--fond-side);border-right:1px solid var(--bord);padding:18px 14px 24px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.logo-m{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--brun);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif}
+.logo b{font:800 17px "Bricolage Grotesque",sans-serif;display:block;line-height:1.1}
+.logo span{font-size:12px;color:var(--faible)}
+.groupe{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--faible);font-weight:700;padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:var(--doux);font:600 14px "Plus Jakarta Sans",sans-serif;padding:10px 10px;border-radius:12px;cursor:pointer;text-align:left;min-height:42px}
+.nav:hover{background:var(--verre);color:var(--texte)}
+.nav.actif{background:rgba(255,204,0,.13);color:var(--ort);box-shadow:inset 0 0 0 1px rgba(255,204,0,.28)}
+.nav svg{width:19px;height:19px;flex:none}
+.nav .pastille{margin-left:auto;font-size:11px;font-weight:700;background:var(--or);color:var(--brun);border-radius:999px;padding:1px 7px}
+.demo-sw{margin-top:18px;padding:12px;border-radius:14px;background:var(--verre);border:1px dashed var(--bord);font-size:12px;color:var(--doux)}
+.demo-sw .sw{display:flex;gap:4px;margin-top:8px;background:var(--champ);border-radius:999px;padding:3px}
+.demo-sw button{flex:1;border:0;border-radius:999px;padding:6px 4px;font:700 12px "Plus Jakarta Sans",sans-serif;cursor:pointer;background:transparent;color:var(--doux);min-height:32px}
+.demo-sw button.on{background:var(--or);color:var(--brun)}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 28px;border-bottom:1px solid var(--bord);background:var(--fond-top);position:relative;z-index:20;flex-wrap:wrap}
+.top .titre{flex:1;min-width:0}
+.top .titre small{display:block;font-size:12px;color:var(--faible)}
+.top .titre b{font:800 20px "Bricolage Grotesque",sans-serif;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:13px;border:1px solid var(--bord);background:var(--verre);color:var(--texte);display:grid;place-items:center;cursor:pointer;flex:none;text-decoration:none;position:relative}
+.ib:hover{background:var(--verre2);color:var(--ort)}
+.ib.on{background:var(--or);color:var(--brun);border-color:var(--or)}
+.ib svg{width:20px;height:20px}
+.burger{display:none}
+.creer{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;font:700 14px "Plus Jakarta Sans",sans-serif;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--brun);box-shadow:0 8px 24px rgba(255,204,0,.25)}
+.creer:hover{filter:brightness(1.06)}
+.creer.verrou{background:var(--verre2);color:var(--doux);box-shadow:none;border:1px solid var(--bord)}
+.creer svg{width:18px;height:18px}
+.creer .cpt{font-size:11px;background:rgba(35,14,2,.18);border-radius:999px;padding:2px 7px}
+.avatar{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 200deg,#fff3b0,var(--or),#c8742a,var(--or),#fff3b0);color:var(--brun);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;flex:none}
+.lanceur{position:absolute;right:28px;top:68px;width:400px;max-width:calc(100vw - 32px);background:var(--fond-pop);border:1px solid rgba(255,204,0,.3);border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:40}
+.lanceur h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--faible);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;margin:6px 4px 8px}
+.tuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tuile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;text-decoration:none;color:var(--texte);font-size:12px;font-weight:600}
+.tuile{background:none;border:0;cursor:pointer;font-family:inherit}
+.tuile:hover{background:var(--verre2);color:var(--ort)}
+.tuile i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--verre2);border:1px solid var(--bord);color:var(--ort)}
+.tuile svg{width:20px;height:20px}
+.contenu{padding:24px 28px 48px;display:grid;gap:18px;max-width:1180px;width:100%}
+.carte{background:var(--verre);border:1px solid var(--bord);border-radius:20px;padding:20px;min-width:0;box-shadow:var(--ombre)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faible);font-weight:700}
+.doux{color:var(--doux)}.faible{color:var(--faible)}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tete h2{font-size:19px}
+.demo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--info);background:rgba(140,202,255,.1);border:1px solid rgba(140,202,255,.3);padding:4px 10px;border-radius:999px}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.g2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kpi .val{font:800 28px "Bricolage Grotesque",sans-serif;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .tend{font-size:12px;font-weight:700;color:var(--ok)}
+.kpi .tend.neutre{color:var(--doux)}
+.hero h1{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--or)}
+.onglets{display:inline-flex;background:var(--champ);border:1px solid var(--bord);border-radius:999px;padding:3px;gap:2px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.onglets button{flex:none;white-space:nowrap}
+.onglets button{border:0;background:transparent;color:var(--doux);font:600 13px "Plus Jakarta Sans",sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.onglets button.on{background:var(--or);color:var(--brun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 14px "Plus Jakarta Sans",sans-serif;padding:11px 18px;border-radius:999px;text-decoration:none;min-height:44px}
+.btn-or{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--brun)}
+.btn-or:hover{color:var(--brun);filter:brightness(1.06)}
+.btn-v{background:var(--verre2);color:var(--texte);border:1px solid var(--bord)}
+.btn-v:hover{color:var(--ort)}
+.ligne{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--bord)}
+.ligne:first-child{border-top:0}
+.ligne .t{font-weight:600;font-size:14px}
+.ligne .m{font-size:12px;color:var(--faible)}
+.vig{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--verre2);color:var(--ort);font:800 14px "Bricolage Grotesque",sans-serif}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p-ok{background:rgba(74,222,128,.14);color:#86efac}.p-at{background:rgba(255,204,0,.14);color:var(--ort)}.p-in{background:rgba(140,202,255,.14);color:var(--info)}
+.barre{height:8px;border-radius:999px;background:var(--piste);overflow:hidden}
+.barre i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--or2),var(--or))}
+.rang{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px}
+.rang.moi{background:rgba(255,204,0,.12);box-shadow:inset 0 0 0 1px rgba(255,204,0,.35)}
+.rang .n{font:800 15px "Bricolage Grotesque",sans-serif;color:var(--faible);text-align:center}
+.rang .n.podium{color:var(--ort)}
+.champ{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--doux)}
+.champ input,.champ select,.champ textarea{width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--bord);background:var(--champ);color:var(--texte);font:15px "Plus Jakarta Sans",sans-serif}
+.champ textarea{min-height:90px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--verre2);border:1px solid var(--bord);color:var(--doux)}
+.chip.or{color:var(--ort);border-color:rgba(255,204,0,.35)}
+.niveaux{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.niv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 6px;border-radius:14px;background:var(--champ);border:1px solid var(--bord);opacity:.6}
+.niv i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px "Bricolage Grotesque",sans-serif;font-style:normal;background:var(--verre2);color:var(--faible)}
+.niv b{font-size:13px;line-height:1.2}.niv span{font-size:11px;color:var(--faible)}
+.niv.fait{opacity:1}.niv.fait i{background:var(--or);color:var(--brun)}
+.niv.actuel{opacity:1;border-color:var(--or);box-shadow:0 0 0 2px rgba(255,204,0,.3)}.niv.actuel i{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--brun)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bdg{padding:10px 12px;border-radius:14px;border:1px dashed var(--bord);opacity:.65}
+.bdg b{display:block;font-size:14px}.bdg span{font-size:12px;color:var(--faible)}
+.bdg.ok{opacity:1;border-style:solid;border-color:rgba(255,204,0,.45);background:rgba(255,204,0,.08)}.bdg.ok b{color:var(--ort)}
+.etapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.etape{padding:14px;border-radius:14px;background:var(--champ);border:1px solid var(--bord);display:flex;flex-direction:column;gap:4px}
+.etape i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px "Bricolage Grotesque",sans-serif;font-style:normal;background:var(--or);color:var(--brun)}
+.etape b{font-size:14px}.etape span{font-size:12px;color:var(--doux)}
+.vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vgn{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--texte);background:var(--verre);border:1px solid var(--bord);box-shadow:var(--ombre);transition:transform .15s}
+.vgn:hover{transform:translateY(-3px);color:var(--texte)}
+.vgn .img{height:118px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}
+.vgn .img b{font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.vgn .img .plat{position:absolute;top:10px;left:10px;max-width:calc(100% - 110px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);color:#23140a;border-radius:999px;padding:3px 9px}
+.vgn .img .typ{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#23140a;color:#ffcc00}
+.vgn .img .typ.fel{background:#1d5f9e;color:#fff}
+.vgn .corps{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vgn .corps p.t{font-weight:700;font-size:15px;line-height:1.3}
+.vgn .corps p.m{font-size:12px;color:var(--faible);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vgn .pied{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.cartes-off{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.off{border-radius:18px;overflow:hidden;background:var(--verre);border:1px solid var(--bord);box-shadow:var(--ombre);display:flex;flex-direction:column}
+.off .img{height:96px;display:flex;align-items:flex-end;padding:12px;color:#fff;font:800 18px "Bricolage Grotesque",sans-serif}
+.off .corps{padding:14px;display:grid;gap:6px}
+.off .prix{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--ort)}
+.off .stats{display:flex;gap:14px;font-size:12px;color:var(--faible)}
+.off .stats b{color:var(--texte);font-size:14px}
+.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.etp{position:relative;padding:14px;border-radius:14px;background:var(--champ);border:1px solid var(--bord)}
+.etp b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}
+.etp span{font-size:12px;color:var(--doux)}
+.etp i{display:block;height:4px;border-radius:999px;margin-top:10px;background:linear-gradient(90deg,var(--or2),var(--or))}
+.barres2{display:flex;align-items:flex-end;gap:10px;height:170px;border-bottom:1px solid var(--grille)}
+.barres2 .m{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;height:100%}
+.barres2 .m i{display:block;width:40%;max-width:18px;border-radius:6px 6px 2px 2px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.part{padding:14px;border-radius:16px;background:var(--champ);border:1px solid var(--bord);display:grid;gap:8px}
+.lien-t{color:var(--texte);text-decoration:none;font-weight:600;font-size:14px}
+.lien-t:hover{color:var(--ort);text-decoration:underline}
+.btn-p{min-height:36px;padding:6px 14px;font-size:13px}
+.modale.large{width:600px}
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.gen .formf{display:grid;gap:12px}
+.gen .formf input,.gen .formf textarea,.gen .formf select{width:100%}
+.chiffres3{display:grid;gap:10px}.chiffres3>div{grid-template-columns:110px minmax(0,1fr)!important;align-items:end}
+.apercu-zone{position:sticky;top:90px;display:grid;gap:12px}
+.fiche{--f1:#ffcc00;--f2:#ff9f43;--fbg:#1c0a02;--ftx:#fbf4ea;--fdoux:#e0cdb7;border-radius:20px;overflow:hidden;background:var(--fbg);color:var(--ftx);box-shadow:0 18px 50px rgba(30,15,0,.3);display:flex;flex-direction:column;margin:0 auto;width:100%}
+.fiche.f-carre{aspect-ratio:1/1;max-width:520px}.fiche.f-portrait{aspect-ratio:4/5;max-width:470px}.fiche.f-story{aspect-ratio:9/16;max-width:330px}
+.fiche.t-nuit{--f1:#8ccaff;--f2:#a78bfa;--fbg:#0b1a33}.fiche.t-vert{--f1:#4ade80;--f2:#a3e635;--fbg:#062a1c}.fiche.t-clair{--f1:#c2410c;--f2:#d97706;--fbg:#fffaf2;--ftx:#2a1606;--fdoux:#6b4a2f}
+.fiche .fh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(90deg,var(--f1),var(--f2));color:#1c0a02;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.fiche .fh b{font:800 15px "Bricolage Grotesque",sans-serif;letter-spacing:0;text-transform:none}
+.fiche .fc{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;min-height:0}
+.fiche h3{font:800 clamp(17px,2.1vw,24px) "Bricolage Grotesque",sans-serif;line-height:1.12;margin:0;color:var(--ftx)}
+.fiche .bloc{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:var(--fdoux)}
+.fiche .bloc i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--f1) 20%,transparent);color:var(--f1);font-style:normal;font-size:13px}
+.fiche .bloc b{color:var(--ftx);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.fiche .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fiche .kpis div{border-radius:12px;padding:8px;background:color-mix(in srgb,var(--f1) 12%,transparent);border:1px solid color-mix(in srgb,var(--f1) 35%,transparent)}
+.fiche .kpis strong{display:block;font:800 clamp(16px,2vw,22px) "Bricolage Grotesque",sans-serif;color:var(--f1);line-height:1.05}
+.fiche .kpis .lb{font-size:10.5px;color:var(--fdoux);line-height:1.25;display:block;margin-top:2px}
+.fiche .kpis em{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--ftx) 15%,transparent);margin-top:6px;overflow:hidden}
+.fiche .kpis em u{display:block;height:100%;background:var(--f1);text-decoration:none}
+.fiche .ff{display:flex;gap:10px;align-items:center;padding:10px 18px;border-top:1px solid color-mix(in srgb,var(--ftx) 14%,transparent);font-size:11px;color:var(--fdoux)}
+.fiche .ff .qr{width:38px;height:38px;flex:none;border-radius:6px;background:repeating-conic-gradient(var(--ftx) 0 25%,transparent 0 50%) 0 0/9px 9px;opacity:.85}
+.fiche.f-story .kpis{grid-template-columns:1fr}
+.formats{display:flex;gap:6px;flex-wrap:wrap}
+.formats button{border:1px solid var(--bord);background:var(--verre2);color:var(--texte);border-radius:999px;padding:6px 12px;font:600 12px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.formats button.on{background:var(--or);color:var(--brun);border-color:transparent}
+
+.fx{--c1:#e0a100;--c2:#16a34a;--c3:#ea580c;--c4:#1d5f9e;--fond:#fbf6ee;--carte:#ffffff;--tx:#2a1606;--doux2:#5f4630;--bordf:rgba(60,35,10,.12);--c1t:rgba(224,161,0,.12);width:100%;max-width:620px;margin:0 auto;background:var(--fond);color:var(--tx);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(30,15,0,.28);font-family:"Plus Jakarta Sans",sans-serif}
+.fx.sombre{--fond:#170902;--carte:rgba(255,255,255,.06);--tx:#fbf4ea;--doux2:#d9c6ae;--bordf:rgba(255,255,255,.12);--c1:#ffcc00;--c1t:rgba(255,204,0,.14)}
+.fx *{box-sizing:border-box}
+.fx p{margin:0}
+.fx .x-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:linear-gradient(120deg,#1c0a02,#3a1a06 70%,#5a2a08)}
+.fx .x-top img{height:30px;width:auto;display:block}
+.fx .x-top span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1c0a02;background:#ffcc00;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.fx .x-hero{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:center;padding:18px 20px 14px}
+.fx .x-dom{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c1);margin-bottom:6px}
+.fx h3{font:800 25px/1.08 "Bricolage Grotesque",sans-serif;margin:0;color:var(--tx)}
+.fx .x-sous{font-size:13px;line-height:1.4;color:var(--doux2);margin-top:8px;font-style:italic}
+.fx .x-trait{height:4px;width:120px;border-radius:9px;background:linear-gradient(90deg,#ffcc00,#ff9f43);margin-top:10px}
+.fx .x-badge{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ffe27a,#ffcc00 55%,#e0a100);box-shadow:0 8px 22px rgba(224,161,0,.35)}
+.fx .x-badge svg{width:46px;height:46px;color:#1c0a02}
+.fx .x-grille{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.fx .x-c{background:var(--carte);border:1px solid var(--bordf);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fx .x-h{display:flex;align-items:center;gap:8px;font:800 14px "Bricolage Grotesque",sans-serif;color:var(--tx)}
+.fx .x-n{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font:800 12px "Plus Jakarta Sans",sans-serif}
+.fx .x-t{font-size:11.5px;line-height:1.45;color:var(--doux2)}
+.fx .x-stat{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border-radius:10px;background:var(--c1t)}
+.fx .x-stat b{font:800 22px "Bricolage Grotesque",sans-serif;color:var(--c1);line-height:1;white-space:nowrap}
+.fx .x-stat .sl{font-size:10.5px;line-height:1.3;color:var(--doux2)}
+.fx .x-ligne{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.4;color:var(--doux2)}
+.fx .x-ligne i{flex:none;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:#fff;margin-top:1px}
+.fx .x-ligne strong{color:var(--tx)}
+.fx .x-encadre{border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.4;color:var(--tx);background:rgba(234,88,12,.1);border:1px solid rgba(234,88,12,.35)}
+.fx .x-bloc{margin:10px 14px 0}
+.fx .x-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fx .x-app{border-radius:12px;padding:10px 8px;text-align:center;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.28)}
+.fx .x-app .ic{height:30px;display:flex;justify-content:center;align-items:center;margin-bottom:4px}
+.fx .x-app b{display:block;font:800 12px "Bricolage Grotesque",sans-serif;color:var(--tx)}
+.fx .x-app .ax{display:block;font-size:10.5px;line-height:1.35;color:var(--doux2);margin-top:3px}
+.fx .x-bens{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.fx .x-odd{display:flex;gap:12px;align-items:center}.fx .x-odd .ic{display:flex;gap:6px;flex:none}.fx .x-odd img{width:54px;height:54px;border-radius:4px;display:block}
+.fx .x-res{margin:12px 14px 0;border-radius:14px;padding:14px 16px;background:linear-gradient(120deg,#1c0a02,#3a1a06);color:#fbf4ea;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.fx .x-res p.r{font-size:12px;line-height:1.5;color:#efe1cf}
+.fx .x-res b.rt{display:block;font:800 15px "Bricolage Grotesque",sans-serif;color:#ffcc00;margin-bottom:4px}
+.fx .x-slogan{max-width:200px;transform:rotate(-3deg);background:#ffcc00;color:#1c0a02;border-radius:10px;padding:8px 10px;font:800 12.5px/1.25 "Bricolage Grotesque",sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.fx .x-pied{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;padding:12px 16px;margin-top:12px;border-top:1px solid var(--bordf);font-size:10.5px;line-height:1.35;color:var(--doux2)}
+.fx .x-pied strong{display:block;color:var(--tx);font-size:11px}
+.fx .x-qr{width:52px;height:52px;border-radius:6px;background:#fff;padding:4px}
+.fx .x-qr canvas,.fx .x-qr img{display:block;width:100%!important;height:100%!important}
+.fx .x-sign{text-align:center;font-size:10px;padding:0 16px 12px;color:var(--doux2)}
+@media (max-width:520px){.fx h3{font-size:20px}.fx .x-hero{grid-template-columns:minmax(0,1fr) 64px}.fx .x-badge{width:64px;height:64px}.fx .x-badge svg{width:32px;height:32px}.fx .x-grille,.fx .x-bens{grid-template-columns:1fr}.fx .x-res{grid-template-columns:1fr}.fx .x-pied{grid-template-columns:1fr}.fx .x-top{flex-wrap:wrap}.fx .x-top span{font-size:9px;white-space:normal}.fx .x-apps{grid-template-columns:1fr}}
+@media (max-width:1000px){.gen{grid-template-columns:1fr}.apercu-zone{position:static}}
+.bandeau{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:rgba(255,204,0,.12);border:1px solid rgba(255,204,0,.45)}
+.bandeau p{flex:1;min-width:220px;font-size:14px}
+.vgn .dates{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--doux);background:var(--champ);border-radius:10px;padding:6px 8px}
+.vgn .dates svg{width:14px;height:14px;flex:none;color:var(--ort)}
+.affs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.aff{padding:16px;border-radius:18px;background:var(--verre);border:1px solid var(--bord);box-shadow:var(--ombre);display:flex;flex-direction:column;gap:8px}
+.aff .alogo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque",sans-serif;flex:none}
+.aff .hsa-c{display:none;font-size:12px;color:var(--faible);border-top:1px dashed var(--bord);padding-top:8px;margin-top:auto}
+.part .tt{background:none;border:0;padding:0;color:var(--texte);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.part .tt:hover{color:var(--ort);text-decoration:underline}
+.fil{display:grid;gap:8px;margin:14px 0;max-height:300px;overflow:auto;padding-right:4px}
+.bulle{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+.bulle small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.bulle.eux{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);justify-self:start;border-bottom-left-radius:4px}
+.bulle.moi{background:rgba(255,204,0,.16);border:1px solid rgba(255,204,0,.35);justify-self:end;border-bottom-right-radius:4px}
+.grille-amb{width:100%;border-collapse:collapse;font-size:14px}
+.grille-amb th,.grille-amb td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--grille)}
+.grille-amb th{font-size:12px;color:var(--faible);text-transform:uppercase;letter-spacing:.06em}
+.grille-amb td.num{font-weight:800;color:var(--ort);white-space:nowrap}
+.abo-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:6px}
+.formf{display:grid;gap:12px;max-height:min(62vh,560px);overflow-y:auto;padding-right:4px;margin:14px 0}
+.heat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.heat i{display:block;aspect-ratio:1;border-radius:4px}
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;border:0;padding:0;cursor:pointer}
+.modale{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;max-width:calc(100vw - 32px);background:var(--fond-pop);border:1px solid rgba(255,204,0,.35);border-radius:22px;padding:24px;z-index:60;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.types button{border:1px solid var(--bord);background:var(--verre);color:var(--texte);border-radius:14px;padding:12px;font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:left;min-height:48px}
+.types button.on{border-color:var(--or);background:rgba(255,204,0,.12);color:var(--ort)}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--bord)}
+.toggle>button{width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;position:relative;background:var(--grille);flex:none}
+.toggle>button.on{background:var(--or)}
+.toggle>button span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle>button.on span{left:25px}
+.table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.table th{text-align:left;font-size:12px;color:var(--faible);font-weight:700;padding:8px;border-bottom:1px solid var(--bord)}
+.table td{padding:10px 8px;border-bottom:1px solid var(--bord)}
+.defile{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+.copie{display:flex;gap:8px;align-items:center;background:var(--champ);border:1px solid var(--bord);border-radius:14px;padding:6px 6px 6px 14px}
+.copie code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--doux)}
+@media (max-width:1100px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.etapes{grid-template-columns:repeat(2,minmax(0,1fr))}.niveaux{grid-template-columns:repeat(3,minmax(0,1fr))}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+@media (max-width:860px){
+.side{position:fixed;left:0;top:0;bottom:0;z-index:50;transform:translateX(-105%);transition:transform .2s;overflow-y:auto;background:var(--fond-pop)}
+.side.ouvert{transform:none}
+.theme-lib{display:none}
+.burger{display:grid}
+.top{padding:12px 16px}
+.top .titre b{font-size:17px}
+.creer .lib,.creer .cpt{display:none}
+.creer{width:44px;padding:0;justify-content:center}
+.lanceur{right:16px;top:64px}
+.contenu{padding:18px 16px 40px}
+.k3,.g2e,.badges,.etapes{grid-template-columns:1fr}
+.score{grid-template-columns:1fr !important;justify-items:start}
+.avatar{display:none}
+}
+.tdiv{display:table;width:100%;border-collapse:collapse;font-size:14px}.tdiv .tc.num,.tdiv .th.num{white-space:nowrap;text-align:right}.tdiv .tr{display:table-row}.tdiv .tc{overflow-wrap:anywhere}.tdiv .tc{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--bord)}.tdiv .th{font-size:12px;color:var(--faible);font-weight:700;padding:8px}.hsa.clair .tdiv .tc{border-color:rgba(60,35,10,.1)}@media (max-width:380px){.top{gap:6px;padding:10px 10px;flex-wrap:nowrap}.top .ib{width:38px;height:38px;border-radius:11px}.top a.ib,.top .ib[aria-label^="Passer en mode"]{display:none}.top .creer{width:38px;min-height:38px;height:38px}.top .titre small{font-size:11px}.top .titre b{font-size:15px}.contenu{padding:14px 10px 32px}}
+.toggle>div:first-child{flex:1;min-width:0}
+.lien-b{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;flex:1;min-width:0}.lien-b:hover{color:var(--ort);text-decoration:underline}
+.opp-c{display:block;text-decoration:none;color:var(--texte);transition:transform .15s}.opp-c:hover{transform:translateY(-2px);color:var(--texte)}
+.form-art{display:grid;gap:12px;margin-top:14px}.form-art .champ input,.form-art .champ textarea,.form-art .champ select{width:100%}
+.form-art textarea{min-height:96px}.art-sec{margin-top:10px;padding-top:14px;border-top:1px solid var(--grille);color:var(--ort)}
+.art-msg{font-size:14px;font-weight:600}.art-msg.err{color:#c0392b}.art-ok{font-size:12px;color:var(--faible);font-weight:500}
+.rech{display:grid;gap:10px;margin-top:16px}.rech input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bord);background:var(--champ);font:inherit;font-size:15px;color:var(--texte)}
+.niv-c{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.niv-c span{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--champ);color:var(--faible)}.niv-c span.on{background:var(--or);color:#23140a}
+@media (max-width:420px){.tuile{font-size:11px}.k4{grid-template-columns:1fr 1fr}.kpi .val{font-size:22px}}
+
+.nav[disabled]{cursor:default}
+.lien-t{color:var(--texte);text-decoration:none}.lien-t:hover{color:var(--ort)}
+.ligne .btn-p{flex:none}
+.form-art input[type=file]{padding:9px}
+.hsa.clair .rech input{border-color:rgba(60,35,10,.16)}
+.vgn .img{z-index:0}
+@media (max-width:600px){.ligne{flex-wrap:wrap}.ligne>div[style*="flex:1"]{flex-basis:calc(100% - 60px)!important}}
+</style></head>
+<body><div id="app"></div>
+<script>
+(function () {
+  var SITE = "https://www.hubscientifiqueafricain.com";
+  window.__LOGO = "data:image/png;base64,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";
+  window.__hsaGo = function (url) {
+    try { window.parent.postMessage({ action: "go", url: url }, "*"); } catch (e) {}
+    setTimeout(function () { try { window.top.location.href = url; } catch (e) {} }, 2500);
+  };
+  var attente = {}, num = 0;
+  window.__hsaRpc = function (fn, args) {
+    return new Promise(function (ok, ko) {
+      var id = "r" + (++num) + "_" + Date.now();
+      attente[id] = { ok: ok, ko: ko };
+      setTimeout(function () { if (attente[id]) { delete attente[id]; ko(new Error("Le site ne répond pas. Réessaie dans un instant.")); } }, 60000);
+      try { window.parent.postMessage({ action: "rpc", id: id, fn: fn, args: args }, "*"); } catch (e) { delete attente[id]; ko(e); }
+    });
+  };
+  window.addEventListener("message", function (e) {
+    var x = e.data; if (!x || x.type !== "rpc" || !attente[x.id]) return;
+    var a = attente[x.id]; delete attente[x.id];
+    if (x.ok) a.ok(x.r); else a.ko(new Error(x.err || "Erreur"));
+  });
+  window.__hsaClic = function () {
+    if (window.__hsaClicPose) return; window.__hsaClicPose = true;
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var h = a.getAttribute("href") || "";
+      if (/^https?:\/\/(www\.)?hubscientifiqueafricain\.com/i.test(h)) { e.preventDefault(); window.__hsaGo(h); }
+      else if (/^https?:/i.test(h)) { e.preventDefault(); window.open(h, "_blank", "noopener"); }
+    }, true);
+  };
+})();
+</script>
+<script>// Espace organisation HSA — application (vanilla JS), même design que Mon espace.
+// Données reçues de la page Wix : { type: 'organisation', ... } (voir backend/hsaOrganisation.web.js).
+(function () {
+  var SITE = 'https://www.hubscientifiqueafricain.com';
+  var D = null;               // données reçues
+  var S = { page: lirePage(), theme: lireTheme(), menu: false, lanceur: false, org: 0, form: null, msg: '', err: '', envoi: false, talents: null, tq: '', rev: null, filtre: 'tous' };
+  var F = {};                 // valeurs de formulaire en cours (non rendues à chaque frappe)
+  var IMG = {};               // images choisies (dataURL compressées)
+
+  function lirePage() { try { var m = /[?&#]onglet=([a-z]+)/.exec(window.location.href); if (m) return m[1]; } catch (e) {} return window.__ORG_PAGE || 'accueil'; }
+  function lireTheme() { try { return localStorage.getItem('hsa-theme-org') || 'clair'; } catch (e) { return 'clair'; } }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmt(n) { n = Math.round(n || 0); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function dateFr(d) { if (!d) return ''; var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function ini(t) { return String(t || 'HSA').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
+  function org() { return (D && D.orgs && D.orgs[S.org]) || null; }
+  function set(o) { for (var k in o) S[k] = o[k]; rendre(); }
+  function go(url) { if (window.__hsaGo) window.__hsaGo(url); else window.location.href = url; }
+  function rpc(fn, args) { return window.__hsaRpc ? window.__hsaRpc(fn, args) : Promise.reject(new Error('Indisponible en aperçu.')); }
+  function devis(s) { return SITE + '/devis?service=' + encodeURIComponent('Organisation · ' + s); }
+
+  // ---------- Icônes ----------
+  var I = {
+    accueil: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+    stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    presse: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+    page: 'M4 21V5l8-3v19M12 8h8v13M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01M2 21h20',
+    catalogue: 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',
+    actu: 'M5 12h14M12 5l7 7-7 7',
+    recherche: 'M9 3h6M10 3v6L4 19a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 19l-6-10V3',
+    emploi: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18',
+    candid: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
+    culture: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',
+    talents: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+    opp: 'M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1z',
+    event: 'M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+    campagne: 'M3 11l18-8-8 18-2-8z',
+    partenaire: 'M8 12l3 3 5-6M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',
+    abo: 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z',
+    equipe: 'M17 21v-2a4 4 0 0 0-3-3.9M7 21v-2a4 4 0 0 1 4-4h0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 3.1a4 4 0 0 1 0 7.8',
+    reglages: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+    idee: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
+    oeil: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    membre: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'
+  };
+  function svg(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"></path></svg>'; }
+
+  // ---------- Types de contenus (vitrine, recrutement, rayonnement) ----------
+  var TYPES = {
+    catalogue: { nom: 'Produits et services', un: 'un produit ou service', icone: 'catalogue', intro: 'Présente ce que ton organisation propose : solutions, équipements, formations, analyses, accompagnement. Comme sur une page entreprise LinkedIn, chaque élément a son lien.',
+      champs: [['titre', 'Nom du produit ou service', 'text', true], ['categorie', 'Catégorie', 'select', false, ['Solution technologique', 'Équipement', 'Formation', 'Analyse et laboratoire', 'Conseil et accompagnement', 'Financement', 'Autre']], ['description', 'Description (à qui ça sert, ce que ça change)', 'textarea', true], ['tarif', 'Tarif indicatif (facultatif)', 'text'], ['lien', 'Lien pour en savoir plus', 'url']] },
+    actualite: { nom: 'Actualités', un: 'une actualité', icone: 'actu', intro: 'Annonce une levée de fonds, un prix, un nouveau partenariat, un résultat de recherche. L’équipe HSA relit puis diffuse auprès de la communauté.',
+      champs: [['titre', 'Titre de l’actualité', 'text', true], ['texte', 'Texte (5 à 10 lignes)', 'textarea', true], ['lien', 'Lien (communiqué, article, vidéo)', 'url'], ['image', 'Image (facultatif)', 'image']] },
+    projet: { nom: 'Recherche et projets', un: 'un projet ou une publication', icone: 'recherche', intro: 'Comme sur ResearchGate : tes projets de recherche, publications, brevets et jeux de données, avec les équipes et partenaires.',
+      champs: [['titre', 'Titre du projet ou de la publication', 'text', true], ['nature', 'Nature', 'select', true, ['Projet de recherche', 'Publication scientifique', 'Brevet', 'Jeu de données', 'Prototype']], ['description', 'Résumé', 'textarea', true], ['partenaires', 'Équipe et partenaires', 'text'], ['lien', 'Lien (DOI, site du projet)', 'url']] },
+    emploi: { nom: 'Offres d’emploi', un: 'une offre', icone: 'emploi', intro: 'Publie tes postes, stages, thèses et post-doctorats. Les offres validées sont diffusées dans les Opportunités HSA et envoyées aux membres dont le profil correspond.',
+      champs: [['titre', 'Intitulé du poste', 'text', true], ['contrat', 'Type de contrat', 'select', true, ['CDI', 'CDD', 'Stage', 'Alternance', 'Thèse', 'Post-doctorat', 'Mission / consultance', 'Bénévolat']], ['lieu', 'Lieu', 'text', true], ['mode', 'Mode de travail', 'select', false, ['Sur site', 'Hybride', 'À distance']], ['description', 'Missions et profil recherché', 'textarea', true], ['dateLimite', 'Date limite de candidature', 'date'], ['lien', 'Lien ou e-mail pour postuler', 'text', true]] },
+    culture: { nom: 'Culture et équipe', un: 'un élément', icone: 'culture', intro: 'Comme sur Welcome to the Jungle : montre qui vous êtes. Valeurs, témoignages de l’équipe, vie au bureau, avantages. C’est ce qui donne envie aux talents de vous rejoindre.',
+      champs: [['titre', 'Titre (ex. « Nos valeurs », « Une journée avec Awa, ingénieure »)', 'text', true], ['rubrique', 'Rubrique', 'select', true, ['Valeurs', 'Témoignage', 'Avantages', 'Vie d’équipe', 'Chiffres clés']], ['texte', 'Texte', 'textarea', true], ['image', 'Photo (facultatif)', 'image']] },
+    opportunite: { nom: 'Opportunités', un: 'une opportunité', icone: 'opp', intro: 'Appels à projets, bourses, concours, financements, programmes d’incubation. HSA les publie dans la rubrique Opportunités, référencée sur Google, et alerte les membres concernés.',
+      champs: [['titre', 'Titre de l’opportunité', 'text', true], ['nature', 'Type', 'select', true, ['Appel à projets', 'Bourse', 'Concours / prix', 'Financement', 'Incubation / accélération', 'Appel à candidatures', 'Autre']], ['description', 'Description, critères et avantages', 'textarea', true], ['dateLimite', 'Date limite', 'date'], ['lien', 'Lien officiel', 'url', true]] },
+    evenement: { nom: 'Événements', un: 'un événement', icone: 'event', intro: 'Conférences, webinaires, ateliers, journées portes ouvertes. Annonce-les à la communauté scientifique HSA.',
+      champs: [['titre', 'Nom de l’événement', 'text', true], ['date', 'Date', 'date', true], ['format', 'Format', 'select', false, ['En présentiel', 'En ligne', 'Hybride']], ['lieu', 'Lieu', 'text'], ['description', 'Programme et public visé', 'textarea', true], ['lien', 'Lien d’inscription', 'url']] }
+  };
+
+  // ---------- Menu ----------
+  var MENU = [
+    { nom: 'Tableau de bord', items: [['accueil', 'Accueil', 'accueil'], ['stats', 'Statistiques', 'stats'], ['presse', 'Mentions et presse', 'presse']] },
+    { nom: 'Ma vitrine', items: [['page', 'Ma page', 'page'], ['catalogue', 'Produits et services', 'catalogue'], ['actualite', 'Actualités', 'actu'], ['projet', 'Recherche et projets', 'recherche']] },
+    { nom: 'Recruter', items: [['emploi', 'Offres d’emploi', 'emploi'], ['candidatures', 'Candidatures', 'candid'], ['culture', 'Culture et équipe', 'culture'], ['talents', 'Vivier de talents', 'talents']] },
+    { nom: 'Rayonner', items: [['opportunite', 'Opportunités', 'opp'], ['evenement', 'Événements', 'event'], ['campagnes', 'Campagnes', 'campagne'], ['partenariats', 'Partenariats', 'partenaire']] },
+    { nom: 'Compte', items: [['abonnement', 'Abonnement', 'abo'], ['equipe', 'Équipe et accès', 'equipe'], ['parametres', 'Paramètres', 'reglages'], ['suggestions', 'Suggestions', 'idee']] }
+  ];
+  var NOMS = {}; MENU.forEach(function (g) { g.items.forEach(function (it) { NOMS[it[0]] = it[1]; }); });
+
+  var LANCEUR = [
+    { nom: 'Publier', items: [['emploi', 'Offre d’emploi', 'emploi'], ['opportunite', 'Opportunité', 'opp'], ['evenement', 'Événement', 'event'], ['actualite', 'Actualité', 'actu']] },
+    { nom: 'Ma vitrine', items: [['catalogue', 'Produit ou service', 'catalogue'], ['projet', 'Projet', 'recherche'], ['culture', 'Culture', 'culture'], ['voir', 'Voir ma page', 'oeil']] },
+    { nom: 'Développer', items: [['talents', 'Talents', 'talents'], ['campagnes', 'Campagne', 'campagne'], ['partenariats', 'Partenariat', 'partenaire'], ['membre', 'Mon espace', 'membre']] }
+  ];
+
+  // ---------- Calculs ----------
+  function contenus(type) { var o = org(); return ((o && o.contenus) || []).filter(function (c) { return !type || c.type === type; }); }
+  function etapes(o) {
+    if (!o) return [];
+    return [
+      { ok: !!o.logo, t: 'Ajouter le logo', go: 'page' },
+      { ok: !!o.couverture, t: 'Ajouter une image de couverture', go: 'page' },
+      { ok: (o.description || '').length > 200, t: 'Décrire l’organisation (200 caractères ou plus)', go: 'page' },
+      { ok: !!(o.tel || o.email), t: 'Renseigner un contact', go: 'page' },
+      { ok: !!o.site, t: 'Ajouter le site web', go: 'page' },
+      { ok: contenus('catalogue').length > 0, t: 'Présenter un produit ou service', go: 'catalogue' },
+      { ok: contenus('emploi').length > 0, t: 'Publier une offre d’emploi', go: 'emploi' },
+      { ok: contenus('culture').length > 0, t: 'Montrer votre culture d’équipe', go: 'culture' }
+    ];
+  }
+  function score(o) {
+    if (!o) return 0;
+    var e = etapes(o), pct = e.filter(function (x) { return x.ok; }).length / e.length;
+    var m = Math.min(1, (o.mentions || []).length / 10), v = Math.min(1, (o.vuesMentions || 0) / 5000), c = Math.min(1, ((o.contenus || []).length) / 10);
+    return Math.round(pct * 40 + m * 25 + v * 20 + c * 15);
+  }
+  function statutPill(st) {
+    if (st === 'publie') return '<span class="pill p-ok">Publié</span>';
+    if (st === 'refuse') return '<span class="pill p-at">À revoir</span>';
+    return '<span class="pill p-in">En relecture HSA</span>';
+  }
+
+  // ---------- Rendu des pages ----------
+  function kpis(list) { return '<section class="k4">' + list.map(function (k) { return '<div class="carte kpi"><p class="eyebrow">' + esc(k[0]) + '</p><div class="val">' + k[1] + '</div><span class="tend neutre">' + esc(k[2] || '') + '</span></div>'; }).join('') + '</section>'; }
+  function carte(eyebrow, titre, corps, action) { return '<section class="carte"><div class="tete"><div><p class="eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(titre) + '</h2></div>' + (action || '') + '</div>' + corps + '</section>'; }
+  function vide(t) { return '<p class="doux" style="font-size:14px;padding:6px 0">' + t + '</p>'; }
+  function bouton(lib, act, cls, arg) { return '<button class="btn ' + (cls || 'btn-v') + '" data-act="' + act + '"' + (arg != null ? ' data-arg="' + esc(arg) + '"' : '') + '>' + esc(lib) + '</button>'; }
+  function lienBtn(lib, href, cls) { return '<a class="btn ' + (cls || 'btn-v') + '" href="' + esc(href) + '">' + esc(lib) + '</a>'; }
+  function ligneMention(x) { return '<div class="ligne"><div class="vig">' + svg(I.presse) + '</div><div style="flex:1;min-width:0"><a class="lien-t t" href="' + esc(x.url) + '">' + esc(x.titre) + '</a><p class="m">' + esc(dateFr(x.date)) + ' · ' + fmt(x.vues) + ' lectures · ' + fmt(x.likes) + ' j’aime</p></div></div>'; }
+
+  function pAccueil(o) {
+    var e = etapes(o), faits = e.filter(function (x) { return x.ok; }).length, pct = Math.round(faits / e.length * 100);
+    var prenom = ((D.membre && D.membre.nom) || '').split(/\s+/)[0];
+    var h = '<section class="hero" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="margin-top:10px">Bonjour' + (prenom ? ' ' + esc(prenom) : '') + ', ' + esc(o.nom) + ' <em>rayonne</em>.</h1><p class="doux" style="margin-top:6px">Ta vitrine, tes recrutements et ta visibilité dans l’écosystème HSA, au même endroit.</p></div>'
+      + (D.solutions && D.solutions.actif ? '<span class="chip or">Solutions HSA ' + esc(D.solutions.formule || '') + ' actives</span>' : lienBtn('Découvrir Solutions HSA', SITE + '/entreprises', 'btn-or')) + '</section>';
+    h += kpis([['Score de visibilité', score(o) + '<span style="font-size:15px" class="faible"> /100</span>', 'Page, mentions et contenus'], ['Mentions dans HSA', fmt((o.mentions || []).length), 'Articles qui vous citent'], ['Lectures', fmt(o.vuesMentions), 'Des articles qui vous citent'], ['Offres publiées', fmt(contenus('emploi').length), contenus().filter(function (c) { return c.statut !== 'publie'; }).length + ' contenu(s) en relecture']]);
+    var af = e.map(function (x) { return '<div class="ligne"><span class="pill ' + (x.ok ? 'p-ok' : 'p-at') + '">' + (x.ok ? 'Fait' : 'À faire') + '</span><button class="lien-b t" style="font-weight:500" data-act="page" data-arg="' + x.go + '">' + esc(x.t) + '</button>' + (x.ok ? '' : '<button class="btn btn-v btn-p" data-act="page" data-arg="' + x.go + '">Faire</button>') + '</div>'; }).join('');
+    var men = (o.mentions || []).slice(0, 4).map(ligneMention).join('') || vide('Aucun article HSA ne cite encore ' + esc(o.nom) + '. Propose une actualité : l’équipe HSA la relit puis la diffuse.');
+    h += '<div class="g2">' + carte('Presse', 'Dernières mentions dans HSA', men, bouton('Proposer une actualité', 'form', 'btn-v', 'actualite'))
+      + '<section class="carte"><div class="tete"><div><p class="eyebrow">À faire</p><h2>Page complétée à ' + pct + ' %</h2></div></div><div class="barre" style="margin-bottom:12px"><i style="width:' + pct + '%"></i></div>' + af + '</section></div>';
+    var actions = [['emploi', 'Recruter', 'Publie une offre d’emploi, un stage ou une thèse.'], ['opportunite', 'Lancer un appel', 'Appel à projets, bourse, concours ou financement.'], ['catalogue', 'Faire connaître une offre', 'Présente un produit, un service, une formation.'], ['talents', 'Trouver des talents', 'Cherche des chercheurs par discipline ou mot-clé.'], ['campagnes', 'Toucher la communauté', 'Mets en avant une annonce auprès de 300+ chercheurs.'], ['evenement', 'Annoncer un événement', 'Webinaire, conférence, atelier, portes ouvertes.']];
+    h += carte('Actions rapides', 'Que veux-tu faire aujourd’hui ?', '<div class="k3">' + actions.map(function (a) { return '<button class="carte" style="padding:16px;background:var(--champ);text-align:left;cursor:pointer;font:inherit;color:inherit" data-act="' + (TYPES[a[0]] ? 'form' : 'page') + '" data-arg="' + a[0] + '"><p class="t" style="font-weight:700">' + esc(a[1]) + '</p><p class="faible" style="font-size:13px;margin-top:4px">' + esc(a[2]) + '</p></button>'; }).join('') + '</div>');
+    if ((D.opportunites || []).length) h += carte('Écosystème', 'Dernières opportunités publiées sur HSA', '<div class="k3">' + D.opportunites.slice(0, 3).map(function (x) { return '<a class="carte opp-c" href="' + esc(x.url) + '" style="padding:16px;background:var(--champ)"><span class="pill p-at">Opportunité</span><p class="t" style="font-weight:700;margin-top:8px">' + esc(x.titre) + '</p><p class="faible" style="font-size:12px;margin-top:4px">' + esc(dateFr(x.date)) + '</p><p style="font-size:13px;font-weight:700;margin-top:8px;color:var(--ort)">Voir →</p></a>'; }).join('') + '</div>', bouton('Publier la mienne', 'form', 'btn-v', 'opportunite'));
+    return h;
+  }
+
+  function pStats(o) {
+    var sc = score(o), parType = Object.keys(TYPES).map(function (k) { return [TYPES[k].nom, contenus(k).length]; });
+    var maxT = Math.max(1, Math.max.apply(null, parType.map(function (x) { return x[1]; })));
+    var men = (o.mentions || []).slice().sort(function (a, b) { return b.vues - a.vues; }).slice(0, 6), maxV = Math.max(1, men[0] ? men[0].vues : 1);
+    var h = '<section class="carte score" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,rgba(255,204,0,.15),rgba(255,179,71,.05) 60%,rgba(255,255,255,.03));border-color:rgba(255,204,0,.35)">'
+      + '<div style="position:relative;width:130px;height:130px"><svg viewBox="0 0 120 120" width="130" height="130"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--piste)" stroke-width="12"></circle><circle cx="60" cy="60" r="52" fill="none" stroke="var(--or)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (sc * 3.267).toFixed(1) + ' 400" transform="rotate(-90 60 60)"></circle></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><b style="font:800 36px \'Bricolage Grotesque\',sans-serif;color:var(--ort);display:block;line-height:1">' + sc + '</b><span class="faible" style="font-size:12px">sur 100</span></div></div></div>'
+      + '<div><h1 style="font-size:clamp(22px,3vw,32px)">Score de visibilité : <span style="color:var(--ort)">' + sc + '</span></h1><p class="doux" style="margin-top:6px">Il combine la complétude de ta page (40 %), les mentions dans les articles HSA (25 %), leurs lectures (20 %) et tes contenus publiés (15 %). Complète ta page et publie régulièrement pour le faire monter.</p></div></section>';
+    h += kpis([['Mentions', fmt((o.mentions || []).length), 'Articles HSA'], ['Lectures', fmt(o.vuesMentions), 'Articles qui vous citent'], ['J’aime', fmt((o.mentions || []).reduce(function (a, x) { return a + (x.likes || 0); }, 0)), 'Sur ces articles'], ['Contenus', fmt(contenus().length), contenus().filter(function (c) { return c.statut === 'publie'; }).length + ' publiés']]);
+    var barres = function (list, max, suff) { return list.map(function (x) { return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x[0]) + '</span><b class="num">' + fmt(x[1]) + (suff || '') + '</b></div><div class="barre"><i style="width:' + Math.round(x[1] / max * 100) + '%"></i></div></div>'; }).join(''); };
+    h += '<div class="g2e">' + carte('Portée', 'Articles qui vous citent les plus lus', men.length ? barres(men.map(function (x) { return [x.titre, x.vues]; }), maxV) : vide('Pas encore de mention mesurée.'))
+      + carte('Activité', 'Tes contenus par rubrique', barres(parType, maxT)) + '</div>';
+    return h;
+  }
+
+  function pPresse(o) {
+    var men = (o.mentions || []).map(ligneMention).join('') || vide('Aucun article HSA ne cite encore ' + esc(o.nom) + '.');
+    return carte('Mentions et presse', (o.mentions || []).length + ' article(s) HSA citent ' + o.nom, men, bouton('Proposer une actualité', 'form', 'btn-or', 'actualite'))
+      + carte('Faire parler de vous', 'Obtenir un article HSA', '<p class="doux" style="font-size:14px;max-width:64ch">L’équipe éditoriale HSA peut écrire un article sur un résultat, un produit ou un projet de ton organisation, puis le diffuser sur le site, la newsletter et les réseaux.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">' + lienBtn('Demander un article', devis('Article sur notre organisation'), 'btn-or') + bouton('Proposer une actualité', 'form', 'btn-v', 'actualite') + '</div>');
+  }
+
+  var CHAMPS_PAGE = [['nom', 'Nom de l’organisation', 'text'], ['type', 'Type d’organisation', 'select', ['Entreprise', 'Start-up', 'Université', 'Centre de recherche', 'Laboratoire', 'ONG', 'Fondation', 'Fonds d\'investissement', 'Incubateur / accélérateur', 'Institution publique', 'Organisation internationale', 'Média', 'Autre']], ['breve', 'Accroche (une phrase, 160 caractères)', 'text'], ['description', 'Présentation complète', 'textarea'], ['localisation', 'Ville, pays', 'text'], ['creation', 'Année de création', 'text'], ['site', 'Site web', 'url'], ['email', 'E-mail de contact public', 'email'], ['tel', 'Téléphone', 'text'], ['oppType', 'Ce que vous proposez aux membres', 'text'], ['linkedin', 'Page LinkedIn', 'url']];
+  function champ(c, val, pre) {
+    var id = (pre || '') + c[0], v = val == null ? '' : val;
+    if (c[2] === 'textarea') return '<label class="champ">' + esc(c[1]) + '<textarea data-f="' + id + '" rows="6">' + esc(v) + '</textarea></label>';
+    if (c[2] === 'select') { var opts = c[3] && c[3].push ? c[3] : c[4]; return '<label class="champ">' + esc(c[1]) + '<select data-f="' + id + '"><option value="">Choisir…</option>' + (opts || []).map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>'; }
+    if (c[2] === 'image') return '<label class="champ">' + esc(c[1]) + '<input type="file" accept="image/*" data-img="' + id + '"><span class="art-ok" data-imgok="' + id + '">' + (IMG[id] ? 'Image prête' : '') + '</span></label>';
+    return '<label class="champ">' + esc(c[1]) + '<input type="' + (c[2] || 'text') + '" data-f="' + id + '" value="' + esc(v) + '"></label>';
+  }
+  function pPage(o) {
+    var v = function (k) { return F['p_' + k] != null ? F['p_' + k] : o[k]; };
+    var apercu = '<div class="vgn" style="margin-bottom:6px"><div class="img" style="height:130px;background:' + (o.couverture ? 'url(' + esc(o.couverture) + ') center/cover' : 'linear-gradient(135deg,#3a1a06,#7a4b0e)') + '"></div><div class="corps" style="padding-top:0"><div style="display:flex;gap:12px;align-items:flex-end;margin-top:-30px"><div style="position:relative;z-index:1;width:64px;height:64px;border-radius:16px;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2);' + (o.logo ? 'background-image:url(' + esc(o.logo) + ')' : '') + ';display:grid;place-items:center;color:#8a5600;font:800 18px \'Bricolage Grotesque\'">' + (o.logo ? '' : esc(ini(o.nom))) + '</div></div><p class="t" style="font-size:18px;margin-top:8px">' + esc(o.nom) + '</p><p class="m" style="-webkit-line-clamp:3">' + esc(o.breve || '') + '</p><div class="pied">' + (o.type ? '<span class="chip">' + esc(o.type) + '</span>' : '') + (o.localisation ? '<span class="chip">' + esc(o.localisation) + '</span>' : '') + '</div></div></div>';
+    var h = '<div class="g2"><section class="carte"><div class="tete"><div><p class="eyebrow">Ma page</p><h2>Informations publiques</h2></div>' + (o.url ? lienBtn('Voir ma page', o.url) : '') + '</div><div class="form-art" style="margin-top:0">'
+      + CHAMPS_PAGE.map(function (c) { return champ(c, v(c[0]), 'p_'); }).join('')
+      + champ(['logo', 'Logo (carré)', 'image'], null, 'p_') + champ(['couverture', 'Image de couverture (large)', 'image'], null, 'p_')
+      + '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + bouton(S.envoi ? 'Enregistrement…' : 'Enregistrer les modifications', 'savePage', 'btn-or') + (S.msg ? '<span class="art-msg">' + esc(S.msg) + '</span>' : '') + (S.err ? '<span class="art-msg err">' + esc(S.err) + '</span>' : '') + '</div></div></section>'
+      + '<div style="display:grid;gap:18px;align-content:start">' + carte('Aperçu', 'Ta carte dans l’annuaire', apercu) + carte('Conseil', 'Une page qui attire', '<p class="doux" style="font-size:14px">Une page avec logo, couverture, présentation détaillée et contact reçoit nettement plus de visites. Pense aux mots-clés de ton domaine : ils servent au référencement sur Google.</p>') + '</div></div>';
+    return h;
+  }
+
+  function formContenu(type, item) {
+    var T = TYPES[type], d = (item && item.data) || {};
+    return '<section class="carte"><div class="tete"><div><p class="eyebrow">' + (item ? 'Modifier' : 'Ajouter') + '</p><h2>' + esc(item ? (item.titre || T.un) : 'Ajouter ' + T.un) + '</h2></div>' + bouton('Fermer', 'fermerForm') + '</div><div class="form-art" style="margin-top:0">'
+      + T.champs.map(function (c) { return champ(c, F['c_' + c[0]] != null ? F['c_' + c[0]] : (c[0] === 'titre' && item ? item.titre : d[c[0]]), 'c_'); }).join('')
+      + '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + bouton(S.envoi ? 'Envoi…' : (item ? 'Enregistrer' : 'Envoyer à HSA'), 'saveContenu', 'btn-or', item ? item.id : '') + (S.err ? '<span class="art-msg err">' + esc(S.err) + '</span>' : '') + '</div>'
+      + '<p class="art-ok">Chaque contenu est relu par l’équipe HSA avant diffusion, en général sous 48 heures.</p></div></section>';
+  }
+  function pContenus(type) {
+    var T = TYPES[type], list = contenus(type);
+    var h = '<section class="hero"><p class="eyebrow">' + esc(T.nom) + '</p><h1 style="margin-top:6px">' + esc(T.nom) + '</h1><p class="doux" style="margin-top:6px;max-width:70ch">' + esc(T.intro) + '</p></section>';
+    if (S.msg) h += '<div class="bandeau"><span class="pill p-ok">Envoyé</span><p>' + esc(S.msg) + '</p></div>';
+    if (S.form && S.form.type === type) h += formContenu(type, S.form.item);
+    var lignes = list.map(function (c) {
+      var d = c.data || {}, meta = [d.contrat, d.nature, d.categorie, d.rubrique, d.lieu, d.format, d.date ? dateFr(d.date) : '', d.dateLimite ? 'Jusqu’au ' + dateFr(d.dateLimite) : ''].filter(Boolean).join(' · ');
+      return '<div class="ligne"><div class="vig">' + svg(I[T.icone]) + '</div><div style="flex:1;min-width:0"><p class="t">' + esc(c.titre) + '</p><p class="m">' + esc(meta || ('Ajouté le ' + dateFr(c.date))) + '</p></div>' + statutPill(c.statut) + '<button class="btn btn-v btn-p" data-act="edit" data-arg="' + esc(c.id) + '">Modifier</button><button class="btn btn-v btn-p" data-act="suppr" data-arg="' + esc(c.id) + '" aria-label="Retirer">Retirer</button></div>';
+    }).join('');
+    h += carte(list.length + ' élément(s)', 'Mes ' + T.nom.toLowerCase(), lignes || vide('Rien pour l’instant. Ajoute ' + T.un + ' : c’est rapide.'), (S.form && S.form.type === type) ? '' : bouton('Ajouter ' + T.un, 'form', 'btn-or', type));
+    if (type === 'emploi') h += carte('Conseil', 'Une offre qui attire les bons profils', '<p class="doux" style="font-size:14px">Précise le salaire ou la gratification quand c’est possible, le mode de travail et les étapes du recrutement. Ajoute aussi des éléments dans Culture et équipe : les candidats regardent qui vous êtes avant de postuler.</p>', bouton('Culture et équipe', 'page', 'btn-v', 'culture'));
+    return h;
+  }
+
+  function pCandidatures() {
+    var offres = contenus('emploi');
+    return carte('Recrutement', 'Candidatures reçues', vide(offres.length ? 'Les candidatures arrivent pour l’instant directement sur le lien ou l’e-mail indiqué dans chaque offre. Le suivi des candidatures dans HSA (tri, notes, statut) arrive bientôt.' : 'Publie une première offre pour recevoir des candidatures.'), bouton('Publier une offre', 'form', 'btn-or', 'emploi'))
+      + carte('Tes offres', offres.length + ' offre(s)', offres.map(function (c) { return '<div class="ligne"><div class="vig">' + svg(I.emploi) + '</div><div style="flex:1;min-width:0"><p class="t">' + esc(c.titre) + '</p><p class="m">' + esc([(c.data || {}).contrat, (c.data || {}).lieu].filter(Boolean).join(' · ')) + '</p></div>' + statutPill(c.statut) + '</div>'; }).join('') || vide('Aucune offre.'));
+  }
+
+  function pTalents() {
+    var h = '<section class="hero"><p class="eyebrow">Vivier de talents</p><h1 style="margin-top:6px">Trouve des chercheurs et des experts</h1><p class="doux" style="margin-top:6px;max-width:70ch">Cherche parmi les membres HSA qui ont choisi un profil public : par discipline, université, mot-clé ou compétence. Contacte-les depuis leur profil.</p></section>';
+    var res = S.talents;
+    var liste = res === 'charge' ? vide('Recherche en cours…') : !res ? vide('Tape une discipline, un mot-clé ou une université, par exemple « agronomie », « data », « Université de Lomé ».') : res.length ? '<div class="vignettes">' + res.map(function (m) {
+      return '<a class="vgn" href="' + esc(m.url) + '"><div class="img" style="height:90px;background:linear-gradient(135deg,#3a1a06,#7a4b0e)"><span class="plat">' + esc(m.raison || 'Membre HSA') + '</span></div><div class="corps" style="padding-top:0"><div style="position:relative;z-index:1;width:58px;height:58px;border-radius:50%;margin-top:-30px;border:3px solid #fff;background:#f3e3c3 center/cover no-repeat;' + (m.photo ? 'background-image:url(' + esc(m.photo) + ')' : '') + ';display:grid;place-items:center;color:#8a5600;font:800 16px \'Bricolage Grotesque\'">' + (m.photo ? '' : esc(ini(m.nom))) + '</div><p class="t">' + esc(m.nom) + '</p><p class="m">' + esc([m.titre, m.univ].filter(Boolean).join(' · ')) + '</p><div class="pied"><span class="chip or">Voir le profil</span></div></div></a>';
+    }).join('') + '</div>' : vide('Aucun profil public ne correspond. Essaie un mot plus large.');
+    h += '<section class="carte"><div class="rech" style="margin-top:0"><input type="search" data-f="tq" placeholder="Discipline, mot-clé, université…" value="' + esc(S.tq) + '" aria-label="Rechercher des talents"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px">' + ['Agronomie', 'Santé publique', 'Data et IA', 'Énergie', 'Économie', 'Biotechnologie'].map(function (x) { return '<button class="chip" data-act="talent" data-arg="' + x + '" style="cursor:pointer">' + x + '</button>'; }).join('') + bouton('Rechercher', 'talentQ', 'btn-or btn-p') + '</div>' + liste + '</section>';
+    return h;
+  }
+
+  function pCampagnes() {
+    var offres = [['Mise en avant d’une opportunité', 'Ton appel, ta bourse ou ton offre en tête des Opportunités HSA et dans les alertes envoyées aux membres concernés.', 'Mise en avant d’une opportunité'], ['Article sponsorisé', 'Un article de fond écrit par l’équipe HSA sur ton organisation, diffusé sur le site et les réseaux.', 'Article sponsorisé'], ['Campagne réseaux sociaux', 'Une série de publications HSA (Facebook, LinkedIn, Instagram) autour de ton annonce.', 'Campagne réseaux sociaux'], ['Newsletter HSA', 'Ton annonce dans la lettre envoyée aux membres de la communauté.', 'Newsletter HSA']];
+    return '<section class="hero"><p class="eyebrow">Campagnes</p><h1 style="margin-top:6px">Fais connaître tes offres à la communauté scientifique</h1><p class="doux" style="margin-top:6px;max-width:70ch">Chercheurs, doctorants, ingénieurs et décideurs de tout le continent suivent HSA. Choisis le format qui correspond à ton objectif : recruter, trouver des candidats à un appel, faire connaître un produit ou une formation.</p></section>'
+      + '<div class="cartes-off">' + offres.map(function (o) { return '<section class="carte" style="display:flex;flex-direction:column;gap:8px"><p class="t" style="font-weight:700;font-size:16px">' + esc(o[0]) + '</p><p class="doux" style="font-size:14px;flex:1">' + esc(o[1]) + '</p>' + lienBtn('Demander un devis', devis(o[2]), 'btn-or btn-p') + '</section>'; }).join('') + '</div>';
+  }
+  function pPartenariats() {
+    var types = [['Partenariat de recherche', 'Co-construire un projet avec des laboratoires et chercheurs du réseau.'], ['Programme de valorisation', 'Accompagner des chercheurs pour transformer leurs résultats en solutions.'], ['Mécénat et prix', 'Créer un prix, une bourse ou un concours à votre nom.'], ['Partenariat événementiel', 'Co-organiser une conférence, un hackathon ou un Scirathon HSA.']];
+    return carte('Partenariats', 'Construire avec HSA et son réseau', '<div class="k3" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">' + types.map(function (t) { return '<div class="carte" style="padding:16px;background:var(--champ)"><p class="t" style="font-weight:700">' + esc(t[0]) + '</p><p class="faible" style="font-size:13px;margin:4px 0 12px">' + esc(t[1]) + '</p>' + lienBtn('Proposer', devis(t[0]), 'btn-v btn-p') + '</div>'; }).join('') + '</div>');
+  }
+  function pAbonnement() {
+    var s = D.solutions || {};
+    var avant = ['Page organisation complète, référencée sur Google', 'Offres d’emploi et opportunités illimitées', 'Accès au vivier de talents et mise en relation', 'Statistiques détaillées et score de visibilité', 'Mise en avant prioritaire dans les alertes membres'];
+    return carte('Abonnement', s.actif ? 'Solutions HSA ' + (s.formule || '') + ' active' : 'Solutions HSA', (s.actif ? '<p class="doux">Formule ' + esc(s.formule || '') + (s.fin ? ', jusqu’au ' + esc(dateFr(s.fin)) : '') + '.</p>' : '<p class="doux" style="font-size:14px">Passe à Solutions HSA pour donner toute sa portée à ton organisation.</p>') + '<ul style="margin:14px 0;padding-left:18px;display:grid;gap:6px;font-size:14px">' + avant.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>', lienBtn(s.actif ? 'Gérer mon abonnement' : 'Voir les formules', s.actif ? SITE + '/plans-pricing' : SITE + '/entreprises', 'btn-or'))
+      + ((D.recus || []).length ? carte('Paiements', 'Mes reçus', D.recus.map(function (r) { return '<div class="ligne"><div class="vig">' + svg(I.abo) + '</div><div style="flex:1;min-width:0"><p class="t">' + esc(r.offre || 'Reçu') + '</p><p class="m">' + esc(dateFr(r.date)) + ' · ' + fmt(r.montant) + ' FCFA</p></div>' + (r.url ? lienBtn('Reçu', r.url, 'btn-v btn-p') : '') + '</div>'; }).join('')) : '');
+  }
+  function pEquipe(o) {
+    var g = (o.gestionnaires || []);
+    return carte('Équipe et accès', 'Qui peut gérer ' + o.nom, g.map(function (e) { return '<div class="ligne"><div class="vig">' + esc(ini(e)) + '</div><div style="flex:1;min-width:0"><p class="t">' + esc(e) + '</p><p class="m">Gestionnaire</p></div></div>'; }).join('') || vide('Aucun gestionnaire enregistré.'))
+      + carte('Ajouter', 'Inviter un collègue', '<p class="doux" style="font-size:14px">Ajoute l’adresse e-mail de connexion HSA d’un collègue : il verra cet espace dès sa prochaine connexion.</p><div class="form-art"><label class="champ">Adresse e-mail<input type="email" data-f="gEmail" value="' + esc(F.gEmail || '') + '"></label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + bouton(S.envoi ? 'Ajout…' : 'Ajouter comme gestionnaire', 'addG', 'btn-or') + (S.msg ? '<span class="art-msg">' + esc(S.msg) + '</span>' : '') + (S.err ? '<span class="art-msg err">' + esc(S.err) + '</span>' : '') + '</div></div>');
+  }
+  function pParametres() {
+    var p = Object.assign({ orgAlertes: true, orgHebdo: true }, D.prefs || {});
+    var regl = [['orgAlertes', 'Alertes de relecture', 'Un e-mail quand HSA publie ou commente un de tes contenus.'], ['orgHebdo', 'Bilan hebdomadaire', 'Chaque lundi, la visibilité de ton organisation sur HSA.']];
+    return '<div class="g2e">' + carte('Compte', 'Mes informations', '<div style="display:grid;gap:12px"><label class="champ">Nom<input type="text" value="' + esc((D.membre || {}).nom || '') + '" readonly></label><label class="champ">E-mail de connexion<input type="text" value="' + esc((D.membre || {}).email || '') + '" readonly></label><div style="display:flex;gap:8px;flex-wrap:wrap">' + lienBtn('Mon espace membre', SITE + '/mon-espace', 'btn-or') + lienBtn('Compte et mot de passe', SITE + '/parametres-de-compte/my/my-account') + '</div></div>')
+      + '<section class="carte"><div class="tete"><div><p class="eyebrow">Préférences</p><h2>Apparence et alertes</h2></div><span class="faible" style="font-size:13px">' + esc(S.msg || '') + '</span></div><div class="toggle" style="border-top:0"><div><p style="font-weight:600;font-size:14px">Apparence</p><p class="faible" style="font-size:12px">Mode clair ou sombre, gardé pour tes prochaines visites.</p></div><div class="onglets" role="group" aria-label="Apparence"><button class="' + (S.theme === 'clair' ? 'on' : '') + '" data-act="theme" data-arg="clair">Clair</button><button class="' + (S.theme !== 'clair' ? 'on' : '') + '" data-act="theme" data-arg="sombre">Sombre</button></div></div>'
+      + regl.map(function (r) { var on = p[r[0]] !== false; return '<div class="toggle"><div><p style="font-weight:600;font-size:14px">' + esc(r[1]) + '</p><p class="faible" style="font-size:12px">' + esc(r[2]) + '</p></div><button class="' + (on ? 'on' : '') + '" aria-label="' + esc(r[1]) + '" aria-pressed="' + on + '" data-act="pref" data-arg="' + r[0] + '"><span></span></button></div>'; }).join('') + '</section></div>';
+  }
+  function pSuggestions() {
+    return carte('Suggestions', 'Des idées pour améliorer l’espace organisation', '<p class="doux" style="font-size:14px;max-width:64ch">Une fonction te manque pour recruter, faire connaître tes offres ou suivre ta visibilité ? Propose-la : l’équipe HSA lit chaque idée.</p><div style="margin-top:14px">' + lienBtn('Proposer une idée', devis('Suggestion pour l’espace organisation'), 'btn-or') + '</div>');
+  }
+
+  // ---------- Écrans sans organisation ----------
+  function pSansOrg() {
+    var r = S.rev;
+    var res = r === 'charge' ? vide('Recherche…') : r && r.length ? r.map(function (x) { return '<div class="ligne"><div class="vig">' + esc(ini(x.nom)) + '</div><div style="flex:1;min-width:0"><p class="t">' + esc(x.nom) + '</p><p class="m">' + esc([x.type, x.lieu].filter(Boolean).join(' · ')) + '</p></div><a class="btn btn-or btn-p" href="' + SITE + '/revendiquer-une-organisation?fiche=' + encodeURIComponent(x.id) + '">Revendiquer</a></div>'; }).join('') : r ? vide('Aucune fiche trouvée. Tu peux créer la tienne.') : '';
+    var att = (D.enAttente || []).map(function (x) { return '<div class="bandeau"><span class="pill p-in">En cours</span><p>Ta revendication de « ' + esc(x.nom) + ' » est en cours de vérification par l’équipe HSA. Tu auras accès à cet espace dès sa validation.</p></div>'; }).join('');
+    return att + '<section class="hero"><p class="eyebrow">Espace organisation</p><h1 style="margin-top:6px">Donne de la visibilité à ton <em>organisation</em>.</h1><p class="doux" style="margin-top:6px;max-width:70ch">Entreprise, université, laboratoire, ONG ou fonds : gère ta page, recrute, publie tes opportunités et suis ta visibilité dans l’écosystème scientifique africain.</p></section>'
+      + '<div class="g2e">' + carte('Étape 1', 'Ton organisation est déjà dans l’annuaire ?', '<p class="doux" style="font-size:14px">Des centaines d’universités, laboratoires, entreprises et fonds sont déjà référencés. Cherche ta fiche et revendique-la.</p><div class="rech"><input type="search" data-f="revq" placeholder="Nom de l’organisation" value="' + esc(F.revq || '') + '"></div><div style="margin-top:10px">' + bouton('Chercher', 'revQ', 'btn-or btn-p') + '</div><div style="margin-top:10px">' + res + '</div>')
+      + (S.demOk ? carte('Merci', 'Demande envoyée', '<p class="doux" style="font-size:14px">L’équipe HSA vérifie ton lien avec l’organisation puis active ton accès sous 48 heures. Tu recevras un e-mail de confirmation.</p>')
+        : carte('Sinon', 'Ajouter ou lier mon organisation', '<div class="form-art" style="margin-top:0">' + DEMANDE.map(function (c) { return champ(c, F['d_' + c[0]], 'd_'); }).join('') + '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + bouton(S.envoi ? 'Envoi…' : 'Envoyer ma demande', 'demande', 'btn-or') + (S.err ? '<span class="art-msg err">' + esc(S.err) + '</span>' : '') + '</div></div>')) + '</div>';
+  }
+  var DEMANDE = [['demande', 'Ta demande', 'select', ['Ajouter mon organisation à l’annuaire', 'Lier mon compte à mon organisation', 'Mettre à jour le logo et les informations']], ['organisation', 'Nom exact de l’organisation', 'text'], ['type', 'Type d’organisation', 'select', ['Université / école', 'Institut / centre de recherche', 'Laboratoire', 'ONG / association', 'Entreprise / start-up', 'Fonds / bailleur', 'Institution publique', 'Média', 'Autre']], ['fonction', 'Ta fonction dans l’organisation', 'text'], ['telephone', 'Téléphone / WhatsApp', 'text'], ['emailOfficiel', 'E-mail officiel de l’organisation', 'email'], ['site', 'Site web ou page officielle', 'url'], ['localisation', 'Ville, pays', 'text'], ['description', 'Description courte (2 à 3 phrases)', 'textarea']];
+
+  // ---------- Squelette ----------
+  function rendre() {
+    var app = document.getElementById('app');
+    if (!D) { app.innerHTML = '<div class="hsa clair"><div class="main" style="display:grid;place-items:center;min-height:100vh"><p class="doux">Chargement de ton espace organisation…</p></div></div>'; return; }
+    if (D.type === 'erreur') { app.innerHTML = '<div class="hsa clair"><div class="main" style="display:grid;place-items:center;min-height:100vh;padding:20px"><section class="carte" style="max-width:480px"><h2>Oups</h2><p class="doux" style="margin-top:8px">' + esc(D.message) + '</p></section></div></div>'; return; }
+    var o = org(), sans = !o;
+    var page = sans ? 'sans' : (NOMS[S.page] ? S.page : 'accueil');
+    var nav = MENU.map(function (g) { return '<div class="groupe">' + esc(g.nom) + '</div>' + g.items.map(function (it) { var n = TYPES[it[0]] ? contenus(it[0]).length : 0; return '<button class="nav ' + (page === it[0] ? 'actif' : '') + '" data-act="page" data-arg="' + it[0] + '"' + (sans ? ' disabled style="opacity:.45"' : '') + '>' + svg(I[it[2]]) + '<span>' + esc(it[1]) + '</span>' + (n ? '<span class="pastille">' + n + '</span>' : '') + '</button>'; }).join(''); }).join('');
+    var choixOrg = D.orgs && D.orgs.length > 1 ? '<label class="champ" style="padding:0 8px 8px"><select data-act-change="org">' + D.orgs.map(function (x, i) { return '<option value="' + i + '"' + (i === S.org ? ' selected' : '') + '>' + esc(x.nom) + '</option>'; }).join('') + '</select></label>' : '';
+    var corps = sans ? pSansOrg() : ({ accueil: pAccueil, stats: pStats, presse: pPresse, page: pPage, candidatures: pCandidatures, talents: pTalents, campagnes: pCampagnes, partenariats: pPartenariats, abonnement: pAbonnement, equipe: pEquipe, parametres: pParametres, suggestions: pSuggestions }[page] || function () { return pContenus(page); })(o);
+    if (D.apercu && o) corps = '<div class="bandeau"><span class="pill p-at">Aperçu administrateur</span><p>Tu n’es gestionnaire d’aucune organisation : cet aperçu montre l’espace avec la fiche « ' + esc(o.nom) + ' ». Les enregistrements sont désactivés.</p></div>' + corps;
+    var lanceur = S.lanceur ? '<div class="lanceur" role="dialog" aria-label="Outils">' + LANCEUR.map(function (sec) { return '<h3>' + esc(sec.nom) + '</h3><div class="tuiles">' + sec.items.map(function (t) { return '<button class="tuile" data-act="tuile" data-arg="' + t[0] + '"><i>' + svg(I[t[2]]) + '</i>' + esc(t[1]) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' : '';
+    var logo = o && o.logo ? '<img class="logo-m" src="' + esc(o.logo) + '" alt="" width="36" height="36" style="object-fit:cover;padding:0;background:#fff">' : '<img class="logo-m" src="' + (window.__LOGO || '') + '" alt="HSA" width="36" height="36" style="object-fit:cover;padding:0">';
+    app.innerHTML = '<div class="hsa ' + (S.theme === 'clair' ? 'clair' : '') + '">'
+      + (S.menu ? '<button class="voile" aria-label="Fermer le menu" data-act="fermer"></button>' : '') + (S.lanceur ? '<button class="voile" style="background:transparent;z-index:15" aria-label="Fermer les raccourcis" data-act="fermer"></button>' : '')
+      + '<aside class="side ' + (S.menu ? 'ouvert' : '') + '" aria-label="Menu de l’espace organisation"><div class="logo">' + logo + '<div><b>Espace organisation</b><span>' + esc(o ? o.nom : 'Hub Scientifique Africain') + '</span></div></div>' + choixOrg + nav + '</aside>'
+      + '<div class="main"><header class="top"><button class="ib burger" aria-label="Ouvrir le menu" data-act="menu">' + svg('M4 6h16M4 12h16M4 18h16', 2) + '</button><div class="titre"><small>Espace organisation</small><b>' + esc(sans ? 'Bienvenue' : NOMS[page]) + '</b></div>'
+      + '<button class="ib" aria-label="' + (S.theme === 'clair' ? 'Passer en mode sombre' : 'Passer en mode clair') + '" data-act="theme" data-arg="' + (S.theme === 'clair' ? 'sombre' : 'clair') + '">' + svg(S.theme === 'clair' ? 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' : 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4') + '</button>'
+      + (sans ? '' : '<button class="creer" data-act="form" data-arg="emploi" aria-label="Publier une offre">' + svg('M12 5v14M5 12h14', 2.2) + '<span class="lib">Publier une offre</span></button>')
+      + '<button class="ib ' + (S.lanceur ? 'on' : '') + '" aria-label="Outils de l’organisation" aria-expanded="' + S.lanceur + '" data-act="lanceur"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="5" cy="19" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle></svg></button>'
+      + '<a class="ib" href="' + SITE + '/mon-espace" aria-label="Mon espace membre" title="Mon espace membre">' + svg(I.membre) + '</a><div class="avatar" aria-hidden="true">' + esc(ini((D.membre || {}).nom)) + '</div>' + lanceur + '</header>'
+      + '<main class="contenu">' + corps + '</main></div></div>';
+    if (S.envoi === false) {}
+  }
+
+  // ---------- Images ----------
+  function compresser(file, max) {
+    return new Promise(function (ok, ko) {
+      var r = new FileReader();
+      r.onload = function () { var im = new Image(); im.onload = function () { var k = Math.min(1, max / Math.max(im.width, im.height)); var c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.85)); }; im.onerror = ko; im.src = r.result; };
+      r.onerror = ko; r.readAsDataURL(file);
+    });
+  }
+
+  // ---------- Actions ----------
+  function lireChamps(pre, liste) { var d = {}; liste.forEach(function (c) { var v = F[pre + c[0]]; if (v != null) d[c[0]] = String(v).trim(); }); return d; }
+  function changerPage(p) {
+    F = {}; IMG = {};
+    S.page = p; S.menu = false; S.lanceur = false; S.msg = ''; S.err = ''; S.form = null;
+    rendre(); try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function ouvrirForm(type, item) {
+    F = {}; IMG = {};
+    if (item) { var d = item.data || {}; F.c_titre = item.titre; TYPES[type].champs.forEach(function (c) { if (c[0] !== 'titre' && d[c[0]] != null) F['c_' + c[0]] = d[c[0]]; }); }
+    S.page = type; S.form = { type: type, item: item || null }; S.menu = false; S.lanceur = false; S.msg = ''; S.err = '';
+    rendre(); try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  var ACTIONS = {
+    page: function (a) { changerPage(a); },
+    menu: function () { set({ menu: !S.menu, lanceur: false }); },
+    lanceur: function () { set({ lanceur: !S.lanceur, menu: false }); },
+    fermer: function () { set({ menu: false, lanceur: false }); },
+    theme: function (a) { try { localStorage.setItem('hsa-theme-org', a); } catch (e) {} set({ theme: a }); },
+    tuile: function (a) { if (a === 'voir') { var o = org(); if (o && o.url) go(o.url); return; } if (a === 'membre') { go(SITE + '/mon-espace'); return; } if (TYPES[a]) ouvrirForm(a); else changerPage(a); },
+    form: function (a) { ouvrirForm(a); },
+    fermerForm: function () { F = {}; IMG = {}; set({ form: null, err: '' }); },
+    edit: function (id) { var c = contenus().find(function (x) { return x.id === id; }); if (c) ouvrirForm(c.type, c); },
+    suppr: function (id) {
+      var o = org(), c = contenus().find(function (x) { return x.id === id; }); if (!c) return;
+      if (D.apercu) { set({ err: 'Aperçu : enregistrement désactivé.' }); return; }
+      rpc('orgContenu', { orgId: o.id, action: 'retirer', id: id }).then(function () { o.contenus = o.contenus.filter(function (x) { return x.id !== id; }); set({ msg: 'Élément retiré.' }); }).catch(function (e) { set({ err: e.message }); });
+    },
+    saveContenu: function (id) {
+      var o = org(), type = S.form.type, T = TYPES[type];
+      var d = lireChamps('c_', T.champs);
+      var manque = T.champs.filter(function (c) { return c[3] && c[2] !== 'image' && !d[c[0]] && !(id && c[0] === 'titre'); }).map(function (c) { return c[1]; });
+      if (manque.length) { set({ err: 'À compléter : ' + manque.join(', ') + '.' }); return; }
+      if (D.apercu) { set({ err: 'Aperçu : enregistrement désactivé.' }); return; }
+      var titre = d.titre; delete d.titre;
+      var imgs = {}; T.champs.forEach(function (c) { if (c[2] === 'image' && IMG['c_' + c[0]]) imgs[c[0]] = IMG['c_' + c[0]]; });
+      set({ envoi: true, err: '' });
+      rpc('orgContenu', { orgId: o.id, action: id ? 'modifier' : 'ajouter', id: id || null, type: type, titre: titre, data: d, images: imgs }).then(function (r) {
+        o.contenus = (o.contenus || []).filter(function (x) { return x.id !== r.id; }); o.contenus.unshift(r);
+        F = {}; IMG = {}; set({ envoi: false, form: null, msg: id ? 'Modification enregistrée. L’équipe HSA la relit.' : 'Merci ! L’équipe HSA relit ton contenu et le diffuse sous 48 heures.' });
+      }).catch(function (e) { set({ envoi: false, err: e.message }); });
+    },
+    savePage: function () {
+      var o = org(); var d = lireChamps('p_', CHAMPS_PAGE);
+      if (D.apercu) { set({ err: 'Aperçu : enregistrement désactivé.' }); return; }
+      if (IMG.p_logo) d.logo = IMG.p_logo; if (IMG.p_couverture) d.couverture = IMG.p_couverture;
+      if (!Object.keys(d).length) { set({ msg: 'Rien à enregistrer.', err: '' }); return; }
+      set({ envoi: true, msg: '', err: '' });
+      rpc('orgSave', { orgId: o.id, champs: d }).then(function (r) { Object.assign(o, r || {}); F = {}; IMG = {}; set({ envoi: false, msg: 'Page mise à jour.' }); }).catch(function (e) { set({ envoi: false, err: e.message }); });
+    },
+    addG: function () {
+      var o = org(), e = String(F.gEmail || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) { set({ err: 'Adresse e-mail invalide.', msg: '' }); return; }
+      if (D.apercu) { set({ err: 'Aperçu : enregistrement désactivé.' }); return; }
+      set({ envoi: true, err: '' });
+      rpc('orgGestionnaire', { orgId: o.id, email: e }).then(function (r) { o.gestionnaires = r; F.gEmail = ''; set({ envoi: false, msg: 'Gestionnaire ajouté.' }); }).catch(function (x) { set({ envoi: false, err: x.message }); });
+    },
+    pref: function (k) {
+      D.prefs = D.prefs || {}; var p = Object.assign({ orgAlertes: true, orgHebdo: true }, D.prefs); D.prefs[k] = !(p[k] !== false);
+      set({ msg: 'Enregistrement…' });
+      var o = {}; o[k] = D.prefs[k];
+      rpc('prefs', o).then(function () { set({ msg: 'Enregistré' }); }).catch(function () { set({ msg: 'Non enregistré, réessaie.' }); });
+    },
+    talent: function (q) { S.tq = q; ACTIONS.talentQ(); },
+    talentQ: function () {
+      var q = String(F.tq != null ? F.tq : S.tq || '').trim(); S.tq = q; if (q.length < 2) return;
+      set({ talents: 'charge' });
+      rpc('orgTalents', q).then(function (r) { set({ talents: r || [] }); }).catch(function () { set({ talents: [] }); });
+    },
+    demande: function () {
+      var d = lireChamps('d_', DEMANDE);
+      if (!d.demande || !d.organisation || !d.telephone || !d.fonction) { set({ err: 'À compléter : demande, nom de l’organisation, fonction et téléphone.' }); return; }
+      set({ envoi: true, err: '' });
+      rpc('orgDemande', d).then(function () { F = {}; set({ envoi: false, demOk: true }); }).catch(function (e) { set({ envoi: false, err: e.message }); });
+    },
+    revQ: function () {
+      var q = String(F.revq || '').trim(); if (q.length < 2) return;
+      set({ rev: 'charge' });
+      rpc('orgs', q).then(function (r) { set({ rev: r || [] }); }).catch(function () { set({ rev: [] }); });
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!b || b.disabled) return;
+    var f = ACTIONS[b.getAttribute('data-act')]; if (!f) return;
+    e.preventDefault(); f(b.getAttribute('data-arg'));
+  });
+  document.addEventListener('input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-f'); if (k) F[k] = e.target.value; });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.getAttribute('data-f')) F[t.getAttribute('data-f')] = t.value;
+    if (t.getAttribute('data-act-change') === 'org') { S.org = +t.value || 0; changerPage('accueil'); }
+    var im = t.getAttribute('data-img');
+    if (im && t.files && t.files[0]) {
+      var ok = document.querySelector('[data-imgok="' + im + '"]'); if (ok) ok.textContent = 'Préparation…';
+      compresser(t.files[0], 1600).then(function (u) { IMG[im] = u; if (ok) ok.textContent = 'Image prête'; }).catch(function () { if (ok) ok.textContent = 'Image illisible'; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.getAttribute) { var k = e.target.getAttribute('data-f'); if (k === 'tq') { F.tq = e.target.value; ACTIONS.talentQ(); } if (k === 'revq') { F.revq = e.target.value; ACTIONS.revQ(); } }
+    if (e.key === 'Escape' && (S.menu || S.lanceur)) set({ menu: false, lanceur: false });
+  });
+
+  window.addEventListener('message', function (e) {
+    var x = e.data; if (!x || !x.type || x.type === 'rpc') return;
+    if (x.type === 'organisation' || x.type === 'erreur') { D = x; if (x.page) S.page = x.page; rendre(); }
+  });
+  window.__orgDonnees = function (x) { D = x; rendre(); };
+  rendre();
+  if (window.__hsaClic) window.__hsaClic();
+  try { window.parent.postMessage({ action: 'ready' }, '*'); } catch (e) {}
+})();
+</script>
+</body></html>
