@@ -717,6 +717,22 @@ background:#1a0a02;color-scheme:light}
   <div class="bandeau"><span class="pill p-at">{{bandeauPill}}</span><p>Sans Pass Premium : pas de création de page, vitrine limitée à l’organisation du profil, opportunités en version courte, pas de coaching. Les cadenas montrent ce qui est réservé.</p><a class="btn btn-or btn-p" href="https://www.hubscientifiqueafricain.com/chercheurs-premium">Activer mon Pass</a></div>
 </sc-if>
 
+<!-- ================= DONNÉES RÉELLES ================= -->
+<sc-if value="{{p.reel}}" hint-placeholder-val="{{false}}">
+  <section class="hero"><p class="eyebrow">{{rp.eyebrow}}</p><h1 style="margin-top:6px">{{rp.titre}}</h1><p class="doux" style="margin-top:6px">{{rp.sous}}</p></section>
+  <sc-if value="{{rp.aKpis}}" hint-placeholder-val="{{true}}"><section class="k4"><sc-for list="{{rp.kpis}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend neutre">{{k.t}}</span></div></sc-for></section></sc-if>
+  <sc-for list="{{rp.blocs}}" as="b" hint-placeholder-count="2">
+    <section class="carte"><div class="tete"><div><p class="eyebrow">{{b.eyebrow}}</p><h2>{{b.titre}}</h2><sc-if value="{{b.sous}}" hint-placeholder-val="{{false}}"><p class="doux" style="margin-top:4px;font-size:14px">{{b.sous}}</p></sc-if></div></div>
+      <sc-if value="{{b.code}}" hint-placeholder-val="{{false}}"><div class="copie"><code>{{b.code}}</code><button class="btn btn-or" style="min-height:40px;padding:8px 14px" onClick="{{b.copier}}">{{b.copieLib}}</button></div></sc-if>
+      <sc-if value="{{b.barres}}" hint-placeholder-val="{{false}}"><sc-for list="{{b.barres}}" as="x" hint-placeholder-count="4"><div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px"><span class="lb">{{x.n}}</span><b class="num">{{x.v}}</b></div><div class="barre"><i style="width:{{x.w}}%"></i></div></div></sc-for></sc-if>
+      <sc-if value="{{b.table}}" hint-placeholder-val="{{false}}"><div class="defile"><table class="table"><thead><tr><sc-for list="{{b.table.cols}}" as="c" hint-placeholder-count="3"><th>{{c.t}}</th></sc-for></tr></thead><tbody><sc-for list="{{b.table.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><td class="{{c.cls}}">{{c.t}}</td></sc-for></tr></sc-for></tbody></table></div></sc-if>
+      <sc-for list="{{b.lignes}}" as="x" hint-placeholder-count="3"><div class="ligne"><div class="vig">{{x.i}}</div><div style="flex:1;min-width:0"><sc-if value="{{x.href}}" hint-placeholder-val="{{false}}"><a class="lien-t" href="{{x.href}}">{{x.t}}</a></sc-if><sc-if value="{{x.sansLien}}" hint-placeholder-val="{{true}}"><p class="t">{{x.t}}</p></sc-if><sc-if value="{{x.m}}" hint-placeholder-val="{{true}}"><p class="m">{{x.m}}</p></sc-if></div><sc-if value="{{x.s}}" hint-placeholder-val="{{false}}"><span class="pill {{x.pc}}">{{x.s}}</span></sc-if></div></sc-for>
+      <sc-if value="{{b.vide}}" hint-placeholder-val="{{false}}"><p class="doux" style="padding:10px 0;font-size:14px">{{b.vide}}</p></sc-if>
+      <sc-if value="{{b.aCtas}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><sc-for list="{{b.ctas}}" as="c" hint-placeholder-count="2"><sc-if value="{{c.href}}" hint-placeholder-val="{{true}}"><a class="btn {{c.cls}}" href="{{c.href}}">{{c.lib}}</a></sc-if><sc-if value="{{c.go}}" hint-placeholder-val="{{false}}"><button class="btn {{c.cls}}" onClick="{{c.go}}">{{c.lib}}</button></sc-if></sc-for></div></sc-if>
+    </section>
+  </sc-for>
+</sc-if>
+
 <!-- ================= EN PRÉPARATION ================= -->
 <sc-if value="{{p.prep}}" hint-placeholder-val="{{false}}">
   <section class="carte"><p class="eyebrow">{{prep.eyebrow}}</p><h2 style="margin-top:6px">{{prep.titre}}</h2><p class="doux" style="font-size:15px;margin-top:8px;max-width:64ch">{{prep.texte}}</p>
@@ -1539,12 +1555,76 @@ class Component extends DCLogic {
     };
     const noms = { accueil: "Accueil", impact: "Impact", analytique: "Analytique", evenements: "Événements", groupes: "Groupes", membres: "Membres", bibliotheque: "Bibliothèque", opportunites: "Opportunités", elearning: "E-learning", offres: "Offres", vitrine: "Vitrine", partenariats: "Partenariats", revenu: "Revenu", liens: "Liens", abonnement: "Abonnement", parametres: "Paramètres", suggestions: "Suggestions", fiches: "Fiches grand public" };
     const idDe = {}; Object.keys(noms).forEach((k) => { idDe[noms[k]] = k; });
-    v.groupes = v.groupes.map((g) => ({ nom: g.nom, items: g.items.map((it) => { const id = idDe[it.nom]; let badge = ""; if (PREP[id] && id !== "offres" && id !== "vitrine" && id !== "parametres") badge = "Bientôt"; if (id === "opportunites" && opps.length) badge = String(opps.length); if (charge && !prem && (id === "vitrine" || id === "abonnement")) badge = "Pass"; return Object.assign({}, it, { badge }); }) }));
+    v.groupes = v.groupes.map((g) => ({ nom: g.nom, items: g.items.map((it) => { const id = idDe[it.nom]; let badge = ""; if (id === "opportunites" && opps.length) badge = String(opps.length); if (charge && !prem && (id === "vitrine" || id === "abonnement")) badge = "Pass"; return Object.assign({}, it, { badge }); }) }));
 
-    const p = Object.assign({}, v.p, { prep: false });
+    const p = Object.assign({}, v.p, { prep: false, reel: false });
     let prepD = { eyebrow: "", titre: "", texte: "", ctas: [] };
     if (PREP[s.page]) { Object.keys(p).forEach((k) => { p[k] = false; }); p.prep = true; prepD = PREP[s.page]; }
     prepD = Object.assign({}, prepD, { ctas: prepD.ctas.map((c) => ({ lib: c.lib, cls: c.cls, href: c.href || "", go: c.go || false })) });
+    // ===== Pages branchées sur les vraies données =====
+    const A = R.ambassadeur || { estAmbassadeur: false };
+    const ORGS = Array.isArray(R.organisations) ? R.organisations : [];
+    const EVTS = Array.isArray(R.evenements) ? R.evenements : [];
+    const comms = arts.reduce((a, x) => a + Number(x.commentaires || 0), 0);
+    const F = (x) => nb(x) + " F";
+    const cta = (lib, cls, href, go) => ({ lib, cls, href: href || "", go: go || false });
+    const bloc = (o) => Object.assign({ eyebrow: "", titre: "", sous: "", code: "", copier: false, copieLib: "", barres: false, table: false, lignes: [], vide: "", ctas: [], aCtas: false }, o, { aCtas: !!(o.ctas && o.ctas.length) });
+    const ligne = (o) => Object.assign({ i: "", t: "", m: "", s: "", pc: "p-in", href: "", sansLien: !o.href }, o);
+    const table = (cols, rows) => ({ cols: cols.map((t) => ({ t })), rows: rows.map((r) => ({ cells: r.map((c, k) => ({ t: String(c), cls: k ? "num" : "" })) })) });
+    const attente = charge ? "" : "Chargement de tes données…";
+    // Score d'impact : calcul transparent à partir des vraies données
+    const ptsLect = Math.min(40, Math.floor(vues / 100));
+    const ptsReac = Math.min(20, Math.floor((likes + comms) / 5));
+    const ptsEtud = Math.min(25, arts.length * 5);
+    const ptsProf = (M.photo ? 5 : 0) + (prem ? 10 : 0);
+    const score = ptsLect + ptsReac + ptsEtud + ptsProf;
+    const NIV = [["Curieux", 0], ["Explorateur", 20], ["Voix montante", 40], ["Passeur de savoir", 60], ["Étoile HSA", 80], ["Légende HSA", 95]];
+    let niv = 0; NIV.forEach((n, k) => { if (score >= n[1]) niv = k; });
+    const suiv = NIV[niv + 1];
+    const parMois = {}; arts.forEach((a) => { const d = new Date(a.date); if (isNaN(d)) return; const k = d.toISOString().slice(0, 7); parMois[k] = (parMois[k] || 0) + Number(a.vues || 0); });
+    const mois = Object.keys(parMois).sort().slice(-6); const maxM = Math.max(1, ...mois.map((k) => parMois[k]));
+    const tri = arts.slice().sort((a, b) => Number(b.vues || 0) - Number(a.vues || 0));
+    const depuisJ = M.depuis ? Math.max(0, Math.floor((Date.now() - new Date(M.depuis)) / 86400000)) : null;
+    const filleuls = Array.isArray(A.filleuls) ? A.filleuls : [];
+    const REEL = {
+      impact: () => ({ eyebrow: "Impact", titre: charge ? "Ton score d’impact HSA : " + score + " sur 100" : "Ton score d’impact HSA", sous: charge ? "Niveau " + NIV[niv][0] + (suiv ? " · encore " + (suiv[1] - score) + " points pour " + suiv[0] : "") + ". Calculé à partir de tes vraies lectures, réactions et études." : attente,
+        kpis: [{ l: "Lectures", v: nb(vues), t: ptsLect + " / 40 points" }, { l: "J’aime et commentaires", v: nb(likes + comms), t: ptsReac + " / 20 points" }, { l: "Études publiées", v: nb(arts.length), t: ptsEtud + " / 25 points" }, { l: "Profil", v: ptsProf + " / 15", t: (M.photo ? "photo ajoutée" : "ajoute ta photo") + (prem ? " · Pass actif" : " · sans Pass") }],
+        blocs: [
+          bloc({ eyebrow: "Ton parcours", titre: "Niveaux", lignes: NIV.map((n, k) => ligne({ i: String(k + 1), t: n[0], m: "À partir de " + n[1] + " points", s: k < niv ? "Atteint" : k === niv ? "Ton niveau" : "", pc: k <= niv ? "p-ok" : "p-in" })) }),
+          bloc({ eyebrow: "Tes meilleurs contenus", titre: "Ce qui fait ton impact", table: tri.length ? table(["Contenu", "Lectures", "J’aime", "Commentaires"], tri.slice(0, 8).map((a) => [a.titre || "Article", nb(a.vues), nb(a.likes), nb(a.commentaires)])) : false, vide: tri.length ? "" : (attente || "Pas encore d’article : publie ta première étude pour lancer ton score."), ctas: tri.length ? [] : [cta("Publier un article", "btn-or", "", () => window.__hsaForm("article"))] }),
+          bloc({ eyebrow: "Transparence", titre: "Comment ton score est calculé", lignes: [ligne({ i: "40", t: "Lectures", m: "1 point par tranche de 100 lectures de tes articles et études, jusqu’à 40 points." }), ligne({ i: "20", t: "Réactions", m: "1 point pour 5 j’aime ou commentaires, jusqu’à 20 points." }), ligne({ i: "25", t: "Études publiées", m: "5 points par étude publiée ou revendiquée sur HSA, jusqu’à 25 points." }), ligne({ i: "15", t: "Profil", m: "5 points avec une photo de profil, 10 points avec le Pass Premium." })] })
+        ] }),
+      analytique: () => ({ eyebrow: "Analytique", titre: "Tes statistiques sur HSA", sous: charge ? ("Membre depuis " + (dt(M.depuis) || "peu") + (depuisJ !== null ? ", soit " + nb(depuisJ) + " jours." : ".")) : attente,
+        kpis: [{ l: "Lectures totales", v: nb(vues), t: "toutes tes publications" }, { l: "Moyenne par contenu", v: nb(arts.length ? Math.round(vues / arts.length) : 0), t: "lectures" }, { l: "J’aime", v: nb(likes), t: "au total" }, { l: "Commentaires", v: nb(comms), t: "au total" }],
+        blocs: [
+          bloc({ eyebrow: "Par mois de publication", titre: "Lectures des contenus publiés chaque mois", barres: mois.length ? mois.map((k) => ({ n: new Date(k + "-01").toLocaleDateString("fr-FR", { month: "long", year: "numeric" }), v: nb(parMois[k]), w: String(Math.round(parMois[k] / maxM * 100)) })) : false, vide: mois.length ? "" : (attente || "Les statistiques apparaîtront dès ta première publication.") }),
+          bloc({ eyebrow: "Détail", titre: "Toutes tes publications", table: arts.length ? table(["Contenu", "Date", "Lectures", "J’aime"], arts.map((a) => [a.titre || "Article", dt(a.date), nb(a.vues), nb(a.likes)])) : false, vide: arts.length ? "" : (attente || "Aucune publication pour l’instant."), ctas: [cta("Publier un article", "btn-or", "", () => window.__hsaForm("article"))] })
+        ] }),
+      revenu: () => A.estAmbassadeur
+        ? ({ eyebrow: "Ambassadeur", titre: "Tes gains : " + F(A.totalGagne || 0), sous: (A.rang ? A.rang + "e sur " + nb(A.nbAmbassadeurs) + " ambassadeurs cette semaine. " : "") + "Montants calculés à partir de tes adhésions enregistrées.",
+          kpis: [{ l: "Gagné au total", v: F(A.totalGagne || 0), t: nb(A.nbPayants || 0) + " adhésions payées" }, { l: "Déjà versé", v: F(A.totalVerse || 0), t: "" }, { l: "À recevoir", v: F(A.aVerser || 0), t: "au prochain versement" }, { l: "Filleuls", v: nb(A.nbFilleuls || 0), t: "inscrits avec ton code" }],
+          blocs: [
+            bloc({ eyebrow: "Versements", titre: "Historique des versements", table: (A.versements || []).length ? table(["Date", "Montant"], A.versements.map((x) => [dt(x.date), F(x.montant)])) : false, vide: (A.versements || []).length ? "" : "Aucun versement pour l’instant." }),
+            bloc({ eyebrow: "Grille", titre: "Ce que te rapporte chaque adhésion", lignes: [ligne({ i: "2k", t: "Pass à 2 000 F", m: "400 F pour toi, 100 F pour ton équipe." }), ligne({ i: "10k", t: "Pass à 10 000 F", m: "1 000 F pour toi, 500 F pour ton équipe." }), ligne({ i: "+5k", t: "Bonus", m: "5 000 F à chaque série de 10 adhésions à 10 000 F." })], ctas: [cta("Mon espace ambassadeur", "btn-v", SITE + "/espace-ambassadeur")] })
+          ] })
+        : ({ eyebrow: "Ambassadeur", titre: charge ? "Deviens ambassadeur HSA" : "Tes gains d’ambassadeur", sous: charge ? "Fais adhérer des chercheurs avec ton code et touche une récompense à chaque adhésion." : attente, kpis: [],
+          blocs: [bloc({ eyebrow: "Grille", titre: "Ce que rapporte chaque adhésion", lignes: [ligne({ i: "2k", t: "Pass à 2 000 F", m: "400 F pour toi, 100 F pour ton équipe." }), ligne({ i: "10k", t: "Pass à 10 000 F", m: "1 000 F pour toi, 500 F pour ton équipe." }), ligne({ i: "+5k", t: "Bonus", m: "5 000 F à chaque série de 10 adhésions à 10 000 F." })], ctas: [cta("Devenir ambassadeur", "btn-or", SITE + "/ambassadeurs")] })] }),
+      liens: () => A.estAmbassadeur
+        ? ({ eyebrow: "Ambassadeur", titre: "Ton code : " + A.code, sous: "Partage ton lien : chaque adhésion faite avec ton code t’est attribuée.", kpis: [{ l: "Inscrits avec ton code", v: nb(A.nbFilleuls || 0), t: "" }, { l: "Adhésions payées", v: nb(A.nbPayants || 0), t: "" }],
+          blocs: [
+            bloc({ eyebrow: "Ton lien d’invitation", titre: "À partager partout", code: A.lien || "", copier: () => { try { navigator.clipboard.writeText(A.lien); } catch (e) {} set({ copie: true }); setTimeout(() => this.setState({ copie: false }), 2500); }, copieLib: s.copie ? "Copié" : "Copier", ctas: [cta("Partager sur WhatsApp", "btn-v", "", () => window.open("https://wa.me/?text=" + encodeURIComponent("Rejoins HSA, le réseau social scientifique n°1 dédié à la valorisation des résultats de la recherche : " + A.lien), "_blank"))] }),
+            bloc({ eyebrow: "Tes filleuls", titre: "Inscrits avec ton code", lignes: filleuls.slice(0, 30).map((f) => ligne({ i: sig(f.nom), t: f.nom, m: [dt(f.date), f.campus].filter(Boolean).join(" · "), s: f.statut, pc: /pay|vers/i.test(f.statut) ? "p-ok" : "p-at" })), vide: filleuls.length ? "" : "Personne ne s’est encore inscrit avec ton code." })
+          ] })
+        : ({ eyebrow: "Ambassadeur", titre: charge ? "Tu n’as pas encore de code ambassadeur" : "Tes liens d’invitation", sous: charge ? "Deviens ambassadeur pour recevoir ton code et ton lien d’invitation." : attente, kpis: [], blocs: [bloc({ titre: "Comment devenir ambassadeur", lignes: [ligne({ i: "1", t: "Candidate sur la page Ambassadeurs" }), ligne({ i: "2", t: "Reçois ton code et ton lien" }), ligne({ i: "3", t: "Partage-les et suis tes gains ici" })], ctas: [cta("Devenir ambassadeur", "btn-or", SITE + "/ambassadeurs")] })] }),
+      vitrine: () => ({ eyebrow: "Vitrine", titre: ORGS.length ? "Tes organisations sur HSA" : "Mets en avant ton organisation", sous: ORGS.length ? ORGS.length + " organisation(s) liée(s) à ton compte." : (attente || "Aucune organisation n’est encore liée à ton adresse e-mail."), kpis: [],
+        blocs: [bloc({ eyebrow: "Annuaire HSA", titre: ORGS.length ? "Tes fiches" : "Lier ton organisation", lignes: ORGS.map((o) => ligne({ i: sig(o.nom), t: o.nom, href: o.url, sansLien: false, m: [o.type, o.localisation].filter(Boolean).join(" · "), s: o.verifiee ? "Page vérifiée" : "", pc: "p-ok" })), vide: ORGS.length ? "" : "Laboratoire, université, entreprise issue de la recherche ou ONG : lie-la à ton compte pour qu’elle apparaisse dans l’annuaire avec son logo.", ctas: [cta(ORGS.length ? "Modifier mes infos" : "Lier mon organisation", "btn-or", SITE + "/mon-organisation"), cta("Voir l’annuaire", "btn-v", SITE + "/organisations")] })] }),
+      partenariats: () => ({ eyebrow: "Partenariats", titre: "Tes partenariats", sous: "Les demandes de partenariat passent par l’équipe HSA, qui te met en relation.", kpis: [],
+        blocs: [bloc({ eyebrow: "Demandes", titre: "Proposer ou chercher un partenaire", lignes: [ligne({ i: "1", t: "Décris ton besoin ou ton offre de collaboration" }), ligne({ i: "2", t: "HSA identifie les bons interlocuteurs (chercheurs, entreprises, ONG, institutions)" }), ligne({ i: "3", t: "Tu reçois la mise en relation par e-mail" })], ctas: [cta("Proposer un partenariat", "btn-or", "", () => window.__hsaForm("part")), cta("Chercher un co-auteur", "btn-v", "", () => window.__hsaForm("collab"))] })] }),
+      evenements: () => ({ eyebrow: "Événements", titre: "Les prochains événements HSA", sous: EVTS.length ? EVTS.length + " événement(s) à venir." : (attente || "Aucun événement programmé pour le moment."), kpis: [],
+        blocs: [bloc({ eyebrow: "Agenda", titre: "À venir", lignes: EVTS.map((e) => ligne({ i: e.date ? new Date(e.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—", t: e.titre, href: e.url, sansLien: false, m: [dt(e.date), e.lieu].filter(Boolean).join(" · ") })), vide: EVTS.length ? "" : "Reviens bientôt, ou annonce ton propre événement.", ctas: [cta("Voir tous les événements", "btn-v", SITE + "/events"), cta("Annoncer un événement", "btn-or", "", () => window.__hsaForm("evenement"))] })] })
+    };
+    let rp = { eyebrow: "", titre: "", sous: "", kpis: [], aKpis: false, blocs: [] };
+    if (REEL[s.page]) { Object.keys(p).forEach((k) => { p[k] = false; }); p.reel = true; rp = REEL[s.page](); rp.aKpis = !!(rp.kpis && rp.kpis.length); }
 
     let liste = v.liste;
     if (v.p.liste) {
@@ -1567,7 +1647,7 @@ class Component extends DCLogic {
     const faits = etapes.filter((e) => e[0]).length;
 
     return Object.assign(v, {
-      demo: false, p, prep: prepD, liste, premium: prem, gratuit: charge && !prem,
+      demo: false, p, prep: prepD, rp, liste, premium: prem, gratuit: charge && !prem,
       dispo: [{ t: "Accueil", m: "Tes publications et opportunités", go: pageGo("accueil") }, { t: "Fiches grand public", m: "Crée et télécharge ta fiche de vulgarisation", go: pageGo("fiches") }, { t: "E-learning", m: "Formations et fellowships", go: pageGo("elearning") }],
       initiales: ini, bandeauPill: "Compte gratuit",
       bonjour: prenom ? "Bonjour " + prenom : "Bonjour",
