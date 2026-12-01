@@ -18,6 +18,7 @@ const normer = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[�
 const VIDES = ['universite', 'recherche', 'sciences', 'science', 'institut', 'master', 'doctorat', 'etudiant', 'etudiante', 'chercheur', 'chercheuse', 'afrique', 'africain', 'africaine', 'pour', 'dans', 'avec', 'des', 'les', 'and', 'the', 'etude', 'etudes', 'appel', 'programme', 'bourse', 'bourses', 'candidature', 'candidatures', 'ouvert', 'ouverte', 'internationale', 'international', 'national', 'nationale', 'recrute', 'offre', 'poste', 'jeunes', 'femmes', 'projet', 'projets', 'prix', '2026', '2027', 'doctorant', 'doctorante', 'doctorants', 'doctoral', 'doctorale', 'doctorales', 'salarie', 'salariee', 'finance', 'financee', 'financement', 'financements', 'universitaire', 'centre', 'ecole', 'faculte', 'departement', 'laboratoire', 'postdoc', 'postdoctoral', 'postdoctorale', 'post', 'chaire', 'contrat', 'emploi', 'stage', 'mobilite', 'reseau', 'marie', 'curie', 'europeen', 'europeenne', 'monde', 'mondial', 'nouveau', 'nouvelle', 'cette', 'entre', 'leur', 'sont', 'plus', 'tout', 'tous', 'sous', 'vers', 'chez', 'apres', 'avant', 'date', 'limite', 'salaire', 'mois', 'brut', 'annee', 'annees'];
 const mots = (t) => new Set(normer(t).split(/[^a-z0-9]+/).filter((w) => w.length > 4 && !VIDES.includes(w)));
 const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const couper = (t, n) => (t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…');
 const fmt = (n) => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
 function champsProfil(mb) {
@@ -51,7 +52,7 @@ async function prefsParMembre() {
 async function opportunitesDepuis(depuis) {
   const r = await wixData.query('Blog/Posts').hasSome('categories', [CAT_OPPORTUNITES]).ge('publishedDate', depuis)
     .descending('publishedDate').limit(100).find(OPTS);
-  return r.items.map((p) => ({ titre: p.title, url: SITE + p.postPageUrl, extrait: (p.excerpt || '').slice(0, 180), mots: mots(p.title) }));
+  return r.items.map((p) => ({ titre: p.title, url: SITE + p.postPageUrl, extrait: couper(p.excerpt || '', 170), mots: mots(p.title) }));
 }
 
 function pourMembre(m, opps) {
@@ -96,7 +97,7 @@ export async function preparerAlertes(seulement) {
     if (!choix.length) return;
     const titre = choix.length > 1 ? choix.length + ' nouvelles opportunités pour toi' : 'Une nouvelle opportunité pour toi';
     const corps = '<p style="margin:0 0 16px">Bonjour ' + esc(m.prenom || '') + ',</p>'
-      + '<p style="margin:0 0 16px">Voici ' + (choix.length > 1 ? 'les opportunités publiées' : 'l’opportunité publiée') + ' sur HSA ces dernières 24 heures qui correspondent à ton profil.</p>' + listeOpps(choix);
+      + '<p style="margin:0 0 16px">Voici ' + (choix.length > 1 ? 'les opportunités publiées' : 'l’opportunité publiée') + ' sur HSA ces dernières 24 heures qui ' + (choix.length > 1 ? 'correspondent' : 'correspond') + ' à ton profil.</p>' + listeOpps(choix);
     lignes.push({ memberId: m.id, email: m.email, prenom: m.prenom, type: 'alerte', jour, statut: 'a_envoyer',
       sujet: titre + ' sur HSA', html: gabarit(titre, corps, { texte: 'Voir toutes les opportunités', url: ESPACE }) });
   });
