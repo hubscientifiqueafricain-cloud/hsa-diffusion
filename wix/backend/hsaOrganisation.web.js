@@ -61,8 +61,19 @@ async function mesOrgsBrutes(m) {
   return { miennes, orgs, revs };
 }
 
+// Accès réservé aux organisations abonnées à Solutions HSA (formule mensuelle ou annuelle active et payée).
+async function abonne(m) {
+  if (m.id === OWNER) return true;
+  const s = await solutionsDe(m.id);
+  return !!s.actif;
+}
+async function exigerAbonnement(m) {
+  if (!(await abonne(m))) throw new Error('Espace réservé aux organisations abonnées à Solutions HSA.');
+}
+
 async function verifier(orgId) {
   const m = await moi();
+  await exigerAbonnement(m);
   const r = await wixData.get('Organisations', orgId, OPTS);
   if (!r) throw new Error('Fiche introuvable.');
   const revs = await revendications(m.id);
@@ -112,7 +123,7 @@ async function solutionsDe(memberId) {
   return safe(async () => {
     const r = await elevate(orders.managementListOrders)({ buyerIds: [memberId] });
     const list = (r && (r.orders || r)) || [];
-    const o = list.find((x) => SOLUTIONS_PLAN_IDS.includes(x.planId) && ['ACTIVE', 'PENDING'].includes(x.status));
+    const o = list.find((x) => SOLUTIONS_PLAN_IDS.includes(x.planId) && x.status === 'ACTIVE' && !['UNPAID', 'FAILED', 'PENDING', 'REFUNDED'].includes(x.lastPaymentStatus));
     return o ? { actif: true, formule: o.planId === SOLUTIONS_PLAN_IDS[1] ? 'annuelle' : 'mensuelle', fin: o.endDate || null } : { actif: false };
   }, { actif: false });
 }
@@ -141,6 +152,8 @@ async function opportunitesRecentes() {
 
 export const getEspaceOrganisation = webMethod(Permissions.SiteMember, async () => {
   const m = await moi();
+  const abo = await solutionsDe(m.id);
+  if (!abo.actif && m.id !== OWNER) return { type: 'organisation', verrou: true, membre: { nom: m.nom }, solutions: abo };
   const { miennes, orgs, revs } = await mesOrgsBrutes(m);
   let liste = miennes, apercu = false;
   if (!liste.length && m.id === OWNER) {
@@ -158,10 +171,10 @@ export const getEspaceOrganisation = webMethod(Permissions.SiteMember, async () 
       x.contenus = contenus;
       return x;
     })),
-    solutionsDe(m.id), recusDe(m.email), prefsDe(m.id), opportunitesRecentes()
+    abo, recusDe(m.email), prefsDe(m.id), opportunitesRecentes()
   ]);
   const enAttente = revs.filter((r) => !/^valid/i.test(String(r.statut || '').trim())).map((r) => ({ nom: r.title, statut: r.statut }));
-  return { type: 'organisation', membre: { nom: m.nom, email: m.email }, orgs: fiches, apercu, solutions, recus, prefs, opportunites, enAttente };
+  return { type: 'organisation', membre: { nom: m.nom, email: m.email }, orgs: fiches, apercu, adminSansAbo: !abo.actif, solutions, recus, prefs, opportunites, enAttente };
 });
 
 // ---------- Ma page ----------
@@ -237,6 +250,7 @@ function champsProfil(mb) {
   return { univ: val(/universit|institutions-de-formation/), disc: val(/disciplin/), cles: [val(/mots-cles/), val(/themes-de-recherche|themes de recherche/)].join(' '), titre: (mb.profile && mb.profile.title) || '' };
 }
 export const orgTalents = webMethod(Permissions.SiteMember, async (q) => {
+  await exigerAbonnement(await moi());
   const mots = normer(q).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
   if (!mots.length) return [];
   const [res0, prefs] = await Promise.all([
