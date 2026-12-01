@@ -29,7 +29,25 @@
     ressource: SITE + "/file-share",
     offre: SITE + "/publier"
   };
-  window.__hsaForm = function (id) { window.__hsaGo(FORMS[id] || SITE + "/publier"); };
+  window.__hsaForm = function (id) {
+    if (id === "article" && window.__hsaPage) { window.__hsaPage("article"); return; }
+    window.__hsaGo(FORMS[id] || SITE + "/publier");
+  };
+  // Appels au code de la page Wix (préférences, article, annuaire), avec réponse.
+  var attente = {}, num = 0;
+  window.__hsaRpc = function (fn, args) {
+    return new Promise(function (ok, ko) {
+      var id = "r" + (++num) + "_" + Date.now();
+      attente[id] = { ok: ok, ko: ko };
+      setTimeout(function () { if (attente[id]) { delete attente[id]; ko(new Error("Le site ne répond pas. Réessaie dans un instant.")); } }, 60000);
+      try { window.parent.postMessage({ action: "rpc", id: id, fn: fn, args: args }, "*"); } catch (e) { delete attente[id]; ko(e); }
+    });
+  };
+  window.addEventListener("message", function (e) {
+    var x = e.data; if (!x || x.type !== "rpc" || !attente[x.id]) return;
+    var a = attente[x.id]; delete attente[x.id];
+    if (x.ok) a.ok(x.r); else a.ko(new Error(x.err || "Erreur"));
+  });
   // Les liens internes ouvrent la page dans le site, pas dans le cadre.
   window.__hsaClic = function () {
     if (window.__hsaClicPose) return; window.__hsaClicPose = true;
@@ -667,6 +685,14 @@ background:#1a0a02;color-scheme:light}
 .avatar{display:none}
 }
 .tdiv{display:table;width:100%;border-collapse:collapse;font-size:14px}.tdiv .tc.num,.tdiv .th.num{white-space:nowrap;text-align:right}.tdiv .tr{display:table-row}.tdiv .tc{overflow-wrap:anywhere}.tdiv .tc{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--bord)}.tdiv .th{font-size:12px;color:var(--faible);font-weight:700;padding:8px}.hsa.clair .tdiv .tc{border-color:rgba(60,35,10,.1)}@media (max-width:380px){.top{gap:6px;padding:10px 10px;flex-wrap:nowrap}.top .ib{width:38px;height:38px;border-radius:11px}.top a.ib,.top .ib[aria-label^="Passer en mode"]{display:none}.top .creer{width:38px;min-height:38px;height:38px}.top .titre small{font-size:11px}.top .titre b{font-size:15px}.contenu{padding:14px 10px 32px}}
+.toggle>div:first-child{flex:1;min-width:0}
+.lien-b{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;flex:1;min-width:0}.lien-b:hover{color:var(--ort);text-decoration:underline}
+.opp-c{display:block;text-decoration:none;color:var(--texte);transition:transform .15s}.opp-c:hover{transform:translateY(-2px);color:var(--texte)}
+.form-art{display:grid;gap:12px;margin-top:14px}.form-art .champ input,.form-art .champ textarea,.form-art .champ select{width:100%}
+.form-art textarea{min-height:96px}.art-sec{margin-top:10px;padding-top:14px;border-top:1px solid var(--grille);color:var(--ort)}
+.art-msg{font-size:14px;font-weight:600}.art-msg.err{color:#c0392b}.art-ok{font-size:12px;color:var(--faible);font-weight:500}
+.rech{display:grid;gap:10px;margin-top:16px}.rech input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bord);background:var(--champ);font:inherit;font-size:15px;color:var(--texte)}
+.niv-c{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.niv-c span{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--champ);color:var(--faible)}.niv-c span.on{background:var(--or);color:#23140a}
 @media (max-width:420px){.tuile{font-size:11px}.k4{grid-template-columns:1fr 1fr}.kpi .val{font-size:22px}}
 </style>
 </helmet>
@@ -676,7 +702,7 @@ background:#1a0a02;color-scheme:light}
 <sc-if value="{{lanceurOuvert}}" hint-placeholder-val="{{false}}"><button class="voile" style="background:transparent;z-index:15" aria-label="Fermer les raccourcis" onClick="{{fermerTout}}"></button></sc-if>
 
 <aside class="side {{sideCls}}" aria-label="Menu de l’espace membre">
-  <div class="logo"><div class="logo-m">HSA</div><div><b>Mon espace</b><span>Hub Scientifique Africain</span></div></div>
+  <div class="logo"><img class="logo-m" src="data:image/png;base64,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" alt="HSA" width="36" height="36" style="object-fit:cover;padding:0"><div><b>Mon espace</b><span>Hub Scientifique Africain</span></div></div>
   <sc-if value="{{demo}}" hint-placeholder-val="{{false}}"><div class="demo-sw" style="margin:0 0 12px">Maquette : voir l’espace comme
     <div class="sw"><button class="{{swPrem}}" onClick="{{setPrem}}">Membre Premium</button><button class="{{swGratuit}}" onClick="{{setGratuit}}">Non payé</button></div>
   </div></sc-if>
@@ -759,11 +785,11 @@ background:#1a0a02;color-scheme:light}
     </section>
     <section class="carte"><div class="tete"><div><p class="eyebrow">À faire</p><h2>{{afaireTitre}}</h2></div></div>
       <div class="barre" style="margin-bottom:12px"><i style="width:{{afairePct}}%"></i></div>
-      <sc-for list="{{afaire}}" as="x" hint-placeholder-count="4"><div class="ligne"><span class="pill {{x.pc}}">{{x.s}}</span><p class="t" style="font-weight:500">{{x.t}}</p></div></sc-for>
+      <sc-for list="{{afaire}}" as="x" hint-placeholder-count="4"><div class="ligne"><span class="pill {{x.pc}}">{{x.s}}</span><button class="lien-b t" style="font-weight:500" onClick="{{x.go}}">{{x.t}}</button><sc-if value="{{x.todo}}" hint-placeholder-val="{{true}}"><button class="btn btn-v btn-p" onClick="{{x.go}}">{{x.lib}}</button></sc-if></div></sc-for>
     </section>
   </div>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Pour toi</p><h2>Opportunités qui correspondent à ton profil</h2></div><button class="btn btn-v" onClick="{{goOpportunites}}">Tout voir</button></div>
-    <div class="k3"><sc-for list="{{opps}}" as="o" hint-placeholder-count="3"><div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-at">{{o.type}}</span><p class="t" style="font-weight:700;margin-top:8px">{{o.t}}</p><p class="faible" style="font-size:12px;margin-top:4px">{{o.d}}</p></div></sc-for></div>
+    <div class="k3"><sc-for list="{{opps}}" as="o" hint-placeholder-count="3"><a class="carte opp-c" href="{{o.href}}" style="padding:16px;background:var(--champ)"><span class="pill p-at">{{o.type}}</span><p class="t" style="font-weight:700;margin-top:8px">{{o.t}}</p><p class="faible" style="font-size:12px;margin-top:4px">{{o.d}}</p><p style="font-size:13px;font-weight:700;margin-top:8px;color:var(--ort)">Voir l’opportunité →</p></a></sc-for></div>
   </section>
 </sc-if>
 
@@ -861,10 +887,32 @@ background:#1a0a02;color-scheme:light}
   <section class="carte"><div class="tete"><div><p class="eyebrow">{{liste.eyebrow}}</p><h2>{{liste.titre}}</h2><p class="doux" style="margin-top:4px;font-size:14px">{{liste.sous}}</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{liste.ctas}}" as="c" hint-placeholder-count="2"><sc-if value="{{c.href}}" hint-placeholder-val="{{true}}"><a class="btn {{c.cls}}" href="{{c.href}}">{{c.lib}}</a></sc-if><sc-if value="{{c.go}}" hint-placeholder-val="{{false}}"><button class="btn {{c.cls}}" onClick="{{c.go}}">{{c.lib}}</button></sc-if></sc-for></div></div>
     <sc-if value="{{liste.periodes}}" hint-placeholder-val="{{false}}"><div class="onglets" role="group" aria-label="Période" style="margin-bottom:10px"><sc-for list="{{liste.periodes}}" as="o" hint-placeholder-count="4"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div></sc-if>
-    <sc-for list="{{liste.items}}" as="x" hint-placeholder-count="4"><div class="ligne"><div class="vig">{{x.i}}</div><div style="flex:1;min-width:0"><sc-if value="{{x.href}}" hint-placeholder-val="{{false}}"><a class="lien-t" href="{{x.href}}">{{x.t}}</a></sc-if><sc-if value="{{x.sansLien}}" hint-placeholder-val="{{true}}"><p class="t">{{x.t}}</p></sc-if><p class="m">{{x.m}}</p></div><sc-if value="{{x.go}}" hint-placeholder-val="{{false}}"><button class="btn btn-p {{x.bcls}}" onClick="{{x.go}}">{{x.s}}</button></sc-if><sc-if value="{{x.pill}}" hint-placeholder-val="{{true}}"><span class="pill {{x.pc}}">{{x.s}}</span></sc-if></div></sc-for>
+    <sc-for list="{{liste.items}}" as="x" hint-placeholder-count="4"><div class="ligne"><div class="vig" style="{{x.vigSt}}">{{x.i}}</div><div style="flex:1;min-width:0"><sc-if value="{{x.href}}" hint-placeholder-val="{{false}}"><a class="lien-t" href="{{x.href}}">{{x.t}}</a></sc-if><sc-if value="{{x.sansLien}}" hint-placeholder-val="{{true}}"><p class="t">{{x.t}}</p></sc-if><p class="m">{{x.m}}</p></div><sc-if value="{{x.go}}" hint-placeholder-val="{{false}}"><button class="btn btn-p {{x.bcls}}" onClick="{{x.go}}">{{x.s}}</button></sc-if><sc-if value="{{x.pill}}" hint-placeholder-val="{{true}}"><span class="pill {{x.pc}}">{{x.s}}</span></sc-if></div></sc-for>
     <sc-if value="{{liste.vide}}" hint-placeholder-val="{{false}}"><p class="doux" style="padding:14px 0;font-size:14px">{{liste.vide}}</p></sc-if>
   </section>
   <p class="faible" style="font-size:13px">{{liste.note}}</p>
+</sc-if>
+
+<!-- ================= PUBLIER UN ARTICLE ================= -->
+<sc-if value="{{p.article}}" hint-placeholder-val="{{false}}">
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Article de vulgarisation</p><h2>Publier un article sur HSA</h2><p class="doux" style="margin-top:4px;font-size:14px;max-width:70ch">{{art.sous}}</p></div></div>
+    <sc-if value="{{art.envoye}}" hint-placeholder-val="{{false}}">
+      <div class="carte" style="padding:18px;background:var(--champ)"><p class="eyebrow">C’est envoyé</p><h2 style="font-size:22px;margin-top:6px">Merci, ta proposition est bien reçue</h2><p class="doux" style="font-size:14px;margin:8px 0 14px">{{art.merci}}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-or" onClick="{{art.nouveau}}">Proposer un autre article</button><button class="btn btn-v" onClick="{{art.accueil}}">Retour à l’accueil</button></div></div>
+    </sc-if>
+    <sc-if value="{{art.saisie}}" hint-placeholder-val="{{true}}">
+      <div class="form-art"><sc-for list="{{art.champs}}" as="c" hint-placeholder-count="6"><sc-if value="{{c.section}}" hint-placeholder-val="{{false}}"><p class="eyebrow art-sec">{{c.lab}}</p></sc-if><sc-if value="{{c.champ}}" hint-placeholder-val="{{true}}"><label class="champ">{{c.lab}}<sc-if value="{{c.texte}}" hint-placeholder-val="{{true}}"><input type="text" data-art="{{c.lab}}" placeholder="{{c.ph}}" onInput="{{c.maj}}"></sc-if><sc-if value="{{c.zone}}" hint-placeholder-val="{{false}}"><textarea data-art="{{c.lab}}" placeholder="{{c.ph}}" onInput="{{c.maj}}"></textarea></sc-if><sc-if value="{{c.liste}}" hint-placeholder-val="{{false}}"><select data-art="{{c.lab}}" onChange="{{c.maj}}"><sc-for list="{{c.opts}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></sc-if><sc-if value="{{c.fichier}}" hint-placeholder-val="{{false}}"><sc-if value="{{c.multi}}" hint-placeholder-val="{{false}}"><input type="file" accept="image/*" multiple onChange="{{c.fic}}"></sc-if><sc-if value="{{c.seul}}" hint-placeholder-val="{{true}}"><input type="file" accept="image/*" onChange="{{c.fic}}"></sc-if><span class="art-ok">{{c.etat}}</span></sc-if></label></sc-if></sc-for></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="btn btn-or" onClick="{{art.envoyer}}">{{art.bouton}}</button><span class="art-msg {{art.msgCls}}">{{art.msg}}</span></div>
+      <p class="faible" style="font-size:12px;margin-top:10px">Ton brouillon est gardé sur cet appareil tant que tu ne l’as pas envoyé.</p>
+    </sc-if>
+  </section>
+</sc-if>
+
+<!-- ================= PROGRAMMES HSA ================= -->
+<sc-if value="{{p.programmes}}" hint-placeholder-val="{{false}}">
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Programmes HSA</p><h2>Les programmes HSA pour valoriser ta recherche</h2><p class="doux" style="margin-top:4px;font-size:14px">Fellowship, parcours intensifs, valorisation de ton mémoire ou de ta thèse et programme ambassadeur : choisis celui qui te correspond.</p></div><a class="btn btn-or" href="https://www.hubscientifiqueafricain.com/challenges">Tous les parcours en ligne</a></div>
+    <div class="onglets" role="group" aria-label="Type"><sc-for list="{{progF}}" as="o" hint-placeholder-count="4"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div>
+  </section>
+  <div class="vignettes"><sc-for list="{{programmes}}" as="v" hint-placeholder-count="6"><a class="vgn" href="{{v.href}}"><div class="img" style="background:{{v.bg}}"><span class="plat">HSA</span><span class="typ {{v.tcls}}">{{v.typ}}</span><b>{{v.court}}</b></div><div class="corps"><p class="t">{{v.t}}</p><p class="m">{{v.m}}</p><div class="pied"><span class="pill p-ok">{{v.prix}}</span><span class="pill p-in">Voir le programme</span></div></div></a></sc-for></div>
 </sc-if>
 
 <!-- ================= E-LEARNING ================= -->
@@ -939,7 +987,7 @@ background:#1a0a02;color-scheme:light}
   <section class="carte"><div class="tete"><div><p class="eyebrow">Mes offres</p><h2>Produits et services que je propose</h2><p class="doux" style="margin-top:4px;font-size:14px">Formations, analyses de données, traduction, conseil, livres… Chaque offre devient un article du blog, catégorie « Offres », et s’affiche sur ta vitrine.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/publications/categories/offres">Voir les offres</a><button class="btn btn-or" onClick="{{ouvrirOffre}}">Proposer une offre</button></div></div></section>
   <section class="k3"><sc-for list="{{kpiOffres}}" as="k" hint-placeholder-count="3"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
   <sc-if value="{{offresVide}}" hint-placeholder-val="{{false}}"><section class="carte"><p class="doux" style="font-size:14px">{{offresVide}}</p><div style="margin-top:12px"><button class="btn btn-or" onClick="{{ouvrirOffre}}">Proposer une offre</button></div></section></sc-if><div class="cartes-off"><sc-for list="{{offres}}" as="x" hint-placeholder-count="3"><div class="off"><div class="img" style="background:{{x.bg}}">{{x.cat}}</div><div class="corps"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="pill {{x.pc}}">{{x.s}}</span><span class="prix">{{x.prix}}</span></div><p style="font-weight:700;font-size:15px;line-height:1.3">{{x.t}}</p><div class="stats"><span><b>{{x.vues}}</b> vues</span><span><b>{{x.dem}}</b> j’aime</span></div><div class="chips"><span class="chip">Blog</span><span class="chip">Vitrine</span><span class="chip">Profil</span></div></div></div></sc-for></div>
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Offres recommandées par HSA</p><h2>Outils et formations utiles aux chercheurs</h2><p class="doux" style="margin-top:4px;font-size:14px">Des plateformes choisies par HSA pour ton développement. Elles apparaissent aussi dans « Voir les offres ».</p></div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/publications/categories/offres">Voir toutes les offres</a></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Offres recommandées par HSA</p><h2>Outils et formations utiles aux chercheurs</h2><p class="doux" style="margin-top:4px;font-size:14px">Des plateformes choisies par HSA pour ton développement. Elles apparaissent aussi dans « Voir les offres ».</p></div><sc-if value="{{offresCatUrl}}" hint-placeholder-val="{{false}}"><a class="btn btn-v" href="{{offresCatUrl}}">Voir toutes les offres</a></sc-if><sc-if value="{{offresCatVide}}" hint-placeholder-val="{{true}}"><button class="btn btn-v" onClick="{{ouvrirOffre}}">Proposer une offre</button></sc-if></div>
     <div class="affs"><sc-for list="{{affilies}}" as="a" hint-placeholder-count="5"><div class="aff"><div style="display:flex;gap:10px;align-items:center"><div class="alogo" style="background:{{a.bg}}">{{a.ini}}</div><div style="min-width:0"><p style="font-weight:700">{{a.nom}}</p><p class="faible" style="font-size:12px">{{a.cat}}</p></div></div><p class="doux" style="font-size:13px">{{a.d}}</p><div class="chips"><span class="chip">{{a.prix}}</span></div><a class="btn btn-or btn-p" style="align-self:flex-start" href="{{a.href}}">Découvrir</a><p class="hsa-c">Côté HSA (visible par l’équipe seulement) : {{a.com}}</p></div></sc-for></div>
   </section>
 </sc-if>
@@ -949,10 +997,13 @@ background:#1a0a02;color-scheme:light}
  <sc-if value="{{vitVide}}" hint-placeholder-val="{{false}}">
   <section class="carte"><p class="eyebrow">Ma vitrine</p><h2 style="margin-top:6px">Tu n’as pas encore de vitrine</h2><p class="doux" style="font-size:14px;margin-top:6px;max-width:62ch">Ta vitrine met en avant une organisation. Trois façons de l’ouvrir :</p>
     <div class="k3" style="margin-top:16px">
-      <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-ok">Gratuit</span><p style="font-weight:700;margin-top:8px">Ton organisation existe déjà</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Ton université ou ton labo est dans l’annuaire HSA : revendique sa page.</p><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/revendiquer-une-organisation">Revendiquer</a></div>
-      <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-ok">Gratuit</span><p style="font-weight:700;margin-top:8px">Celle de ton profil</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Indique ton organisation dans ton profil, elle devient ta vitrine.</p><button class="btn btn-v" onClick="{{goParametres}}">Compléter mon profil</button></div>
+      <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-ok">Gratuit</span><p style="font-weight:700;margin-top:8px">Ton organisation existe déjà</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Ton université ou ton labo est dans l’annuaire HSA : revendique sa page.</p><button class="btn btn-v" onClick="{{revOuvrir}}">Revendiquer</button></div>
+      <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-ok">Gratuit</span><p style="font-weight:700;margin-top:8px">Celle de ton profil</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Indique ton organisation dans ton profil, elle devient ta vitrine.</p><button class="btn btn-v" onClick="{{goProfil}}">Compléter mon profil</button></div>
       <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-at">Premium</span><p style="font-weight:700;margin-top:8px">Créer ta propre page</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Entreprise, projet ou labo : jusqu’à 2 pages avec le Pass Premium.</p><button class="btn btn-or" onClick="{{ouvrirCreer}}">Créer une page</button></div>
     </div>
+      <sc-if value="{{rev.ouvert}}" hint-placeholder-val="{{false}}"><div class="rech carte" style="padding:16px;background:var(--champ)"><p style="font-weight:700">Cherche ton organisation dans l’annuaire HSA</p><input type="search" placeholder="Nom de ton université, labo, entreprise ou ONG" onInput="{{rev.saisir}}"><p class="faible" style="font-size:13px">{{rev.msg}}</p>
+      <sc-for list="{{rev.res}}" as="o" hint-placeholder-count="2"><div class="ligne"><div class="vig">{{o.ini}}</div><div style="flex:1;min-width:0"><p class="t">{{o.nom}}</p><p class="m">{{o.m}}</p></div><a class="btn btn-or btn-p" href="{{o.href}}">Revendiquer</a></div></sc-for>
+      <p class="faible" style="font-size:13px">Elle n’y est pas ? <a href="https://www.hubscientifiqueafricain.com/mon-organisation" style="color:var(--ort);font-weight:700">Ajoute-la à l’annuaire</a>.</p></div></sc-if>
   </section>
  </sc-if>
  <sc-if value="{{vitOk}}" hint-placeholder-val="{{true}}">
@@ -1043,7 +1094,12 @@ background:#1a0a02;color-scheme:light}
 
 <!-- ================= SUGGESTIONS ================= -->
 <sc-if value="{{p.suggestions}}" hint-placeholder-val="{{false}}">
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Suggestions</p><h2>Des idées pour faire grandir HSA</h2><p class="doux" style="margin-top:4px;font-size:14px">Reçois des conseils pour avancer, propose tes idées de fonctionnalités ou de manières de faire, et soutiens celles des autres.</p></div><button class="btn btn-or" onClick="{{ouvrirIdee}}">Proposer une idée</button></div></section>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Suggestions</p><h2>Des idées pour améliorer ton expérience HSA</h2><p class="doux" style="margin-top:4px;font-size:14px">Propose-nous tes idées afin d’améliorer ton expérience : une fonctionnalité, une manière de faire, un service qui te manque.</p></div><button class="btn btn-or" onClick="{{ouvrirIdee}}">Proposer une idée</button></div></section>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Ton badge de contributeur</p><h2>{{gam.titre}}</h2><p class="doux" style="margin-top:4px;font-size:14px">{{gam.sous}}</p></div><span class="chip or">{{gam.points}} points</span></div>
+    <div class="barre"><i style="width:{{gam.pct}}%"></i></div>
+    <div class="niv-c"><sc-for list="{{gam.niveaux}}" as="n" hint-placeholder-count="4"><span class="{{n.cls}}">{{n.nom}}</span></sc-for></div>
+    <sc-for list="{{gam.regles}}" as="r" hint-placeholder-count="3"><div class="ligne"><div class="vig">{{r.i}}</div><div style="flex:1;min-width:0"><p class="t">{{r.t}}</p><p class="m">{{r.m}}</p></div></div></sc-for>
+  </section>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Pour toi</p><h2>Suggestions de la semaine</h2></div><span class="demo">Selon ton activité</span></div>
     <sc-for list="{{conseils}}" as="x" hint-placeholder-count="3"><div class="ligne"><div class="vig">{{x.i}}</div><div style="flex:1;min-width:0"><p class="t">{{x.t}}</p><p class="m">{{x.m}}</p></div><button class="btn btn-v btn-p" onClick="{{x.go}}">{{x.lib}}</button></div></sc-for>
   </section>
@@ -1058,7 +1114,7 @@ background:#1a0a02;color-scheme:light}
     <section class="carte"><div class="tete"><div><p class="eyebrow">Profil</p><h2>Mes informations</h2></div></div>
       <div style="display:grid;gap:12px"><label class="champ">Nom affiché<input type="text" value="{{parNom}}" readonly></label><label class="champ">Adresse e-mail<input type="text" value="{{parEmail}}" readonly></label><label class="champ">Organisation<input type="text" value="{{parOrg}}" readonly></label><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-or" href="https://www.hubscientifiqueafricain.com/profile">Modifier mon profil</a><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/parametres-de-compte/my/my-account">Compte et mot de passe</a></div></div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Préférences</p><h2>Confidentialité et alertes</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Préférences</p><h2>Confidentialité et alertes</h2></div><span class="faible" style="font-size:13px">{{regMsg}}</span></div>
       <div class="toggle" style="border-top:0"><div><p style="font-weight:600;font-size:14px">Apparence</p><p class="faible" style="font-size:12px">Mode clair ou mode sombre, gardé pour tes prochaines visites.</p></div><div class="onglets" role="group" aria-label="Apparence"><sc-for list="{{themeBtns}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div></div>
       <sc-for list="{{reglages}}" as="r" hint-placeholder-count="4"><div class="toggle"><div><p style="font-weight:600;font-size:14px">{{r.t}}</p><p class="faible" style="font-size:12px">{{r.d}}</p></div><button class="{{r.cls}}" aria-label="{{r.t}}" aria-pressed="{{r.on}}" onClick="{{r.go}}"><span></span></button></div></sc-for>
     </section>
@@ -1528,6 +1584,7 @@ class Component extends DCLogic {
     const SITE = "https://www.hubscientifiqueafricain.com";
     const G = (url) => () => window.__hsaGo(url);
     const pageGo = (id) => () => set({ page: id, menu: false, lanceur: false });
+    window.__hsaPage = (id) => { this.setState({ page: id, menu: false, lanceur: false }); try { window.scrollTo(0, 0); } catch (e) {} };
     const R = s.reel || {}; const M = R.membre || {};
     const charge = !!s.reel;
     const arts = Array.isArray(R.articles) ? R.articles : [];
@@ -1544,11 +1601,14 @@ class Component extends DCLogic {
     const fin = R.premium && R.premium.fin ? dt(R.premium.fin) : "";
 
     const PREP = {};
-    const noms = { accueil: "Accueil", impact: "Impact", analytique: "Analytique", evenements: "Événements", groupes: "Groupes", membres: "Membres", bibliotheque: "Bibliothèque", opportunites: "Opportunités", elearning: "E-learning", offres: "Offres", vitrine: "Vitrine", partenariats: "Partenariats", revenu: "Revenu", liens: "Liens", abonnement: "Abonnement", parametres: "Paramètres", suggestions: "Suggestions", fiches: "Fiches grand public" };
+    const noms = { accueil: "Accueil", impact: "Impact", analytique: "Analytique", evenements: "Événements", groupes: "Groupes", membres: "Membres", bibliotheque: "Bibliothèque", opportunites: "Opportunités", elearning: "E-learning", offres: "Offres", vitrine: "Vitrine", partenariats: "Partenariats", revenu: "Revenu", liens: "Liens", abonnement: "Abonnement", parametres: "Paramètres", suggestions: "Suggestions", fiches: "Fiches grand public", programmes: "Programmes HSA", article: "Publier un article" };
     const idDe = {}; Object.keys(noms).forEach((k) => { idDe[noms[k]] = k; });
     v.groupes = v.groupes.map((g) => ({ nom: g.nom, items: g.items.map((it) => { const id = idDe[it.nom]; let badge = ""; if (id === "opportunites" && opps.length) badge = String(opps.length); if (charge && !prem && (id === "vitrine" || id === "abonnement")) badge = "Pass"; return Object.assign({}, it, { badge }); }) }));
+    // Menu : « Fiches grand public » passe dans le bouton du haut ; « Programmes HSA » arrive après E-learning.
+    const progIt = { nom: "Programmes HSA", d: "M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 13l-2-2c1-4 4-8 10-9-1 6-5 9-9 10zM14.5 9.5h.01", go: pageGo("programmes"), cls: s.page === "programmes" ? "actif" : "", badge: "" };
+    v.groupes = v.groupes.map((g) => { const items = g.items.filter((it) => idDe[it.nom] !== "fiches"); const k = items.findIndex((it) => idDe[it.nom] === "elearning"); if (k >= 0) items.splice(k + 1, 0, progIt); return { nom: g.nom, items }; }).filter((g) => g.items.length);
 
-    const p = Object.assign({}, v.p, { prep: false, reel: false });
+    const p = Object.assign({}, v.p, { prep: false, reel: false, article: s.page === "article", programmes: s.page === "programmes" });
     let prepD = { eyebrow: "", titre: "", texte: "", ctas: [] };
     if (PREP[s.page]) { Object.keys(p).forEach((k) => { p[k] = false; }); p.prep = true; prepD = PREP[s.page]; }
     prepD = Object.assign({}, prepD, { ctas: prepD.ctas.map((c) => ({ lib: c.lib, cls: c.cls, href: c.href || "", go: c.go || false })) });
@@ -1625,8 +1685,28 @@ class Component extends DCLogic {
       const FS = SITE + "/file-share";
       let items = [], vide = "Retrouve-les directement sur HSA avec le bouton ci-dessus.", periodes = null, extra = {};
       if (s.page === "opportunites") {
-        items = opps.slice(0, 12).map((o) => ({ i: "OP", t: o.titre || "Opportunité", m: dt(o.date), s: "Voir", pc: "p-in", href: o.url || SITE + "/publications/categories/opportunités", sansLien: false, pill: true }));
-        vide = charge ? "De nouvelles opportunités arrivent chaque jour." : "Chargement…";
+        const per = s.oppPer || "mois";
+        const now = new Date(), auj = now.toDateString();
+        const garde = { jour: (d) => d.toDateString() === auj, semaine: (d) => now - d <= 7 * 86400000, mois: (d) => now - d <= 31 * 86400000, annee: (d) => now - d <= 365 * 86400000 };
+        const dansPer = (o, id) => { const d = new Date(o.date); return !isNaN(d) && garde[id](d); };
+        periodes = [["jour", "Aujourd’hui"], ["semaine", "Cette semaine"], ["mois", "Ce mois"], ["annee", "Cette année"]].map(([id, nom]) => ({ nom: nom + " (" + opps.filter((o) => dansPer(o, id)).length + ")", cls: per === id ? "on" : "", go: () => set({ oppPer: id }) }));
+        items = opps.filter((o) => dansPer(o, per)).slice(0, 60).map((o) => ({ i: "OP", t: o.titre || "Opportunité", m: "Publiée le " + dt(o.date), s: "Voir", pc: "p-in", href: o.url || SITE + "/publications/categories/opportunités", sansLien: false, pill: true }));
+        vide = !charge ? "Chargement…" : ({ jour: "Pas encore de nouvelle opportunité aujourd’hui. Regarde celles de la semaine.", semaine: "Aucune opportunité ajoutée cette semaine pour l’instant.", mois: "Aucune opportunité ajoutée ce mois-ci pour l’instant.", annee: "Aucune opportunité cette année." })[per];
+        extra = { titre: "Bourses, appels et emplois", sous: "Les dernières opportunités publiées sur HSA. Filtre par date d’ajout." };
+      } else if (s.page === "groupes") {
+        const GR = Array.isArray(R.groupes) ? R.groupes : [];
+        const miens = GR.filter((g) => g.statut), autres = GR.filter((g) => !g.statut);
+        const tab = s.grTab || (miens.length || !charge ? "miens" : "decouvrir");
+        periodes = [["miens", "Mes groupes (" + miens.length + ")"], ["decouvrir", "À découvrir (" + autres.length + ")"]].map(([id, nom]) => ({ nom, cls: tab === id ? "on" : "", go: () => set({ grTab: id }) }));
+        items = (tab === "miens" ? miens : autres).map((g) => ({ i: sig(g.nom), t: g.nom, href: g.url, sansLien: false, m: [nb(g.membres) + (g.membres > 1 ? " membres" : " membre"), g.prive ? "groupe privé" : "groupe public", g.activite ? "dernière activité le " + dt(g.activite) : ""].filter(Boolean).join(" · "), s: g.statut === "PENDING" ? "En attente" : g.statut ? "Membre" : (g.prive ? "Demander" : "Rejoindre"), pc: g.statut === "PENDING" ? "p-at" : g.statut ? "p-ok" : "p-in", pill: true }));
+        vide = !charge ? "Chargement…" : tab === "miens" ? "Tu n’as pas encore rejoint de groupe. Ouvre « À découvrir » pour trouver ceux de tes formations et de ta discipline." : "Tu fais déjà partie de tous les groupes ouverts.";
+        extra = { eyebrow: "Groupes", titre: "Mes groupes et mes fils d’actualité", sous: "Les groupes que tu as rejoints : ouvre-en un pour lire son fil d’actualité, publier et échanger.", note: "Le fil d’actualité réunit les publications de tous tes groupes.", ctas: [{ lib: "Mon fil d’actualité", cls: "btn-v", href: SITE + "/groups", go: false }, { lib: "Tous les groupes", cls: "btn-or", href: SITE + "/groups", go: false }] };
+      } else if (s.page === "membres") {
+        const AS = R.aSuivre || { critere: false, liste: [] };
+        const L = Array.isArray(AS.liste) ? AS.liste : [];
+        items = L.map((x) => { const ph = String(x.photo || "").replace(/['()\\]/g, ""); return { i: ph ? "" : sig(x.nom), vigSt: ph ? "background:center/cover no-repeat url('" + ph + "');color:transparent" : "", t: x.nom, href: x.url, sansLien: false, m: [x.titre, x.univ, x.raison].filter(Boolean).join(" · "), go: G(x.url), s: "Voir le profil", bcls: "btn-or", pill: false }; });
+        vide = charge ? "Aucune suggestion pour l’instant. Complète ton profil pour en recevoir." : "Chargement…";
+        extra = { eyebrow: "Membres", titre: "Des chercheurs à suivre", sous: AS.critere ? "Choisis selon ton université, ta discipline et tes mots-clés de recherche. Ouvre un profil puis clique sur « Suivre »." : "Indique ton université et ta discipline dans ton profil pour des suggestions plus proches de toi. En attendant, voici des membres actifs de HSA.", note: "Le bouton « Suivre » se trouve sur la page profil de chaque membre.", ctas: [{ lib: "Trouver des membres", cls: "btn-v", href: SITE + "/members", go: false }, { lib: "Compléter mon profil", cls: "btn-or", href: SITE + "/profile", go: false }] };
       } else if (s.page === "evenements") {
         items = EVTS.map((e) => ({ i: e.date ? new Date(e.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—", t: e.titre, m: [dt(e.date), e.lieu].filter(Boolean).join(" · "), s: "Voir", pc: "p-in", href: e.url, sansLien: false, pill: true }));
         vide = charge ? "Aucun événement à venir pour le moment. Reviens bientôt, ou annonce ton propre événement." : "Chargement…";
@@ -1639,7 +1719,7 @@ class Component extends DCLogic {
         vide = !charge ? "Chargement…" : tab === "dossiers" ? "Tu n’as pas encore créé de dossier. Range tes documents en dossiers depuis la bibliothèque HSA." : "Tu n’as pas encore déposé de document. Partage tes articles, thèses, supports de cours ou données avec la communauté.";
         extra = { eyebrow: "Bibliothèque", titre: "Mes documents et mes dossiers", sous: "Les fichiers que tu as déposés toi-même sur HSA, pour les retrouver en un clic.", ctas: [{ lib: "Voir toute la bibliothèque", cls: "btn-v", href: FS, go: false }, { lib: "Déposer un document", cls: "btn-or", href: FS, go: false }] };
       }
-      liste = Object.assign({}, v.liste, extra, { items, vide: items.length ? "" : vide, periodes });
+      liste = Object.assign({}, v.liste, extra, { items: items.map((x) => Object.assign({ vigSt: "" }, x)), vide: items.length ? "" : vide, periodes });
     }
 
     // ===== Pages de la maquette alimentées par les vraies données =====
@@ -1842,17 +1922,79 @@ class Component extends DCLogic {
       ? arts.slice(0, 4).map((a) => ({ i: sig(a.titre), t: a.titre || "Article", m: [dt(a.date), nb(a.vues) + " lectures", nb(a.likes) + " j’aime"].filter(Boolean).join(" · "), s: "En ligne", pc: "p-ok" }))
       : [{ i: "＋", t: charge ? "Aucune étude publiée pour l’instant" : "Chargement de tes publications…", m: charge ? "Fais connaître ta recherche : HSA la vulgarise et la diffuse à ton nom." : "", s: charge ? "À faire" : "…", pc: "p-at" }];
     const etapes = [
-      [!!M.photo, "Ajouter ta photo de profil"],
-      [arts.length > 0, "Publier ta première étude sur HSA"],
-      [prem, "Activer ton Pass Premium"],
-      [false, "Lier ton organisation (Vitrine)"]
+      [!!M.photo, "Ajouter ta photo de profil", "Ajouter", G(SITE + "/profile"), G(SITE + "/profile")],
+      [arts.length > 0, "Publier ta première étude sur HSA", "Publier", () => window.__hsaPage("article"), pageGo("analytique")],
+      [prem, "Activer ton Pass Premium", "Activer", G(SITE + "/chercheurs-premium"), pageGo("abonnement")],
+      [ORGS.length > 0, "Lier ton organisation (Vitrine)", "Lier", pageGo("vitrine"), pageGo("vitrine")]
     ];
     const faits = etapes.filter((e) => e[0]).length;
+
+    // Paramètres : préférences enregistrées dans la collection PreferencesMembres
+    const REG = Object.assign({ classement: true, profil: true, alertes: true, hebdo: true }, R.prefs || {}, s.regLoc || {});
+    const reglages = [
+      ["classement", "Apparaître dans le classement", "Ton nom et ton score dans le Top chercheurs. Décoché, tu apparais comme « Chercheur HSA »."],
+      ["profil", "Profil visible sur Google", "Ta page de chercheur est référencée."],
+      ["alertes", "Alertes opportunités", "Un e-mail quand une opportunité te correspond."],
+      ["hebdo", "Bilan hebdomadaire", "Ton impact de la semaine, chaque lundi."]
+    ].map(([id, t, d]) => ({ t, d, on: !!REG[id], cls: REG[id] ? "on" : "", go: () => {
+      if (!charge) return;
+      const avant = Object.assign({}, REG), nv = Object.assign({}, REG, { [id]: !REG[id] });
+      set({ regLoc: nv, regMsg: "Enregistrement…" });
+      window.__hsaRpc("prefs", nv).then(() => this.setState({ regMsg: "Préférences enregistrées." })).catch(() => this.setState({ regLoc: avant, regMsg: "Échec de l’enregistrement, réessaie." }));
+    } }));
+
+    // Programmes HSA
+    const PG = [
+      ["carriere", "Fellowship", "Fellowship", "HSA Fellowship", "Publier, réseauter et te démarquer : 5 piliers, plus Le Cercle pour publier à plusieurs.", "linear-gradient(135deg,#1d5f9e,#8ccaff)", "10 000 F par an", "/fellowship", "fel"],
+      ["valorisation", "Parcours intensif", "Impact", "Research Impact Program", "7 jours pour transformer ta recherche en impact : visibilité, structure et opportunités.", "linear-gradient(135deg,#7a3d0c,#ffb347)", "Sur inscription", "/research-impact-program", ""],
+      ["valorisation", "Programme en ligne", "Scirathon", "Scirathon", "Apprendre, valoriser, impacter : le programme 100 % en ligne pour faire avancer tes résultats de recherche.", "linear-gradient(135deg,#5a2a08,#c8742a)", "10 000 F", "/scirathon", ""],
+      ["valorisation", "Programme en ligne", "Valoris 360", "HSA Valoris 360", "Valorisation économique des résultats de la recherche : innovation, création d’entreprise et impact.", "linear-gradient(135deg,#92400e,#fbbf24)", "Sur inscription", "/copie-de-hsa-fellowship-1", ""],
+      ["valorisation", "Accompagnement", "Pass Valoris", "Pass Valoris : rentabilise ton mémoire ou ta thèse", "Un an d’accompagnement pour faire de ton mémoire ou de ta thèse une source de revenus.", "linear-gradient(135deg,#7c2d12,#f97316)", "1 an d’accompagnement", "/gagner-argent-memoire-these", ""],
+      ["valorisation", "Parcours en ligne", "Valorisation", "Programme de valorisation HSA", "Le parcours en ligne et sa communauté pour transformer ta recherche en revenus et en impact.", "linear-gradient(135deg,#3b1a07,#c8742a)", "Parcours HSA", "/challenge-page/programme-de-valorisation", ""],
+      ["valorisation", "Parcours en ligne", "Initiation", "Initiation à la valorisation de la recherche", "Les bases pour comprendre comment valoriser tes travaux de recherche.", "linear-gradient(135deg,#065f46,#34d399)", "Parcours HSA", "/challenge-page/initiation-valorisation-recherche", ""],
+      ["communaute", "Communauté", "Ambassadeur", "Campus ambassadeur HSA", "Représente HSA sur ton campus et touche une récompense sur chaque Pass payé avec ton code.", "linear-gradient(135deg,#4c1d95,#a78bfa)", "Gratuit", "/ambassadeurs", ""],
+      ["valorisation", "Outil gratuit", "Boussole", "Boussole de valorisation", "Trouve la voie de valorisation qui convient le mieux à ta recherche.", "linear-gradient(135deg,#0f766e,#5eead4)", "Gratuit", "/boussole-de-valorisation", ""]
+    ];
+    const pf = s.progF || "tout";
+    const progF = [["tout", "Tous"], ["valorisation", "Valorisation"], ["carriere", "Carrière"], ["communaute", "Communauté"]].map(([id, nom]) => ({ nom, cls: pf === id ? "on" : "", go: () => set({ progF: id }) }));
+    const programmes = PG.filter((x) => pf === "tout" || x[0] === pf).map((x) => ({ typ: x[1], court: x[2], t: x[3], m: x[4], bg: x[5], prix: x[6], href: SITE + x[7], tcls: x[8] }));
+
+    // Vitrine : recherche dans l'annuaire pour revendiquer une fiche
+    const rev = {
+      ouvert: !!s.revOuvert, q: this.__revQ || "", msg: s.revMsg || "Tape au moins 2 lettres du nom.",
+      res: (s.revRes || []).map((o) => ({ ini: sig(o.nom), nom: o.nom, m: [o.type, o.lieu].filter(Boolean).join(" · ") || "Annuaire HSA", href: SITE + "/revendiquer-une-organisation?fiche=" + encodeURIComponent(o.id) })),
+      saisir: (e) => {
+        const q = String((e && e.target && e.target.value) || ""); this.__revQ = q; clearTimeout(this.__revT);
+        this.__revT = setTimeout(() => {
+          if (q.trim().length < 2) { this.setState({ revRes: [], revMsg: "Tape au moins 2 lettres du nom." }); return; }
+          this.setState({ revMsg: "Recherche…" });
+          window.__hsaRpc("orgs", q.trim()).then((r) => { if (this.__revQ !== q) return; this.setState({ revRes: r || [], revMsg: (r || []).length ? (r.length + " résultat(s) : choisis la tienne.") : "Aucune organisation trouvée avec ce nom." }); }).catch((err) => this.setState({ revMsg: err.message }));
+        }, 400);
+      }
+    };
+    const revOuvrir = () => set({ revOuvert: !s.revOuvert });
+
+    // Offres : la catégorie de blog « Offres »
+    const offresCatUrl = R.offresCat && R.offresCat.nb > 0 ? R.offresCat.url : "";
+
+    // Suggestions : badge de contributeur
+    const nbIdees = (Array.isArray(R.demandes) ? R.demandes : []).filter((d) => /idée|suggestion/i.test(d.service || "")).length;
+    const pts = nbIdees * 10;
+    const NIVI = [["Observateur", 0], ["Contributeur", 10], ["Bâtisseur", 30], ["Architecte HSA", 50]];
+    let ni = 0; NIVI.forEach((n, k) => { if (pts >= n[1]) ni = k; });
+    const nsuiv = NIVI[ni + 1];
+    const gam = {
+      titre: "Niveau " + NIVI[ni][0], points: nb(pts),
+      sous: !charge ? "Chargement…" : nsuiv ? "Encore " + Math.ceil((nsuiv[1] - pts) / 10) + " idée(s) pour devenir " + nsuiv[0] + "." : "Tu as atteint le plus haut niveau. Merci de faire grandir HSA !",
+      pct: String(nsuiv ? Math.round((pts - NIVI[ni][1]) / (nsuiv[1] - NIVI[ni][1]) * 100) : 100),
+      niveaux: NIVI.map((n, k) => ({ nom: n[0], cls: k <= ni ? "on" : "" })),
+      regles: [{ i: "+10", t: "Chaque idée envoyée", m: "10 points par idée proposée avec le bouton « Proposer une idée »." }, { i: nb(nbIdees), t: "Tes idées envoyées", m: nbIdees ? "Merci ! L’équipe HSA lit chaque proposition." : "Lance-toi : ta première idée te fait passer Contributeur." }, { i: "4", t: "Niveaux à débloquer", m: "Observateur, Contributeur (1 idée), Bâtisseur (3 idées), Architecte HSA (5 idées)." }]
+    };
 
     return Object.assign(v, MAQ, {
       demo: false, p, prep: prepD, rp, liste, premium: prem, gratuit: charge && !prem,
       dispo: [{ t: "Accueil", m: "Tes publications et opportunités", go: pageGo("accueil") }, { t: "Fiches grand public", m: "Crée et télécharge ta fiche de vulgarisation", go: pageGo("fiches") }, { t: "E-learning", m: "Formations et fellowships", go: pageGo("elearning") }],
-      initiales: ini, bandeauPill: "Compte gratuit",
+      initiales: ini, bandeauPill: "Compte gratuit", revOuvrir,
       bonjour: prenom ? "Bonjour " + prenom : "Bonjour",
       sousBonjour: charge ? ("Membre depuis " + (dt(M.depuis) || "peu") + " · " + (prem ? "Pass Premium actif" : "Compte gratuit")) : "Chargement de ton espace…",
       premChip: fin ? "Pass Premium actif jusqu’au " + fin : "Pass Premium actif",
@@ -1864,8 +2006,8 @@ class Component extends DCLogic {
       ],
       publis,
       afaireTitre: "Profil complété à " + Math.round(faits / etapes.length * 100) + " %", afairePct: String(Math.round(faits / etapes.length * 100)),
-      afaire: etapes.map((e) => ({ s: e[0] ? "Fait" : "À faire", pc: e[0] ? "p-ok" : "p-at", t: e[1] })),
-      opps: opps.length ? opps.slice(0, 3).map((o) => ({ type: "Opportunité", t: o.titre || "", d: dt(o.date) })) : [{ type: "Bientôt", t: charge ? "De nouvelles opportunités arrivent chaque jour" : "Chargement…", d: "" }],
+      afaire: etapes.map((e) => ({ s: e[0] ? "Fait" : "À faire", pc: e[0] ? "p-ok" : "p-at", t: e[1], lib: e[2], todo: !e[0], go: e[0] ? e[4] : e[3] })),
+      opps: opps.length ? opps.slice(0, 3).map((o) => ({ type: "Opportunité", t: o.titre || "", d: dt(o.date), href: o.url || SITE + "/publications/categories/opportunités" })) : [{ type: "Bientôt", t: charge ? "De nouvelles opportunités arrivent chaque jour" : "Chargement…", d: "", href: SITE + "/publications/categories/opportunités" }],
       conseils: [
         { i: "PR", t: "Complète ton profil", m: "Un profil complet est mieux trouvé par les autres chercheurs et sur Google.", lib: "Compléter", go: G(SITE + "/profile") },
         { i: "AR", t: "Transforme ta dernière étude en article", m: "HSA la raconte en version grand public, signée à ton nom.", lib: "Rédiger", go: () => window.__hsaForm("article") },
@@ -1874,8 +2016,67 @@ class Component extends DCLogic {
       mesF: [], mesFiches: [], idees: [],
       aboSous: prem ? (fin ? "Valable jusqu’au " + fin + "." : "Ton Pass est actif.") : "10 000 F par an, ou 2 000 F avec un code d’invitation.",
       ouvrirCreer: G(prem ? SITE + "/mon-organisation" : SITE + "/chercheurs-premium"),
-      fiAction: Object.assign({}, v.fiAction, { publier: G(SITE + "/devis?service=" + encodeURIComponent("Membre · Publier ma fiche grand public")) })
+      fiAction: Object.assign({}, v.fiAction, { publier: G(SITE + "/devis?service=" + encodeURIComponent("Membre · Publier ma fiche grand public")) }),
+      pageNom: noms[s.page] || v.pageNom, goProfil: G(SITE + "/profile"),
+      reglages, regMsg: s.regMsg || "", art: this.artVals(v, charge, set), programmes, progF, rev,
+      offresCatUrl, offresCatVide: !offresCatUrl, gam
     });
+  }
+  // Formulaire « Publier un article » intégré à Mon espace (sans fenêtre). Les réponses sont gardées
+  // dans this.__art (et en brouillon sur l'appareil) pour ne pas se perdre quand la page se redessine.
+  artVals(v, charge, set) {
+    const s = this.state;
+    const CLE = "hsa-brouillon-article";
+    if (!this.__art) { this.__art = {}; try { this.__art = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) {} }
+    if (!this.__artImg) this.__artImg = {};
+    const AF = this.__art, IMG = this.__artImg;
+    const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(AF)); } catch (e) {} };
+    const fm = (v.fm && v.fm.champs) ? v.fm : { champs: [], sous: "", bouton: "Envoyer à HSA", merci: "" };
+    const reduire = (f) => new Promise((ok) => {
+      const lec = new FileReader();
+      lec.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", 0.82)); }; im.onerror = () => ok(""); im.src = lec.result; };
+      lec.onerror = () => ok(""); lec.readAsDataURL(f);
+    });
+    if (s.page === "article") setTimeout(() => { document.querySelectorAll("[data-art]").forEach((el) => { if (el.dataset.pret === "1") return; el.dataset.pret = "1"; const l = el.getAttribute("data-art"); if (AF[l]) el.value = AF[l]; }); }, 0);
+    const champs = fm.champs.map((c) => {
+      const lab = c.lab;
+      const multi = !!c.fichier && /photos/i.test(lab);
+      const n = (IMG[lab] || []).length;
+      return Object.assign({}, c, {
+        val: AF[lab] || "", multi, seul: !!c.fichier && !multi,
+        etat: n ? (n > 1 ? n + " images prêtes" : "1 image prête") : "",
+        maj: (e) => { AF[lab] = String((e && e.target && e.target.value) || ""); garder(); },
+        fic: (e) => {
+          const fs = Array.from((e && e.target && e.target.files) || []).filter((f) => /^image\//.test(f.type)).slice(0, multi ? 3 : 1);
+          Promise.all(fs.map(reduire)).then((r) => { IMG[lab] = r.filter(Boolean); this.setState({ artTick: Date.now() }); });
+        }
+      });
+    });
+    const etat = s.artEtat || "";
+    const envoyer = () => {
+      if (!charge || etat === "envoi") return;
+      document.querySelectorAll("select[data-art]").forEach((el) => { AF[el.getAttribute("data-art")] = el.value; });
+      const titre = String(AF["Titre exact de l’étude"] || "").trim();
+      if (!titre) { set({ artEtat: "err", artErr: "Indique au moins le titre exact de ton étude (rubrique 1)." }); return; }
+      const lp = fm.champs.filter((c) => c.fichier).map((c) => c.lab);
+      const portrait = (IMG[lp.find((l) => !/photos/i.test(l))] || [])[0] || "";
+      const photos = IMG[lp.find((l) => /photos/i.test(l))] || [];
+      const reponses = {}; fm.champs.filter((c) => c.champ && !c.fichier).forEach((c) => { if (AF[c.lab]) reponses[c.lab] = AF[c.lab]; });
+      set({ artEtat: "envoi" });
+      window.__hsaRpc("article", { reponses, portrait, photos })
+        .then(() => { this.__art = {}; this.__artImg = {}; document.querySelectorAll("[data-art]").forEach((el) => { el.value = ""; }); try { localStorage.removeItem(CLE); } catch (e) {} this.setState({ artEtat: "ok" }); try { window.scrollTo(0, 0); } catch (e) {} })
+        .catch((err) => this.setState({ artEtat: "err", artErr: (err && err.message) || "L’envoi n’a pas abouti. Réessaie." }));
+    };
+    return {
+      sous: fm.sous, merci: fm.merci, champs,
+      envoye: etat === "ok", saisie: etat !== "ok",
+      bouton: etat === "envoi" ? "Envoi en cours…" : fm.bouton,
+      msg: etat === "err" ? s.artErr : etat === "envoi" ? "Envoi de ton étude et de tes images…" : "",
+      msgCls: etat === "err" ? "err" : "",
+      envoyer,
+      nouveau: () => set({ artEtat: "" }),
+      accueil: () => set({ artEtat: "", page: "accueil" })
+    };
   }
 
 }
