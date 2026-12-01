@@ -15,8 +15,8 @@ const FILE = 'FileEmails';
 const ESPACE = SITE + '/mon-espace';
 
 const normer = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const VIDES = ['universite', 'recherche', 'sciences', 'science', 'institut', 'master', 'doctorat', 'etudiant', 'etudiante', 'chercheur', 'chercheuse', 'afrique', 'africain', 'africaine', 'pour', 'dans', 'avec', 'des', 'les', 'and', 'the', 'etude', 'etudes', 'appel', 'programme', 'bourse', 'bourses', 'candidature', 'candidatures', 'ouvert', 'ouverte', 'internationale', 'international', 'national', 'nationale', 'recrute', 'offre', 'poste', 'jeunes', 'femmes', 'projet', 'projets', 'prix', '2026', '2027'];
-const mots = (t) => new Set(normer(t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !VIDES.includes(w)));
+const VIDES = ['universite', 'recherche', 'sciences', 'science', 'institut', 'master', 'doctorat', 'etudiant', 'etudiante', 'chercheur', 'chercheuse', 'afrique', 'africain', 'africaine', 'pour', 'dans', 'avec', 'des', 'les', 'and', 'the', 'etude', 'etudes', 'appel', 'programme', 'bourse', 'bourses', 'candidature', 'candidatures', 'ouvert', 'ouverte', 'internationale', 'international', 'national', 'nationale', 'recrute', 'offre', 'poste', 'jeunes', 'femmes', 'projet', 'projets', 'prix', '2026', '2027', 'doctorant', 'doctorante', 'doctorants', 'doctoral', 'doctorale', 'doctorales', 'salarie', 'salariee', 'finance', 'financee', 'financement', 'financements', 'universitaire', 'centre', 'ecole', 'faculte', 'departement', 'laboratoire', 'postdoc', 'postdoctoral', 'postdoctorale', 'post', 'chaire', 'contrat', 'emploi', 'stage', 'mobilite', 'reseau', 'marie', 'curie', 'europeen', 'europeenne', 'monde', 'mondial', 'nouveau', 'nouvelle', 'cette', 'entre', 'leur', 'sont', 'plus', 'tout', 'tous', 'sous', 'vers', 'chez', 'apres', 'avant', 'date', 'limite', 'salaire', 'mois', 'brut', 'annee', 'annees'];
+const mots = (t) => new Set(normer(t).split(/[^a-z0-9]+/).filter((w) => w.length > 4 && !VIDES.includes(w)));
 const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (n) => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
@@ -51,7 +51,7 @@ async function prefsParMembre() {
 async function opportunitesDepuis(depuis) {
   const r = await wixData.query('Blog/Posts').hasSome('categories', [CAT_OPPORTUNITES]).ge('publishedDate', depuis)
     .descending('publishedDate').limit(100).find(OPTS);
-  return r.items.map((p) => ({ titre: p.title, url: SITE + p.postPageUrl, extrait: (p.excerpt || '').slice(0, 180), mots: mots(p.title + ' ' + (p.excerpt || '')) }));
+  return r.items.map((p) => ({ titre: p.title, url: SITE + p.postPageUrl, extrait: (p.excerpt || '').slice(0, 180), mots: mots(p.title) }));
 }
 
 function pourMembre(m, opps) {
@@ -101,7 +101,8 @@ export async function preparerAlertes(seulement) {
       sujet: titre + ' sur HSA', html: gabarit(titre, corps, { texte: 'Voir toutes les opportunités', url: ESPACE }) });
   });
   for (let i = 0; i < lignes.length; i += 50) await wixData.bulkInsert(FILE, lignes.slice(i, i + 50), OPTS);
-  return { jour, opportunites: opps.length, prepares: lignes.length };
+  const dbg = seulement ? (() => { const m = membres.find((x) => x.id === seulement); return m ? { mots: [...m.mots], cibles: pourMembre(m, opps).map((o) => o.titre + ' <= ' + [...o.mots].filter((w) => m.mots.has(w)).join(',')) } : null; })() : undefined;
+  return { jour, opportunites: opps.length, prepares: lignes.length, dbg };
 }
 
 // ---------- Bilan hebdomadaire (lundi) ----------
@@ -119,13 +120,14 @@ async function statsArticles() {
   let rv = await wixData.query('RevendicationsEtudes').limit(1000).find(OPTS);
   const rev = [...rv.items];
   while (rv.hasNext()) { rv = await rv.next(); rev.push(...rv.items); }
-  rev.filter((x) => /^valid/i.test(String(x.statut || '').trim()) && x.memberId && x.postId).forEach((x) => ajoute(x.memberId, x.postId));
+  const chercheurs = new Set();
+  rev.filter((x) => /^valid/i.test(String(x.statut || '').trim()) && x.memberId && x.postId).forEach((x) => { ajoute(x.memberId, x.postId); chercheurs.add(x.memberId); });
   const stats = {};
   Object.keys(parM).forEach((mid) => {
     const ids = [...parM[mid]];
     stats[mid] = { articles: ids.length, vues: ids.reduce((a, id) => a + ((vuesPost[id] || {}).vues || 0), 0), likes: ids.reduce((a, id) => a + ((vuesPost[id] || {}).likes || 0), 0) };
   });
-  const classes = Object.keys(stats).sort((a, b) => stats[b].vues - stats[a].vues);
+  const classes = Object.keys(stats).filter((mid) => chercheurs.has(mid)).sort((a, b) => stats[b].vues - stats[a].vues);
   classes.forEach((mid, k) => { stats[mid].rang = k + 1; });
   return { stats, total: classes.length };
 }
@@ -158,7 +160,7 @@ export async function preparerBilans(seulement) {
       const cel = (val, lib, delta) => '<td style="padding:12px;background:#f7f7f9;border-radius:8px;text-align:center;width:33%"><div style="font-size:22px;font-weight:bold">' + val + '</div><div style="font-size:12px;color:#555">' + lib + '</div>'
         + (delta !== null && delta > 0 ? '<div style="font-size:12px;color:#1a7f37">+' + fmt(delta) + ' cette semaine</div>' : '') + '</td>';
       corps += '<table role="presentation" width="100%" cellspacing="6" style="margin:0 0 16px"><tr>'
-        + cel(fmt(s.vues), 'lectures de tes articles', dv) + cel(fmt(s.likes), 'likes', dl) + cel(s.rang + '<span style="font-size:13px"> / ' + st.total + '</span>', 'classement des chercheurs', null) + '</tr></table>';
+        + cel(fmt(s.vues), 'lectures de tes articles', dv) + cel(fmt(s.likes), 'likes', dl) + (s.rang ? cel(s.rang + '<span style="font-size:13px"> / ' + st.total + '</span>', 'classement des chercheurs', null) : cel(fmt(s.articles), s.articles > 1 ? 'articles' : 'article', null)) + '</tr></table>';
     } else {
       corps += '<p style="margin:0 0 16px;padding:12px;background:#fff8d6;border-radius:8px">Tu n’as pas encore d’article sur HSA. Propose ta première étude depuis Mon espace : notre équipe la transforme en article grand public et tu entres dans le classement des chercheurs.</p>';
     }
