@@ -617,7 +617,7 @@ background:#1a0a02;color-scheme:light}
 .affs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .aff{padding:16px;border-radius:18px;background:var(--verre);border:1px solid var(--bord);box-shadow:var(--ombre);display:flex;flex-direction:column;gap:8px}
 .aff .alogo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque",sans-serif;flex:none}
-.aff .hsa-c{font-size:12px;color:var(--faible);border-top:1px dashed var(--bord);padding-top:8px;margin-top:auto}
+.aff .hsa-c{display:none;font-size:12px;color:var(--faible);border-top:1px dashed var(--bord);padding-top:8px;margin-top:auto}
 .part .tt{background:none;border:0;padding:0;color:var(--texte);font:inherit;font-weight:700;text-align:left;cursor:pointer}
 .part .tt:hover{color:var(--ort);text-decoration:underline}
 .fil{display:grid;gap:8px;margin:14px 0;max-height:300px;overflow:auto;padding-right:4px}
@@ -666,7 +666,7 @@ background:#1a0a02;color-scheme:light}
 .score{grid-template-columns:1fr !important;justify-items:start}
 .avatar{display:none}
 }
-.tdiv{display:table;width:100%;border-collapse:collapse;font-size:14px}.tdiv .tc.num,.tdiv .th.num{white-space:nowrap;text-align:right}.tdiv .tr{display:table-row}.tdiv .tc{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--bord)}.tdiv .th{font-size:12px;color:var(--faible);font-weight:700;padding:8px}.hsa.clair .tdiv .tc{border-color:rgba(60,35,10,.1)}@media (max-width:380px){.top{gap:6px;padding:10px 10px;flex-wrap:nowrap}.top .ib{width:38px;height:38px;border-radius:11px}.top a.ib,.top .ib[aria-label^="Passer en mode"]{display:none}.top .creer{width:38px;min-height:38px;height:38px}.top .titre small{font-size:11px}.top .titre b{font-size:15px}.contenu{padding:14px 10px 32px}}
+.tdiv{display:table;width:100%;border-collapse:collapse;font-size:14px}.tdiv .tc.num,.tdiv .th.num{white-space:nowrap;text-align:right}.tdiv .tr{display:table-row}.tdiv .tc{overflow-wrap:anywhere}.tdiv .tc{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--bord)}.tdiv .th{font-size:12px;color:var(--faible);font-weight:700;padding:8px}.hsa.clair .tdiv .tc{border-color:rgba(60,35,10,.1)}@media (max-width:380px){.top{gap:6px;padding:10px 10px;flex-wrap:nowrap}.top .ib{width:38px;height:38px;border-radius:11px}.top a.ib,.top .ib[aria-label^="Passer en mode"]{display:none}.top .creer{width:38px;min-height:38px;height:38px}.top .titre small{font-size:11px}.top .titre b{font-size:15px}.contenu{padding:14px 10px 32px}}
 @media (max-width:420px){.tuile{font-size:11px}.k4{grid-template-columns:1fr 1fr}.kpi .val{font-size:22px}}
 </style>
 </helmet>
@@ -771,12 +771,12 @@ background:#1a0a02;color-scheme:light}
 <sc-if value="{{p.impact}}" hint-placeholder-val="{{false}}">
   <section class="carte score" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,rgba(255,204,0,.15),rgba(255,179,71,.05) 60%,rgba(255,255,255,.03));border-color:rgba(255,204,0,.35)">
     <div style="position:relative;width:150px;height:150px">
-      <svg viewBox="0 0 120 120" style="width:150px;height:150px;transform:rotate(-90deg)" role="img" aria-label="Score d’impact 74 sur 100"><circle cx="60" cy="60" r="50" fill="none" style="stroke:var(--grille)" stroke-width="11"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#ffcc00" stroke-width="11" stroke-linecap="round" stroke-dasharray="232 314"></circle></svg>
-      <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><b style="font:800 40px 'Bricolage Grotesque',sans-serif;color:var(--ort);display:block;line-height:1">74</b><span class="faible" style="font-size:12px">sur 100</span></div></div>
+      <svg viewBox="0 0 120 120" style="width:150px;height:150px;transform:rotate(-90deg)" role="img" aria-label="Score d’impact {{score}} sur 100"><circle cx="60" cy="60" r="50" fill="none" style="stroke:var(--grille)" stroke-width="11"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#ffcc00" stroke-width="11" stroke-linecap="round" stroke-dasharray="{{scoreDash}}"></circle></svg>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><b style="font:800 40px 'Bricolage Grotesque',sans-serif;color:var(--ort);display:block;line-height:1">{{score}}</b><span class="faible" style="font-size:12px">sur 100</span></div></div>
     </div>
-    <div><span class="demo">Exemple : données fictives</span><h1 style="font-size:clamp(22px,3vw,32px);margin-top:10px">Ton score d’impact HSA : <span style="color:var(--ort)">74</span></h1>
-      <p class="doux" style="margin-top:6px">7<sup>e</sup> sur 1 240 chercheurs ce mois-ci, 2<sup>e</sup> à l’UFHB. +9 points en 30 jours grâce à ton dernier article.</p>
-      <div class="chips" style="margin-top:12px"><span class="chip or">Niveau : Passeur de savoir</span><span class="chip">Encore 6 points pour Étoile HSA</span></div></div>
+    <div><h1 style="font-size:clamp(22px,3vw,32px)">Ton score d’impact HSA : <span style="color:var(--ort)">{{score}}</span></h1>
+      <p class="doux" style="margin-top:6px">{{scoreRang}}</p>
+      <div class="chips" style="margin-top:12px"><span class="chip or">{{nivChip}}</span><sc-if value="{{suivChip}}" hint-placeholder-val="{{true}}"><span class="chip">{{suivChip}}</span></sc-if></div></div>
   </section>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Ton parcours</p><h2>Niveaux et badges</h2></div></div>
     <div class="niveaux"><sc-for list="{{niveaux}}" as="n" hint-placeholder-count="6"><div class="niv {{n.cls}}"><i>{{n.k}}</i><b>{{n.nom}}</b><span>{{n.seuil}}</span></div></sc-for></div>
@@ -786,7 +786,7 @@ background:#1a0a02;color-scheme:light}
   <section class="k4"><sc-for list="{{kpiImpact}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Évolution</p><h2>Lectures de tes contenus</h2></div><div class="onglets" role="group" aria-label="Période"><sc-for list="{{periodes}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div></div>
     <p style="margin-bottom:6px"><b style="font:800 28px 'Bricolage Grotesque',sans-serif" class="num">{{courbe.total}}</b> <span class="doux">{{courbe.leg}}</span></p>
-    <svg viewBox="0 0 700 205" style="display:block;width:100%;height:auto" role="img" aria-label="Courbe des lectures en hausse">
+    <sc-if value="{{courbe.vide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px;margin:6px 0 10px">{{courbe.vide}}</p></sc-if><svg viewBox="0 0 700 205" style="display:block;width:100%;height:auto" role="img" aria-label="Courbe de tes lectures">
       <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcc00" stop-opacity=".35"></stop><stop offset="1" stop-color="#ffcc00" stop-opacity="0"></stop></linearGradient></defs>
       <line x1="40" y1="20" x2="690" y2="20" style="stroke:var(--grille)"></line><line x1="40" y1="80" x2="690" y2="80" style="stroke:var(--grille)"></line><line x1="40" y1="140" x2="690" y2="140" style="stroke:var(--grille)"></line><line x1="40" y1="200" x2="690" y2="200" style="stroke:var(--grille)"></line>
       <path d="{{courbe.aire}}" fill="url(#gl)"></path>
@@ -803,20 +803,20 @@ background:#1a0a02;color-scheme:light}
 
       </svg><sc-for list="{{radar.labels}}" as="l" hint-placeholder-count="5"><span style="position:absolute;left:{{l.left}}%;top:{{l.top}}%;transform:{{l.tr}};font-size:12px;font-weight:600;white-space:nowrap">{{l.t}}</span></sc-for></div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Portée</p><h2>D’où viennent tes lecteurs</h2></div></div>
-      <sc-for list="{{pays}}" as="x" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:120px 1fr 42px;gap:10px;align-items:center;margin:9px 0;font-size:14px"><span>{{x.n}}</span><div class="barre"><i style="width:{{x.w}}%"></i></div><b class="num" style="text-align:right">{{x.v}} %</b></div></sc-for>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Portée</p><h2>Tes contenus les plus lus</h2></div></div>
+      <sc-if value="{{paysVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px">{{paysVide}}</p></sc-if><sc-for list="{{pays}}" as="x" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 42px;gap:10px;align-items:center;margin:9px 0;font-size:14px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{x.n}}">{{x.n}}</span><div class="barre"><i style="width:{{x.w}}%"></i></div><b class="num" style="text-align:right">{{x.v}} %</b></div></sc-for>
     </section>
   </div>
   <div class="g2">
     <section class="carte"><div class="tete"><div><p class="eyebrow">Tes meilleurs contenus</p><h2>Ce qui fait ton impact</h2></div></div>
-      <div class="defile"><table class="table"><thead><tr><th>Contenu</th><th>Lectures</th><th>Partages</th><th>PDF</th></tr></thead><tbody>
-      <sc-for list="{{topContenus}}" as="x" hint-placeholder-count="4"><tr><td>{{x.t}}</td><td class="num">{{x.l}}</td><td class="num">{{x.p}}</td><td class="num">{{x.d}}</td></tr></sc-for>
-      </tbody></table></div>
+      <sc-if value="{{topVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px">{{topVide}}</p></sc-if><div class="defile"><div class="tdiv" role="table"><div class="tr" role="row"><div class="tc th" role="columnheader">Contenu</div><div class="tc th num" role="columnheader">Lectures</div><div class="tc th num" role="columnheader">J’aime</div><div class="tc th num" role="columnheader">Comm.</div></div>
+      <sc-for list="{{topContenus}}" as="x" hint-placeholder-count="4"><div class="tr" role="row"><div class="tc" role="cell">{{x.t}}</div><div class="tc num" role="cell">{{x.l}}</div><div class="tc num" role="cell">{{x.p}}</div><div class="tc num" role="cell">{{x.d}}</div></div></sc-for>
+      </div></div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Classement</p><h2>Top chercheurs du mois</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Classement</p><h2>Top chercheurs HSA</h2></div></div>
       <div class="onglets" role="group" aria-label="Classement" style="margin-bottom:10px"><sc-for list="{{portees}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div>
       <sc-for list="{{classement}}" as="r" hint-placeholder-count="6"><div class="rang {{r.cls}}"><span class="n {{r.nc}}">{{r.n}}</span><div style="min-width:0"><p style="font-weight:700;font-size:14px">{{r.nom}}</p><p class="faible" style="font-size:12px">{{r.u}}</p></div><b class="num" style="color:var(--ort)">{{r.s}}</b></div></sc-for>
-      <p class="faible" style="font-size:12px;margin-top:10px">Chacun peut se retirer du classement dans Paramètres.</p>
+      <sc-if value="{{classVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px">{{classVide}}</p></sc-if><p class="faible" style="font-size:12px;margin-top:10px">{{classNote}}</p>
     </section>
   </div>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Transparence</p><h2>Comment ton score est calculé</h2></div></div>
@@ -826,25 +826,25 @@ background:#1a0a02;color-scheme:light}
 
 <!-- ================= ANALYTIQUE ================= -->
 <sc-if value="{{p.analytique}}" hint-placeholder-val="{{false}}">
-  <section class="hero"><span class="demo">Exemple : données fictives</span><h1 style="margin-top:10px">Ton utilisation de <em>HSA</em></h1><p class="doux" style="margin-top:6px">Membre depuis le 3 mars 2025, soit 1 an et 9 mois.</p></section>
+  <section class="hero"><h1>Ton utilisation de <em>HSA</em></h1><p class="doux" style="margin-top:6px">{{anaSous}}</p></section>
   <section class="k4"><sc-for list="{{kpiAna}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
   <div class="g2">
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Régularité</p><h2>Tes jours actifs, 12 dernières semaines</h2></div><span class="chip or">Série en cours : 9 jours</span></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Régularité</p><h2>Tes jours actifs, 12 dernières semaines</h2></div><span class="chip or">{{serieChip}}</span></div><sc-if value="{{suiviVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:13px;margin:-4px 0 10px">{{suiviVide}}</p></sc-if>
       <div class="heat"><sc-for list="{{heat}}" as="h" hint-placeholder-count="84"><i style="background:{{h.c}}"></i></sc-for></div>
       <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px" class="faible">Moins <i style="width:12px;height:12px;border-radius:3px;background:var(--vide)"></i><i style="width:12px;height:12px;border-radius:3px;background:rgba(255,204,0,.3)"></i><i style="width:12px;height:12px;border-radius:3px;background:rgba(255,204,0,.6)"></i><i style="width:12px;height:12px;border-radius:3px;background:#ffcc00"></i> Plus</div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Répartition</p><h2>Ce que tu fais sur HSA</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Répartition</p><h2>Ce qui fait réagir tes lecteurs</h2></div></div><sc-if value="{{usageVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px">{{usageVide}}</p></sc-if>
       <sc-for list="{{usage}}" as="x" hint-placeholder-count="5"><div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span>{{x.n}}</span><b class="num">{{x.v}} %</b></div><div class="barre"><i style="width:{{x.v}}%"></i></div></div></sc-for>
     </section>
   </div>
   <section class="k4"><sc-for list="{{kpiAppr}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
   <div class="g2e">
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Moments</p><h2>Quand tu utilises HSA</h2></div><span class="chip">Pic : 20 h – 22 h</span></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Moments</p><h2>Quand tu utilises HSA</h2></div><span class="chip">{{picChip}}</span></div><sc-if value="{{suiviVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:13px;margin:-4px 0 10px">{{suiviVide}}</p></sc-if>
       <div class="barres2" style="height:150px"><sc-for list="{{heures}}" as="h" hint-placeholder-count="8"><div class="m"><i style="height:{{h.v}}%;width:70%;max-width:34px;background:{{h.c}}"></i></div></sc-for></div>
       <div style="display:flex;gap:10px;margin-top:6px"><sc-for list="{{heures}}" as="h" hint-placeholder-count="8"><span class="faible" style="flex:1;text-align:center;font-size:11px">{{h.l}}</span></sc-for></div>
-      <div class="chips" style="margin-top:14px"><span class="chip or">Mobile 78 %</span><span class="chip">Ordinateur 22 %</span><span class="chip">Temps moyen par visite : 11 min</span></div>
+      <div class="chips" style="margin-top:14px"><sc-for list="{{appChips}}" as="c" hint-placeholder-count="3"><span class="chip {{c.cls}}">{{c.t}}</span></sc-for></div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Opportunités</p><h2>De la lecture à la candidature</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Engagement</p><h2>De la lecture à la réaction</h2></div></div>
       <sc-for list="{{entonnoir}}" as="x" hint-placeholder-count="4"><div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span>{{x.n}}</span><b class="num">{{x.v}}</b></div><div class="barre"><i style="width:{{x.w}}%"></i></div></div></sc-for>
     </section>
   </div>
@@ -938,15 +938,15 @@ background:#1a0a02;color-scheme:light}
 <sc-if value="{{p.offres}}" hint-placeholder-val="{{false}}">
   <section class="carte"><div class="tete"><div><p class="eyebrow">Mes offres</p><h2>Produits et services que je propose</h2><p class="doux" style="margin-top:4px;font-size:14px">Formations, analyses de données, traduction, conseil, livres… Chaque offre devient un article du blog, catégorie « Offres », et s’affiche sur ta vitrine.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/publications/categories/offres">Voir les offres</a><button class="btn btn-or" onClick="{{ouvrirOffre}}">Proposer une offre</button></div></div></section>
   <section class="k3"><sc-for list="{{kpiOffres}}" as="k" hint-placeholder-count="3"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
-  <div class="cartes-off"><sc-for list="{{offres}}" as="x" hint-placeholder-count="3"><div class="off"><div class="img" style="background:{{x.bg}}">{{x.cat}}</div><div class="corps"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="pill {{x.pc}}">{{x.s}}</span><span class="prix">{{x.prix}}</span></div><p style="font-weight:700;font-size:15px;line-height:1.3">{{x.t}}</p><div class="stats"><span><b>{{x.vues}}</b> vues</span><span><b>{{x.dem}}</b> demandes</span></div><div class="chips"><span class="chip">Blog</span><span class="chip">Vitrine</span><span class="chip">Profil</span></div></div></div></sc-for></div>
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Offres recommandées par HSA</p><h2>Outils et formations utiles aux chercheurs</h2><p class="doux" style="margin-top:4px;font-size:14px">Des plateformes choisies par HSA pour ton développement. Elles apparaissent aussi dans « Voir les offres ». Si tu t’inscris par ces liens, HSA reçoit une commission, sans surcoût pour toi.</p></div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/publications/categories/offres">Voir toutes les offres</a></div>
+  <sc-if value="{{offresVide}}" hint-placeholder-val="{{false}}"><section class="carte"><p class="doux" style="font-size:14px">{{offresVide}}</p><div style="margin-top:12px"><button class="btn btn-or" onClick="{{ouvrirOffre}}">Proposer une offre</button></div></section></sc-if><div class="cartes-off"><sc-for list="{{offres}}" as="x" hint-placeholder-count="3"><div class="off"><div class="img" style="background:{{x.bg}}">{{x.cat}}</div><div class="corps"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="pill {{x.pc}}">{{x.s}}</span><span class="prix">{{x.prix}}</span></div><p style="font-weight:700;font-size:15px;line-height:1.3">{{x.t}}</p><div class="stats"><span><b>{{x.vues}}</b> vues</span><span><b>{{x.dem}}</b> j’aime</span></div><div class="chips"><span class="chip">Blog</span><span class="chip">Vitrine</span><span class="chip">Profil</span></div></div></div></sc-for></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Offres recommandées par HSA</p><h2>Outils et formations utiles aux chercheurs</h2><p class="doux" style="margin-top:4px;font-size:14px">Des plateformes choisies par HSA pour ton développement. Elles apparaissent aussi dans « Voir les offres ».</p></div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/publications/categories/offres">Voir toutes les offres</a></div>
     <div class="affs"><sc-for list="{{affilies}}" as="a" hint-placeholder-count="5"><div class="aff"><div style="display:flex;gap:10px;align-items:center"><div class="alogo" style="background:{{a.bg}}">{{a.ini}}</div><div style="min-width:0"><p style="font-weight:700">{{a.nom}}</p><p class="faible" style="font-size:12px">{{a.cat}}</p></div></div><p class="doux" style="font-size:13px">{{a.d}}</p><div class="chips"><span class="chip">{{a.prix}}</span></div><a class="btn btn-or btn-p" style="align-self:flex-start" href="{{a.href}}">Découvrir</a><p class="hsa-c">Côté HSA (visible par l’équipe seulement) : {{a.com}}</p></div></sc-for></div>
   </section>
 </sc-if>
 
 <!-- ================= VITRINE ================= -->
 <sc-if value="{{p.vitrine}}" hint-placeholder-val="{{false}}">
- <sc-if value="{{gratuit}}" hint-placeholder-val="{{false}}">
+ <sc-if value="{{vitVide}}" hint-placeholder-val="{{false}}">
   <section class="carte"><p class="eyebrow">Ma vitrine</p><h2 style="margin-top:6px">Tu n’as pas encore de vitrine</h2><p class="doux" style="font-size:14px;margin-top:6px;max-width:62ch">Ta vitrine met en avant une organisation. Trois façons de l’ouvrir :</p>
     <div class="k3" style="margin-top:16px">
       <div class="carte" style="padding:16px;background:var(--champ)"><span class="pill p-ok">Gratuit</span><p style="font-weight:700;margin-top:8px">Ton organisation existe déjà</p><p class="doux" style="font-size:13px;margin:4px 0 12px">Ton université ou ton labo est dans l’annuaire HSA : revendique sa page.</p><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/revendiquer-une-organisation">Revendiquer</a></div>
@@ -955,17 +955,17 @@ background:#1a0a02;color-scheme:light}
     </div>
   </section>
  </sc-if>
- <sc-if value="{{premium}}" hint-placeholder-val="{{true}}">
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Ma vitrine</p><h2>L’organisation que je mets en avant</h2></div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/organisations">Voir la page publique</a></div>
-    <label class="champ" style="max-width:420px;margin-bottom:16px">Organisation de référence<select><option>Laboratoire de Biotechnologie Végétale (UFHB), mon profil</option><option>AgriLab CI, page que j’ai créée</option></select></label>
+ <sc-if value="{{vitOk}}" hint-placeholder-val="{{true}}">
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Ma vitrine</p><h2>L’organisation que je mets en avant</h2></div><a class="btn btn-v" href="{{vit.url}}">Voir la page publique</a></div>
+    <sc-if value="{{vitPlusieurs}}" hint-placeholder-val="{{false}}"><div class="onglets" role="group" aria-label="Organisation" style="margin-bottom:16px"><sc-for list="{{vitChoix}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div></sc-if>
     <div class="carte" style="padding:0;overflow:hidden;background:var(--champ)">
       <div style="height:120px;background:linear-gradient(120deg,#5a2a08,#2a1103 60%,#7a4a10)"></div>
       <div style="padding:0 20px 20px;margin-top:-34px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
-        <div class="vig" style="width:72px;height:72px;border-radius:18px;background:#ffcc00;color:#230e02;font-size:20px;border:4px solid #241003">LBV</div>
-        <div style="flex:1;min-width:200px"><h2 style="font-size:20px">Laboratoire de Biotechnologie Végétale</h2><p class="faible" style="font-size:13px">Université Félix Houphouët-Boigny · Abidjan</p></div>
-        <span class="pill p-ok">Page vérifiée</span>
+        <div class="vig" style="width:72px;height:72px;border-radius:18px;background:#ffcc00;color:#230e02;font-size:20px;border:4px solid #241003">{{vit.ini}}</div>
+        <div style="flex:1;min-width:200px"><h2 style="font-size:20px">{{vit.nom}}</h2><p class="faible" style="font-size:13px">{{vit.sous}}</p></div>
+        <span class="pill {{vit.pc}}">{{vit.statut}}</span>
       </div>
-      <div style="padding:0 20px 20px" class="chips"><span class="chip">3 offres</span><span class="chip">4 partenaires</span><span class="chip">2 événements</span><span class="chip">6 membres</span></div>
+      <div style="padding:0 20px 20px" class="chips"><sc-for list="{{vit.chips}}" as="c" hint-placeholder-count="3"><span class="chip">{{c}}</span></sc-for></div>
     </div>
   </section>
   <section class="k3"><sc-for list="{{kpiVitrine}}" as="k" hint-placeholder-count="3"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
@@ -976,16 +976,16 @@ background:#1a0a02;color-scheme:light}
 <sc-if value="{{p.partenariats}}" hint-placeholder-val="{{false}}">
   <section class="carte"><div class="tete"><div><p class="eyebrow">Gestionnaire de partenariats</p><h2>Mes partenaires et mes collaborations</h2><p class="doux" style="margin-top:4px;font-size:14px">Suis tes partenaires, réponds aux demandes et lance des appels ouverts.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-v" onClick="{{ouvrirAjoutPart}}">Ajouter un partenaire</button><button class="btn btn-v" onClick="{{ouvrirCollab}}">Demander une collaboration</button><button class="btn btn-or" onClick="{{ouvrirPart}}">Demander un partenariat</button></div></div></section>
   <section class="k4"><sc-for list="{{kpiPart}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Suivi</p><h2>Où en sont tes demandes</h2></div><span class="demo">Exemple : données fictives</span></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Suivi</p><h2>Tes demandes par type</h2></div></div>
     <div class="pipeline"><sc-for list="{{pipeline}}" as="x" hint-placeholder-count="4"><div class="etp"><b style="display:block;font:800 28px 'Bricolage Grotesque',sans-serif;line-height:1.1">{{x.v}}</b><span>{{x.n}}</span><i style="width:{{x.w}}%"></i></div></sc-for></div>
   </section>
   <div class="g2">
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Activité</p><h2>Demandes reçues et envoyées, 6 derniers mois</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Activité</p><h2>Tes demandes, 6 derniers mois</h2></div></div>
       <div class="barres2"><sc-for list="{{moisPart}}" as="m" hint-placeholder-count="6"><div class="m"><i style="height:{{m.r}}%;background:#ffcc00"></i><i style="height:{{m.e}}%;background:#8ccaff"></i></div></sc-for></div>
       <div style="display:flex;gap:10px;margin-top:6px"><sc-for list="{{moisPart}}" as="m" hint-placeholder-count="6"><span class="faible" style="flex:1;text-align:center;font-size:12px">{{m.l}}</span></sc-for></div>
-      <div class="chips" style="margin-top:12px"><span class="chip"><i style="width:10px;height:10px;border-radius:3px;background:#ffcc00"></i>Reçues</span><span class="chip"><i style="width:10px;height:10px;border-radius:3px;background:#8ccaff"></i>Envoyées</span></div>
+      <div class="chips" style="margin-top:12px"><span class="chip"><i style="width:10px;height:10px;border-radius:3px;background:#ffcc00"></i>Partenariats et collaborations</span><span class="chip"><i style="width:10px;height:10px;border-radius:3px;background:#8ccaff"></i>Autres demandes</span></div>
     </section>
-    <section class="carte"><div class="tete"><div><p class="eyebrow">Répartition</p><h2>Types de partenariats</h2></div></div>
+    <section class="carte"><div class="tete"><div><p class="eyebrow">Répartition</p><h2>Types de demandes</h2></div></div>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <svg viewBox="0 0 120 120" style="width:140px;height:140px;transform:rotate(-90deg);flex:none" role="img" aria-label="Répartition des types de partenariats"><circle cx="60" cy="60" r="44" fill="none" stroke-width="18" style="stroke:var(--vide)"></circle><circle cx="60" cy="60" r="44" fill="none" stroke="#ffcc00" stroke-width="18" stroke-dasharray="{{donut.a}}" stroke-dashoffset="0"></circle><circle cx="60" cy="60" r="44" fill="none" stroke="#ff9f43" stroke-width="18" stroke-dasharray="{{donut.b}}" stroke-dashoffset="{{donut.bo}}"></circle><circle cx="60" cy="60" r="44" fill="none" stroke="#8ccaff" stroke-width="18" stroke-dasharray="{{donut.c}}" stroke-dashoffset="{{donut.co}}"></circle><circle cx="60" cy="60" r="44" fill="none" stroke="#4ade80" stroke-width="18" stroke-dasharray="{{donut.d}}" stroke-dashoffset="{{donut.do}}"></circle></svg>
         <div style="display:grid;gap:8px;font-size:14px;flex:1;min-width:150px"><sc-for list="{{typesPart}}" as="t" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:3px;background:{{t.c}};flex:none"></i><span style="flex:1">{{t.n}}</span><b class="num">{{t.v}} %</b></div></sc-for></div>
@@ -1001,18 +1001,18 @@ background:#1a0a02;color-scheme:light}
 <!-- ================= REVENU ================= -->
 <sc-if value="{{p.revenu}}" hint-placeholder-val="{{false}}">
   <section class="carte chaud" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:center;background:linear-gradient(135deg,rgba(255,204,0,.16),rgba(255,179,71,.06) 60%,rgba(255,255,255,.03));border-color:rgba(255,204,0,.35)">
-    <div><span class="demo">Exemple : données fictives</span><p class="eyebrow" style="margin-top:10px">À recevoir lundi dès 9 h</p><div style="font:800 clamp(38px,6vw,56px) 'Bricolage Grotesque',sans-serif;color:var(--ort);line-height:1;margin:8px 0 6px">5 800 <small style="font-size:.38em;color:var(--texte)">FCFA</small></div><p class="doux">13 camarades ont rejoint HSA avec ton code la semaine dernière : 12 à 2&#160;000&#160;F (400&#160;F chacun) et 1 à 10&#160;000&#160;F (1&#160;000&#160;F). Versé par mobile money.</p></div>
-    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;background:var(--verre2);border:1px solid var(--bord);justify-self:start"><div class="avatar" style="display:grid;width:40px;height:40px">A</div><div><b style="font-family:'Bricolage Grotesque',sans-serif">Niveau Argent</b><p class="doux" style="font-size:12px">38 adhésions avant Or</p></div></div>
+    <div><p class="eyebrow">{{revEyebrow}}</p><div style="font:800 clamp(38px,6vw,56px) 'Bricolage Grotesque',sans-serif;color:var(--ort);line-height:1;margin:8px 0 6px">{{revMontant}} <small style="font-size:.38em;color:var(--texte)">FCFA</small></div><p class="doux">{{revTexte}}</p><sc-if value="{{revCta}}" hint-placeholder-val="{{false}}"><a class="btn btn-or" style="margin-top:12px" href="https://www.hubscientifiqueafricain.com/ambassadeurs">Devenir ambassadeur</a></sc-if></div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;background:var(--verre2);border:1px solid var(--bord);justify-self:start"><div class="avatar" style="display:grid;width:40px;height:40px">{{revIni}}</div><div><b style="font-family:'Bricolage Grotesque',sans-serif">{{revNiv}}</b><p class="doux" style="font-size:12px">{{revNivSous}}</p></div></div>
   </section>
   <section class="carte"><div class="tete"><div><p class="eyebrow">Ce que tu gagnes</p><h2>Ta récompense suit le prix payé</h2></div></div>
     <div class="defile"><table class="grille-amb"><thead><tr><th>Le camarade paie</th><th>Toi</th><th>Ton équipe</th></tr></thead><tbody>
       <tr><td><b>2 000 F</b><br><span class="faible" style="font-size:12px">Pass Premium avec ton code</span></td><td class="num">400 F</td><td class="num">100 F</td></tr>
       <tr><td><b>10 000 F</b><br><span class="faible" style="font-size:12px">Pass Premium sans code, Fellowship, programme de valorisation</span></td><td class="num">1 000 F</td><td class="num">500 F</td></tr>
     </tbody></table></div>
-    <div class="carte" style="margin-top:14px;padding:14px;background:var(--champ)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b>Bonus de 5 000 F</b><span class="faible" style="font-size:13px">à chaque série de 10 adhésions à 10 000 F</span></div><div class="barre" style="margin-top:10px"><i style="width:30%"></i></div><p class="doux" style="font-size:13px;margin-top:6px">3 sur 10 : encore 7 adhésions à 10 000 F pour toucher le bonus.</p></div>
+    <div class="carte" style="margin-top:14px;padding:14px;background:var(--champ)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b>Bonus de 5 000 F</b><span class="faible" style="font-size:13px">à chaque série de 10 adhésions à 10 000 F</span></div><div class="barre" style="margin-top:10px"><i style="width:{{bonusPct}}%"></i></div><p class="doux" style="font-size:13px;margin-top:6px">{{bonusTxt}}</p></div>
   </section>
   <section class="k4"><sc-for list="{{kpiRevenu}}" as="k" hint-placeholder-count="4"><div class="carte kpi"><p class="eyebrow">{{k.l}}</p><div class="val">{{k.v}}</div><span class="tend {{k.c}}">{{k.t}}</span></div></sc-for></section>
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Récompenses hebdomadaires</p><h2>Tes versements semaine par semaine</h2></div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/espace-ambassadeur">Ouvrir mon tableau ambassadeur</a></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Récompenses hebdomadaires</p><h2>Tes versements semaine par semaine</h2></div><sc-if value="{{barresVide}}" hint-placeholder-val="{{false}}"><p class="doux" style="font-size:14px;width:100%">{{barresVide}}</p></sc-if><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/espace-ambassadeur">Ouvrir mon tableau ambassadeur</a></div>
     <div style="display:flex;align-items:flex-end;gap:8px;height:200px;border-bottom:1px solid var(--grille);padding-top:8px" role="img" aria-label="Barres des versements hebdomadaires">
       <sc-for list="{{barres}}" as="b" hint-placeholder-count="10"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px"><span class="num" style="font-size:11px;font-weight:700">{{b.v}}</span><i style="display:block;width:100%;max-width:44px;height:{{b.h}}px;border-radius:8px 8px 3px 3px;background:{{b.c}}"></i></div></sc-for>
     </div>
@@ -1023,13 +1023,13 @@ background:#1a0a02;color-scheme:light}
 
 <!-- ================= LIENS ================= -->
 <sc-if value="{{p.liens}}" hint-placeholder-val="{{false}}">
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Mon code d’invitation</p><h2 style="font-size:28px;color:var(--ort);letter-spacing:.04em">AICHA-HSA26</h2><p class="doux" style="font-size:14px;margin-top:4px">2 000 F avec ton code, au lieu de 10 000 F pour le Pass Premium.</p></div></div>
-    <div class="copie"><code>hubscientifiqueafricain.com/chercheurs-premium?code=AICHA-HSA26</code><button class="btn btn-or" style="min-height:40px;padding:8px 14px" onClick="{{copier}}">{{copieLib}}</button></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Mon code d’invitation</p><h2 style="font-size:28px;color:var(--ort);letter-spacing:.04em">{{lienCode}}</h2><p class="doux" style="font-size:14px;margin-top:4px">{{lienSous}}</p></div></div>
+    <sc-if value="{{lienUrl}}" hint-placeholder-val="{{true}}"><div class="copie"><code>{{lienUrl}}</code><button class="btn btn-or" style="min-height:40px;padding:8px 14px" onClick="{{copierLien}}">{{copieLib}}</button></div><div style="margin-top:10px"><button class="btn btn-v" onClick="{{partagerLien}}">Partager sur WhatsApp</button></div></sc-if><sc-if value="{{lienCta}}" hint-placeholder-val="{{false}}"><a class="btn btn-or" href="https://www.hubscientifiqueafricain.com/ambassadeurs">Devenir ambassadeur</a></sc-if>
   </section>
-  <section class="carte"><div class="tete"><div><p class="eyebrow">Tous mes liens</p><h2>Un lien par page, avec ses résultats</h2></div></div>
-    <div class="defile"><table class="table"><thead><tr><th>Page</th><th>Clics</th><th>Adhésions</th><th>Conversion</th></tr></thead><tbody>
-    <sc-for list="{{liens}}" as="x" hint-placeholder-count="4"><tr><td><b>{{x.t}}</b><br><span class="faible" style="font-size:12px">{{x.u}}</span></td><td class="num">{{x.c}}</td><td class="num">{{x.a}}</td><td class="num">{{x.p}}</td></tr></sc-for>
-    </tbody></table></div>
+  <section class="carte"><div class="tete"><div><p class="eyebrow">Mes résultats</p><h2>Ton lien et ce qu’il a rapporté</h2></div></div>
+    <div class="defile"><div class="tdiv" role="table"><div class="tr" role="row"><div class="tc th" role="columnheader">Page</div><div class="tc th num" role="columnheader">Inscrits</div><div class="tc th num" role="columnheader">Adhésions</div><div class="tc th num" role="columnheader">Conversion</div></div>
+    <sc-for list="{{liens}}" as="x" hint-placeholder-count="4"><div class="tr" role="row"><div class="tc" role="cell"><b>{{x.t}}</b><br><span class="faible" style="font-size:12px">{{x.u}}</span></div><div class="tc num" role="cell">{{x.c}}</div><div class="tc num" role="cell">{{x.a}}</div><div class="tc num" role="cell">{{x.p}}</div></div></sc-for>
+    </div></div><sc-if value="{{aFilleuls}}" hint-placeholder-val="{{false}}"><p class="eyebrow" style="margin:18px 0 6px">Inscrits avec ton code</p><sc-for list="{{filleulsL}}" as="x" hint-placeholder-count="3"><div class="ligne"><div class="vig">{{x.i}}</div><div style="flex:1;min-width:0"><p class="t">{{x.t}}</p><p class="m">{{x.m}}</p></div><span class="pill {{x.pc}}">{{x.s}}</span></div></sc-for></sc-if>
   </section>
 </sc-if>
 
@@ -1056,7 +1056,7 @@ background:#1a0a02;color-scheme:light}
 <sc-if value="{{p.parametres}}" hint-placeholder-val="{{false}}">
   <div class="g2e">
     <section class="carte"><div class="tete"><div><p class="eyebrow">Profil</p><h2>Mes informations</h2></div></div>
-      <div style="display:grid;gap:12px"><label class="champ">Nom affiché<input type="text" value="Aïcha Koné"></label><label class="champ">Discipline<input type="text" value="Biotechnologie végétale"></label><label class="champ">Université ou organisation<input type="text" value="Université Félix Houphouët-Boigny"></label><div><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/parametres-de-compte/my/my-account">Compte et mot de passe</a></div></div>
+      <div style="display:grid;gap:12px"><label class="champ">Nom affiché<input type="text" value="{{parNom}}" readonly></label><label class="champ">Adresse e-mail<input type="text" value="{{parEmail}}" readonly></label><label class="champ">Organisation<input type="text" value="{{parOrg}}" readonly></label><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-or" href="https://www.hubscientifiqueafricain.com/profile">Modifier mon profil</a><a class="btn btn-v" href="https://www.hubscientifiqueafricain.com/parametres-de-compte/my/my-account">Compte et mot de passe</a></div></div>
     </section>
     <section class="carte"><div class="tete"><div><p class="eyebrow">Préférences</p><h2>Confidentialité et alertes</h2></div></div>
       <div class="toggle" style="border-top:0"><div><p style="font-weight:600;font-size:14px">Apparence</p><p class="faible" style="font-size:12px">Mode clair ou mode sombre, gardé pour tes prochaines visites.</p></div><div class="onglets" role="group" aria-label="Apparence"><sc-for list="{{themeBtns}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.go}}">{{o.nom}}</button></sc-for></div></div>
@@ -1543,16 +1543,7 @@ class Component extends DCLogic {
     const likes = arts.reduce((a, x) => a + Number(x.likes || 0), 0);
     const fin = R.premium && R.premium.fin ? dt(R.premium.fin) : "";
 
-    const PREP = {
-      impact: { eyebrow: "Impact", titre: "Ton score d’impact arrive bientôt", texte: "Nous branchons tes lectures, partages et citations pour calculer ton score et ton classement. En attendant, tes chiffres réels sont sur l’accueil.", ctas: [{ lib: "Voir mes chiffres", go: pageGo("accueil"), cls: "btn-or" }] },
-      analytique: { eyebrow: "Analytique", titre: "Tes statistiques détaillées arrivent bientôt", texte: "Lectures par pays, par article et par semaine : cette page se remplira dès que le suivi sera branché sur tes publications.", ctas: [{ lib: "Voir mes chiffres", go: pageGo("accueil"), cls: "btn-or" }] },
-      offres: { eyebrow: "Offres", titre: "Propose tes produits et services", texte: "Formations, analyses de données, traduction, conseil, livres : envoie ton offre, HSA la relit puis la publie sur le site.", ctas: [{ lib: "Proposer une offre", href: SITE + "/publier", cls: "btn-or" }] },
-      vitrine: { eyebrow: "Vitrine", titre: "Mets en avant ton organisation", texte: "Laboratoire, université, entreprise issue de la recherche ou ONG : lie ton organisation à ton compte pour qu’elle apparaisse dans l’annuaire HSA avec son logo.", ctas: [{ lib: "Lier mon organisation", href: SITE + "/mon-organisation", cls: "btn-or" }, { lib: "Voir l’annuaire", href: SITE + "/organisations", cls: "btn-v" }] },
-      partenariats: { eyebrow: "Partenariats", titre: "Ta messagerie de partenariats arrive bientôt", texte: "Tu pourras recevoir et suivre ici les demandes de collaboration. Tu peux déjà proposer un partenariat à l’équipe HSA.", ctas: [{ lib: "Proposer un partenariat", href: SITE + "/devis?service=" + encodeURIComponent("Membre · Partenariat"), cls: "btn-or" }] },
-      revenu: { eyebrow: "Ambassadeur", titre: "Tes gains d’ambassadeur", texte: "Ton code, tes filleuls et tes gains sont suivis dans ton espace ambassadeur. Ils seront bientôt affichés ici aussi.", ctas: [{ lib: "Mon espace ambassadeur", href: SITE + "/ambassadeurs", cls: "btn-or" }] },
-      liens: { eyebrow: "Ambassadeur", titre: "Tes liens d’invitation", texte: "Ton lien et ton code d’invitation sont dans ton espace ambassadeur. Partage-les pour faire adhérer de nouveaux membres.", ctas: [{ lib: "Mon espace ambassadeur", href: SITE + "/ambassadeurs", cls: "btn-or" }] },
-      parametres: { eyebrow: "Paramètres", titre: "Ton profil et tes réglages", texte: "Photo, discipline, université et préférences se modifient depuis ton profil de membre HSA.", ctas: [{ lib: "Modifier mon profil", href: SITE + "/profile", cls: "btn-or" }, { lib: "Gérer mon abonnement", href: SITE + "/my-subscriptions", cls: "btn-v" }] }
-    };
+    const PREP = {};
     const noms = { accueil: "Accueil", impact: "Impact", analytique: "Analytique", evenements: "Événements", groupes: "Groupes", membres: "Membres", bibliotheque: "Bibliothèque", opportunites: "Opportunités", elearning: "E-learning", offres: "Offres", vitrine: "Vitrine", partenariats: "Partenariats", revenu: "Revenu", liens: "Liens", abonnement: "Abonnement", parametres: "Paramètres", suggestions: "Suggestions", fiches: "Fiches grand public" };
     const idDe = {}; Object.keys(noms).forEach((k) => { idDe[noms[k]] = k; });
     v.groupes = v.groupes.map((g) => ({ nom: g.nom, items: g.items.map((it) => { const id = idDe[it.nom]; let badge = ""; if (id === "opportunites" && opps.length) badge = String(opps.length); if (charge && !prem && (id === "vitrine" || id === "abonnement")) badge = "Pass"; return Object.assign({}, it, { badge }); }) }));
@@ -1624,16 +1615,228 @@ class Component extends DCLogic {
         blocs: [bloc({ eyebrow: "Agenda", titre: "À venir", lignes: EVTS.map((e) => ligne({ i: e.date ? new Date(e.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—", t: e.titre, href: e.url, sansLien: false, m: [dt(e.date), e.lieu].filter(Boolean).join(" · ") })), vide: EVTS.length ? "" : "Reviens bientôt, ou annonce ton propre événement.", ctas: [cta("Voir tous les événements", "btn-v", SITE + "/events"), cta("Annoncer un événement", "btn-or", "", () => window.__hsaForm("evenement"))] })] })
     };
     let rp = { eyebrow: "", titre: "", sous: "", kpis: [], aKpis: false, blocs: [] };
-    if (REEL[s.page]) { Object.keys(p).forEach((k) => { p[k] = false; }); p.reel = true; rp = REEL[s.page](); rp.aKpis = !!(rp.kpis && rp.kpis.length); }
+    if (false && REEL[s.page]) { Object.keys(p).forEach((k) => { p[k] = false; }); p.reel = true; rp = REEL[s.page](); rp.aKpis = !!(rp.kpis && rp.kpis.length); }
 
     let liste = v.liste;
     if (v.p.liste) {
-      const items = s.page === "opportunites"
-        ? opps.slice(0, 12).map((o) => ({ i: "OP", t: o.titre || "Opportunité", m: dt(o.date), s: "Voir", pc: "p-in", href: o.url || SITE + "/publications/categories/opportunités", sansLien: false, pill: true }))
-        : [];
-      const vide = s.page === "opportunites" ? (charge ? "De nouvelles opportunités arrivent chaque jour." : "Chargement…") : "Retrouve-les directement sur HSA avec le bouton ci-dessus.";
-      liste = Object.assign({}, v.liste, { items, vide: items.length ? "" : vide, periodes: null });
+      const DOCS = R.documents || { fichiers: [], dossiers: [] };
+      const fich = Array.isArray(DOCS.fichiers) ? DOCS.fichiers : [], doss = Array.isArray(DOCS.dossiers) ? DOCS.dossiers : [];
+      const taille = (o) => o >= 1048576 ? (o / 1048576).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko";
+      const FS = SITE + "/file-share";
+      let items = [], vide = "Retrouve-les directement sur HSA avec le bouton ci-dessus.", periodes = null, extra = {};
+      if (s.page === "opportunites") {
+        items = opps.slice(0, 12).map((o) => ({ i: "OP", t: o.titre || "Opportunité", m: dt(o.date), s: "Voir", pc: "p-in", href: o.url || SITE + "/publications/categories/opportunités", sansLien: false, pill: true }));
+        vide = charge ? "De nouvelles opportunités arrivent chaque jour." : "Chargement…";
+      } else if (s.page === "evenements") {
+        items = EVTS.map((e) => ({ i: e.date ? new Date(e.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—", t: e.titre, m: [dt(e.date), e.lieu].filter(Boolean).join(" · "), s: "Voir", pc: "p-in", href: e.url, sansLien: false, pill: true }));
+        vide = charge ? "Aucun événement à venir pour le moment. Reviens bientôt, ou annonce ton propre événement." : "Chargement…";
+      } else if (s.page === "bibliotheque") {
+        const tab = s.bibTab || "docs";
+        periodes = [["docs", "Mes documents (" + fich.length + ")"], ["dossiers", "Mes dossiers (" + doss.length + ")"]].map(([id, nom]) => ({ nom, cls: tab === id ? "on" : "", go: () => set({ bibTab: id }) }));
+        items = tab === "dossiers"
+          ? doss.map((d) => ({ i: "📁", t: d.nom, m: [nb(d.n) + " élément(s)", d.date ? "créé le " + dt(d.date) : ""].filter(Boolean).join(" · "), s: "Ouvrir", pc: "p-in", href: FS, sansLien: false, pill: true }))
+          : fich.map((f) => ({ i: String(f.ext || "doc").toUpperCase().slice(0, 4), t: f.nom, m: [f.dossier ? "📁 " + f.dossier : "", taille(f.taille || 0), f.date ? "déposé le " + dt(f.date) : "", nb(f.vues) + " vue(s)"].filter(Boolean).join(" · "), s: "Ouvrir", pc: "p-in", href: FS, sansLien: false, pill: true }));
+        vide = !charge ? "Chargement…" : tab === "dossiers" ? "Tu n’as pas encore créé de dossier. Range tes documents en dossiers depuis la bibliothèque HSA." : "Tu n’as pas encore déposé de document. Partage tes articles, thèses, supports de cours ou données avec la communauté.";
+        extra = { eyebrow: "Bibliothèque", titre: "Mes documents et mes dossiers", sous: "Les fichiers que tu as déposés toi-même sur HSA, pour les retrouver en un clic.", ctas: [{ lib: "Voir toute la bibliothèque", cls: "btn-v", href: FS, go: false }, { lib: "Déposer un document", cls: "btn-or", href: FS, go: false }] };
+      }
+      liste = Object.assign({}, v.liste, extra, { items, vide: items.length ? "" : vide, periodes });
     }
+
+    // ===== Pages de la maquette alimentées par les vraies données =====
+    const CL = R.classement || { total: 0, monRang: null, top: [], moi: null, moyennes: {} };
+    const DM = Array.isArray(R.demandes) ? R.demandes : [];
+    const OF = Array.isArray(R.mesOffres) ? R.mesOffres : [];
+    const AC = R.activite || { suivi: false, visites: [], moyJoursActifs30: 0 };
+    const VIS = Array.isArray(AC.visites) ? AC.visites : [];
+    const pc = (a, b) => (b ? Math.round(a / b * 100) : 0);
+    const jourISO = (d) => new Date(d).toISOString().slice(0, 10);
+    const moisCourt = (d) => new Date(d).toLocaleDateString("fr-FR", { month: "short" });
+    const jm = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    const enCours = charge ? "" : "Chargement…";
+    // --- Impact
+    const scoreDash = (314 * score / 100).toFixed(0) + " 314";
+    const scoreRang = !charge ? "Chargement de ton score…" : CL.monRang
+      ? CL.monRang + (CL.monRang === 1 ? "er" : "e") + " sur " + nb(CL.total) + " chercheurs vérifiés sur HSA, classés par lectures de leurs études."
+      : "Revendique tes études sur HSA pour entrer au classement des " + nb(CL.total) + " chercheurs vérifiés.";
+    const niveaux = NIV.map((n, k) => ({ nom: n[0], seuil: n[1] + " pts", k: k + 1, cls: k < niv ? "fait" : k === niv ? "actuel" : "" }));
+    const maxVues = arts.reduce((a, x) => Math.max(a, Number(x.vues || 0)), 0);
+    const badges = [
+      ["Première étude", "Une étude publiée ou revendiquée", arts.length >= 1],
+      ["Plume d’or", "Un article lu 1 000 fois", maxVues >= 1000],
+      ["Voix écoutée", "1 000 lectures au total", vues >= 1000],
+      ["Visage connu", "Une photo de profil", !!M.photo],
+      ["Membre Premium", "Le Pass Premium actif", prem],
+      ["Ambassadeur", "Une adhésion avec ton code", (A.nbPayants || 0) >= 1]
+    ].map(([nom, d, ok]) => ({ nom, d, cls: ok ? "ok" : "" }));
+    const kpiImpact = [
+      { l: "Lectures", v: charge ? nb(vues) : "…", t: ptsLect + " / 40 points", c: "neutre" },
+      { l: "J’aime et commentaires", v: charge ? nb(likes + comms) : "…", t: ptsReac + " / 20 points", c: "neutre" },
+      { l: "Études publiées", v: charge ? nb(arts.length) : "…", t: ptsEtud + " / 25 points", c: "neutre" },
+      { l: "Profil", v: charge ? ptsProf + " / 15" : "…", t: (M.photo ? "photo" : "sans photo") + " · " + (prem ? "Pass actif" : "sans Pass"), c: "neutre" }
+    ];
+    // Courbe : lectures totales enregistrées à chaque visite (une valeur par jour).
+    const parJour = {}; VIS.forEach((x) => { if (x.jour) parJour[x.jour] = Math.max(parJour[x.jour] || 0, Number(x.vues || 0)); });
+    const jours = Object.keys(parJour).sort();
+    const nbJ = s.periode === "30j" ? 14 : s.periode === "12s" ? 84 : 0;
+    const joursP = nbJ ? jours.filter((j) => new Date(j) >= new Date(Date.now() - nbJ * 86400000)) : jours;
+    let serie = joursP.map((j) => parJour[j]);
+    if (!serie.length && charge) serie = [vues];
+    if (serie.length === 1) serie = [serie[0], serie[0]];
+    const cmax = Math.max(1, ...serie) * 1.1;
+    const CX = (i) => 40 + i * (650 / Math.max(1, serie.length - 1));
+    const CY = (n) => 200 - (n / cmax) * 180;
+    const cl = serie.map((n, i) => (i ? "L" : "M") + CX(i).toFixed(1) + " " + CY(n).toFixed(1)).join(" ");
+    const gain = serie.length ? serie[serie.length - 1] - serie[0] : 0;
+    const labs = joursP.length > 1 ? joursP.map((j, i) => (i === 0 || i === joursP.length - 1 || i === Math.floor(joursP.length / 2)) ? jm(j) : "") : ["", "Aujourd’hui"];
+    const courbe = { ligne: cl || "M40 200 L690 200", aire: (cl || "M40 200 L690 200") + " L690 200 L40 200 Z", dx: CX(Math.max(0, serie.length - 1)).toFixed(1), dy: CY(serie[serie.length - 1] || 0).toFixed(1),
+      total: charge ? nb(vues) : "…", leg: joursP.length > 1 ? "lectures au total · " + (gain >= 0 ? "+" : "") + nb(gain) + " sur la période" : "lectures au total aujourd’hui",
+      axes: labs.map((t) => ({ t })),
+      vide: !charge ? "" : !AC.suivi ? "Le suivi jour par jour de tes lectures n’est pas encore activé. La courbe affiche ton total actuel." : jours.length < 2 ? "Le suivi a commencé : la courbe se dessine à chacune de tes visites." : "" };
+    // Radar : 5 dimensions sur 100
+    const dimsR = [["Visibilité", pc(ptsLect, 40)], ["Engagement", pc(ptsReac, 20)], ["Publications", pc(ptsEtud, 25)], ["Profil", pc(ptsProf, 15)], ["Communauté", Math.min(100, (A.nbPayants || 0) * 20 + (ORGS.length ? 40 : 0) + Math.min(40, DM.length * 10))]];
+    const rcx = 150, rcy = 135, RR = 80;
+    const rpt = (k, r) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return [rcx + r * Math.cos(a), rcy + r * Math.sin(a)]; };
+    const rpoly = (f) => dimsR.map((d, k) => rpt(k, RR * f(d)).map((n) => n.toFixed(1)).join(",")).join(" ");
+    const radar = { g1: rpoly(() => 1 / 3), g2: rpoly(() => 2 / 3), g3: rpoly(() => 1), pts: rpoly((d) => Math.max(0.04, d[1] / 100)),
+      labels: dimsR.map((d, k) => { const [x, y] = rpt(k, RR + 12); const a = Math.abs(x - rcx) < 10 ? "middle" : x > rcx ? "start" : "end"; const yy = y + 4; return { t: d[0] + " " + d[1], left: (x / 300 * 100).toFixed(1), top: ((yy - 8) / 260 * 100).toFixed(1), tr: a === "middle" ? "translate(-50%,-50%)" : a === "end" ? "translate(-100%,-50%)" : "translate(0,-50%)" }; }) };
+    const pays = tri.slice(0, 6).map((a) => ({ n: a.titre || "Article", v: pc(Number(a.vues || 0), vues), w: maxVues ? Math.max(3, Math.round(Number(a.vues || 0) / maxVues * 100)) : 3 }));
+    const topContenus = tri.slice(0, 6).map((a) => ({ t: a.titre || "Article", l: nb(a.vues), p: nb(a.likes), d: nb(a.commentaires) }));
+    const classement = (CL.top || []).slice(0, 6).map((r) => ({ n: String(r.rang), nom: (r.moi ? "Toi : " : "") + r.nom, u: [r.niveau, r.etudes + (r.etudes > 1 ? " études" : " étude")].filter(Boolean).join(" · "), s: nb(r.vues), cls: r.moi ? "moi" : "", nc: r.rang <= 3 ? "podium" : "" }));
+    if (CL.moi && CL.moi.rang > 6) classement.push({ n: String(CL.moi.rang), nom: "Toi : " + CL.moi.nom, u: CL.moi.etudes + " étude(s)", s: nb(CL.moi.vues), cls: "moi", nc: "" });
+    const calcul = [
+      { t: "Lectures", p: "40 pts", d: "1 point par tranche de 100 lectures de tes articles et études." },
+      { t: "Réactions", p: "20 pts", d: "1 point pour 5 j’aime ou commentaires reçus." },
+      { t: "Études", p: "25 pts", d: "5 points par étude publiée ou revendiquée sur HSA." },
+      { t: "Profil", p: "15 pts", d: "5 points avec une photo, 10 points avec le Pass Premium." },
+      { t: "Classement", p: "lectures", d: "Les chercheurs vérifiés sont classés selon les lectures de leurs études." }
+    ];
+    // --- Analytique
+    const joursSet = new Set(VIS.map((x) => x.jour).filter(Boolean));
+    const debut = new Date(); debut.setHours(0, 0, 0, 0); debut.setDate(debut.getDate() - 83);
+    const parJ = {}; VIS.forEach((x) => { if (x.jour) parJ[x.jour] = (parJ[x.jour] || 0) + 1; });
+    [...arts.map((a) => a.date), ...filleuls.map((f) => f.date), ...DM.map((d) => d.date)].forEach((d) => { if (!d) return; const k = jourISO(d); parJ[k] = (parJ[k] || 0) + 1; });
+    const heatCols = ["var(--vide)", "rgba(255,204,0,.3)", "rgba(255,204,0,.6)", "#ffcc00"];
+    const heat = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 12; c++) { const d = new Date(debut); d.setDate(d.getDate() + c * 7 + r); const n = parJ[jourISO(d)] || 0; heat.push({ c: heatCols[n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : 3] }); }
+    let serieJ = 0; { const d = new Date(); for (;;) { if (joursSet.has(jourISO(d))) { serieJ++; d.setDate(d.getDate() - 1); } else break; } }
+    const actifs30 = [...joursSet].filter((j) => new Date(j) >= new Date(Date.now() - 30 * 86400000)).length;
+    const anc = depuisJ === null ? "—" : depuisJ >= 365 ? Math.floor(depuisJ / 365) + " an" + (depuisJ >= 730 ? "s" : "") + (Math.floor(depuisJ % 365 / 30) ? " " + Math.floor(depuisJ % 365 / 30) + " mois" : "") : depuisJ >= 30 ? Math.floor(depuisJ / 30) + " mois" : depuisJ + " jours";
+    const nbRev = arts.filter((a) => a.revendiquee).length;
+    const kpiAna = [
+      { l: "Ancienneté", v: charge ? anc : "…", t: M.depuis ? "depuis " + new Date(M.depuis).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) : "", c: "neutre" },
+      { l: "Jours actifs", v: charge ? (AC.suivi ? nb(joursSet.size) : "—") : "…", t: AC.suivi ? nb(actifs30) + " ces 30 derniers jours" : "suivi pas encore activé", c: "neutre" },
+      { l: "Contenus publiés", v: charge ? nb(arts.length) : "…", t: nb(arts.length - nbRev) + " article(s), " + nb(nbRev) + " étude(s) revendiquée(s)", c: "neutre" },
+      { l: "Lectures", v: charge ? nb(vues) : "…", t: "sur l’ensemble de tes contenus", c: "neutre" }
+    ];
+    const triL = arts.slice().sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0)).filter((a) => Number(a.likes || 0) > 0).slice(0, 5);
+    const usage = triL.map((a) => ({ n: a.titre || "Article", v: pc(Number(a.likes || 0), likes) }));
+    const kpiAppr = [
+      { l: "Demandes envoyées", v: charge ? nb(DM.length) : "…", t: "partenariat, valorisation…", c: "neutre" },
+      { l: "Inscrits avec ton code", v: charge ? nb(A.nbFilleuls || 0) : "…", t: nb(A.nbPayants || 0) + " adhésion(s) payée(s)", c: "neutre" },
+      { l: "Opportunités récentes", v: charge ? nb(opps.length) : "…", t: "publiées sur HSA", c: "neutre" },
+      { l: "Événements à venir", v: charge ? nb(EVTS.length) : "…", t: "dans l’agenda HSA", c: "neutre" }
+    ];
+    const tranches = [["6 h", 5, 8], ["9 h", 8, 11], ["12 h", 11, 14], ["15 h", 14, 17], ["18 h", 17, 20], ["20 h", 20, 22], ["22 h", 22, 24], ["0 h", 0, 5]];
+    const parT = tranches.map((t) => VIS.filter((x) => Number(x.heure) >= t[1] && Number(x.heure) < t[2]).length);
+    const maxT = Math.max(0, ...parT);
+    const heures = tranches.map((t, i) => ({ l: t[0], v: maxT ? Math.max(4, Math.round(parT[i] / maxT * 100)) : 4, c: maxT && parT[i] === maxT ? "#ffcc00" : "rgba(255,179,71,.55)" }));
+    const iPic = parT.indexOf(maxT);
+    const picChip = maxT ? "Pic : " + tranches[iPic][0] + " – " + (tranches[iPic][2] % 24) + " h" : "Pic : pas encore de visite";
+    const mob = VIS.filter((x) => /mobile|tablet/i.test(x.appareil || "")).length, ordi = VIS.filter((x) => /desktop/i.test(x.appareil || "")).length;
+    const appChips = VIS.length ? [{ t: "Mobile " + pc(mob, mob + ordi) + " %", cls: "or" }, { t: "Ordinateur " + pc(ordi, mob + ordi) + " %", cls: "" }, { t: nb(VIS.length) + " visite(s) de ton espace", cls: "" }] : [{ t: "Aucune visite enregistrée pour l’instant", cls: "" }];
+    const entonnoir = [["Lectures", vues], ["J’aime", likes], ["Commentaires", comms]].map(([n, val]) => ({ n, v: nb(val), w: vues ? Math.max(3, Math.round(val / vues * 100)) : 3 }));
+    const etapesP = [!!M.photo, arts.length > 0, prem, ORGS.length > 0];
+    const moy = CL.moyennes || {};
+    const compare = [
+      { n: "Études validées", v: nb(arts.length), d: "Moyenne des chercheurs vérifiés : " + String(moy.etudesParChercheur || 0).replace(".", ",") },
+      { n: "Lectures par étude", v: nb(arts.length ? Math.round(vues / arts.length) : 0), d: "Moyenne : " + nb(moy.vuesParEtude || 0) },
+      { n: "Jours actifs (30 j)", v: AC.suivi ? nb(actifs30) : "—", d: AC.suivi ? "Moyenne des membres : " + String(AC.moyJoursActifs30 || 0).replace(".", ",") : "suivi pas encore activé" },
+      { n: "Profil complété", v: pc(etapesP.filter(Boolean).length, 4) + " %", d: "photo, étude, Pass, organisation" }
+    ];
+    const ev = [];
+    if (M.depuis) ev.push([M.depuis, "Inscription sur HSA"]);
+    arts.forEach((a) => { if (a.date) ev.push([a.date, (a.revendiquee ? "Étude revendiquée : " : "Article publié : ") + (a.titre || "")]); });
+    (Array.isArray(R.recus) ? R.recus : []).forEach((r) => { if (r.date) ev.push([r.date, "Paiement : " + (r.offre || "HSA")]); });
+    if (filleuls.length) { const f0 = filleuls.slice().sort((a, b) => new Date(a.date) - new Date(b.date))[0]; if (f0 && f0.date) ev.push([f0.date, "Premier inscrit avec ton code ambassadeur"]); }
+    (A.versements || []).forEach((x) => { if (x.date) ev.push([x.date, "Versement reçu : " + F(x.montant)]); });
+    const histo = ev.filter((e) => !isNaN(new Date(e[0]))).sort((a, b) => new Date(b[0]) - new Date(a[0])).slice(0, 8).map((e) => ({ d: new Date(e[0]).toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }), t: e[1] }));
+    // --- Offres
+    const offresR = OF.map((o, i) => ({ cat: "Offre", bg: ["linear-gradient(135deg,#c8742a,#ffb347)", "linear-gradient(135deg,#5a2a08,#c8742a)", "linear-gradient(135deg,#1d5f9e,#8ccaff)"][i % 3], t: o.titre, prix: "", s: "En ligne", pc: "p-ok", vues: nb(o.vues), dem: nb(o.likes) }));
+    const vuesOff = OF.reduce((a, o) => a + Number(o.vues || 0), 0);
+    const kpiOffres = [{ l: "Offres en ligne", v: charge ? nb(OF.length) : "…", t: "dans la catégorie Offres", c: "neutre" }, { l: "Vues de mes offres", v: charge ? nb(vuesOff) : "…", t: "au total", c: "neutre" }, { l: "J’aime", v: charge ? nb(OF.reduce((a, o) => a + Number(o.likes || 0), 0)) : "…", t: "sur tes offres", c: "neutre" }];
+    // --- Vitrine
+    const iOrg = Math.min(Number(s.vitOrg || 0), Math.max(0, ORGS.length - 1));
+    const O = ORGS[iOrg] || {};
+    const cit = O.citations || { nb: 0, vues: 0 };
+    const vit = { url: O.url || SITE + "/organisations", ini: sig(O.nom), nom: O.nom || "", sous: [O.type, O.localisation].filter(Boolean).join(" · "), pc: O.verifiee ? "p-ok" : "p-at", statut: O.verifiee ? "Page vérifiée" : "En attente de vérification",
+      chips: [O.type, O.localisation, nb(cit.nb) + " article(s) la citent"].filter(Boolean) };
+    const vitChoix = ORGS.map((o, i) => ({ nom: o.nom, cls: i === iOrg ? "on" : "", go: () => set({ vitOrg: i }) }));
+    const kpiVitrine = [{ l: "Organisations liées", v: nb(ORGS.length), t: ORGS.filter((o) => o.verifiee).length + " vérifiée(s)", c: "neutre" }, { l: "Articles qui la citent", v: nb(cit.nb), t: "sur HSA", c: "neutre" }, { l: "Lectures de ces articles", v: nb(cit.vues), t: "au total", c: "neutre" }];
+    // --- Partenariats (demandes envoyées avec le formulaire HSA)
+    const typeDe = (t) => /partenariat/i.test(t) ? 0 : /collab/i.test(t) ? 1 : /valoris|article|étude|brevet/i.test(t) ? 2 : 3;
+    const TYPES = [["Partenariats", "#ffcc00"], ["Collaborations", "#ff9f43"], ["Valorisation", "#8ccaff"], ["Autres", "#4ade80"]];
+    const parType = [0, 0, 0, 0]; DM.forEach((d) => { parType[typeDe(d.service)]++; });
+    const kpiPart = [{ l: "Demandes envoyées", v: charge ? nb(DM.length) : "…", t: "au total", c: "neutre" }, { l: "Partenariats", v: nb(parType[0]), t: "demandés", c: "neutre" }, { l: "Collaborations", v: nb(parType[1]), t: "demandées", c: "neutre" }, { l: "Valorisation", v: nb(parType[2]), t: "article, étude, brevet", c: "neutre" }];
+    const maxType = Math.max(1, ...parType);
+    const pipeline = TYPES.map((t, i) => ({ n: t[0], v: parType[i], w: Math.max(4, Math.round(parType[i] / maxType * 100)) }));
+    const moisP = []; for (let k = 5; k >= 0; k--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - k); moisP.push(d); }
+    const cpt = moisP.map((d) => { const l = DM.filter((x) => { const t = new Date(x.date); return t.getFullYear() === d.getFullYear() && t.getMonth() === d.getMonth(); }); return [l.filter((x) => typeDe(x.service) < 2).length, l.filter((x) => typeDe(x.service) >= 2).length]; });
+    const maxM2 = Math.max(1, ...cpt.map((c) => Math.max(c[0], c[1])));
+    const moisPart = moisP.map((d, i) => ({ l: moisCourt(d), r: Math.max(2, cpt[i][0] / maxM2 * 100), e: Math.max(2, cpt[i][1] / maxM2 * 100) }));
+    const totD = DM.length;
+    const typesPart = TYPES.map((t, i) => ({ n: t[0], v: pc(parType[i], totD), c: t[1] }));
+    const donut = (() => { const C = 2 * Math.PI * 44; const p = parType.map((n) => totD ? n / totD : 0); const seg = (x) => (C * x).toFixed(1) + " " + C.toFixed(1); return { a: seg(p[0]), b: seg(p[1]), bo: (-C * p[0]).toFixed(1), c: seg(p[2]), co: (-C * (p[0] + p[1])).toFixed(1), d: seg(p[3]), do: (-C * (p[0] + p[1] + p[2])).toFixed(1) }; })();
+    const ongletsPart = [{ nom: "Mes demandes (" + DM.length + ")", cls: "on", go: () => {} }];
+    const partItems = DM.length ? DM.slice(0, 12).map((d) => ({ i: sig(d.service), t: d.service, type: TYPES[typeDe(d.service)][0], s: "Envoyée", pc: "p-in", m: "Envoyée le " + dt(d.date) + ". L’équipe HSA te répond par e-mail.", dernier: "", ouvrir: () => {}, actions: [] }))
+      : [{ i: "＋", t: charge ? "Aucune demande pour l’instant" : "Chargement…", type: "", s: "", pc: "p-in", m: "Propose un partenariat ou une collaboration : l’équipe HSA t’aide à trouver les bons interlocuteurs.", dernier: "", ouvrir: () => {}, actions: charge ? [{ lib: "Demander un partenariat", cls: "btn-or", go: () => window.__hsaForm("part") }, { lib: "Demander une collaboration", cls: "btn-v", go: () => window.__hsaForm("collab") }] : [] }];
+    // --- Revenu
+    const amb = !!A.estAmbassadeur;
+    const nb10k = A.nb10000 !== undefined ? Number(A.nb10000 || 0) : filleuls.filter((f) => Number(f.prix) >= 10000 && /pay|vers/i.test(f.statut || "")).length;
+    const kpiRevenu = [
+      { l: "Adhésions avec ton code", v: nb(A.nbPayants || 0), t: nb(A.nbFilleuls || 0) + " inscrit(s) au total", c: "neutre" },
+      { l: "Récompenses gagnées", v: F(A.totalGagne || 0), t: "400 F ou 1 000 F par adhésion", c: "neutre" },
+      { l: "Déjà versé", v: F(A.totalVerse || 0), t: nb((A.versements || []).length) + " versement(s) reçu(s)", c: "neutre" },
+      { l: "Bonus", v: F(A.bonus || 0), t: "5 000 F par série de 10 adhésions à 10 000 F", c: "neutre" }
+    ];
+    const lundi = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+    const sem0 = lundi(new Date());
+    const semaines = []; for (let k = 9; k >= 1; k--) { const d = new Date(sem0); d.setDate(d.getDate() - k * 7); semaines.push(d); }
+    const valsS = semaines.map((d) => (A.versements || []).filter((x) => lundi(x.date).getTime() === d.getTime()).reduce((a, x) => a + Number(x.montant || 0), 0));
+    valsS.push(Number(A.aVerser || 0));
+    const maxS = Math.max(1, ...valsS);
+    const barres = valsS.map((n, i) => ({ h: Math.max(2, n / maxS * 160).toFixed(1), c: i === 9 ? "#8ccaff" : "#ffcc00", l: i === 9 ? "Cette sem." : jm(semaines[i]), v: n >= 1000 ? (n / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " k" : nb(n) }));
+    // --- Liens
+    const lienUrl = amb ? (A.lien || "") : "";
+    const liens = amb ? [{ t: "Pass Premium HSA", u: String(A.lien || "").replace(/^https?:\/\/(www\.)?/, ""), c: nb(A.nbFilleuls || 0), a: nb(A.nbPayants || 0), p: pc(A.nbPayants || 0, A.nbFilleuls || 0) + " %" }] : [{ t: "Pas encore de lien", u: "Deviens ambassadeur pour recevoir ton code", c: "0", a: "0", p: "0 %" }];
+    const filleulsL = filleuls.slice(0, 20).map((f) => ({ i: sig(f.nom), t: f.nom, m: [dt(f.date), f.prix ? nb(f.prix) + " F" : "", f.campus].filter(Boolean).join(" · "), s: f.statut || "", pc: /pay|vers/i.test(f.statut || "") ? "p-ok" : "p-at" }));
+    const MAQ = {
+      score: charge ? String(score) : "…", scoreDash, scoreRang,
+      nivChip: "Niveau : " + NIV[niv][0], suivChip: suiv ? "Encore " + (suiv[1] - score) + " points pour " + suiv[0] : "",
+      niveaux, badges, kpiImpact, courbe, radar, pays, paysVide: charge && !pays.length ? "Publie ou revendique une étude pour voir tes contenus les plus lus." : "",
+      topContenus, topVide: charge && !topContenus.length ? "Pas encore de contenu : publie ta première étude." : "",
+      classement, portees: [{ nom: "Tous les chercheurs vérifiés", cls: "on", go: () => {} }],
+      classVide: charge && !classement.length ? "Le classement apparaîtra dès les premières études validées." : "",
+      classNote: "Classement par lectures des études revendiquées et validées sur HSA.", calcul,
+      anaSous: charge ? "Membre depuis le " + (dt(M.depuis) || "—") + (depuisJ !== null ? ", soit " + anc + "." : ".") : "Chargement…",
+      kpiAna, heat, serieChip: AC.suivi ? "Série en cours : " + serieJ + " jour" + (serieJ > 1 ? "s" : "") : "Jours d’activité",
+      suiviVide: charge && !AC.suivi ? "Les cases montrent tes publications, demandes et inscrits avec ton code. Le suivi de tes visites n’est pas encore activé." : "",
+      usage, usageVide: charge && !usage.length ? "Aucun j’aime sur tes contenus pour l’instant." : "",
+      kpiAppr, heures, picChip, appChips, entonnoir, compare,
+      histo: histo.length ? histo : [{ d: "—", t: charge ? "Ton historique se remplira avec tes premières actions." : "Chargement…" }],
+      offres: offresR, kpiOffres, offresVide: charge && !OF.length ? "Tu n’as pas encore d’offre en ligne. Propose une formation, une analyse de données, une traduction ou un livre : HSA la relit puis la publie." : "",
+      vitVide: charge && !ORGS.length, vitOk: ORGS.length > 0, vit, vitChoix, vitPlusieurs: ORGS.length > 1, kpiVitrine,
+      kpiPart, pipeline, moisPart, typesPart, donut, ongletsPart, partItems, partListe: true, partForm: false,
+      revEyebrow: amb ? "À recevoir au prochain versement" : "Programme ambassadeur", revMontant: amb ? nb(A.aVerser || 0) : "0",
+      revTexte: !charge ? "Chargement…" : amb ? nb(A.nbPayants || 0) + " adhésion(s) payée(s) avec ton code sur " + nb(A.nbFilleuls || 0) + " inscrit(s). " + F(A.totalVerse || 0) + " déjà versés par mobile money." : "Fais adhérer des chercheurs avec ton code : 400 F pour chaque Pass à 2 000 F, 1 000 F pour chaque Pass à 10 000 F.",
+      revCta: charge && !amb, revIni: ini, revNiv: amb && A.rang ? "Rang " + A.rang + " sur " + nb(A.nbAmbassadeurs || 0) : amb ? "Ambassadeur HSA" : "Pas encore ambassadeur",
+      revNivSous: amb && A.rang ? "classement de la semaine" : amb ? "Ton classement apparaît dès ta première adhésion" : "Candidate sur la page Ambassadeurs",
+      bonusPct: String(Math.round((nb10k % 10) / 10 * 100)), bonusTxt: (nb10k % 10) + " sur 10 : encore " + (10 - nb10k % 10) + " adhésion(s) à 10 000 F pour toucher le bonus.",
+      kpiRevenu, barres, barresVide: charge && amb && !(A.versements || []).length && !A.aVerser ? "Aucun versement pour l’instant." : "",
+      lienCode: amb ? (A.code || "") : (charge ? "Pas encore de code" : "…"), lienSous: amb ? "2 000 F avec ton code, au lieu de 10 000 F pour le Pass Premium." : "Deviens ambassadeur pour recevoir ton code et ton lien d’invitation.",
+      lienUrl, lienCta: charge && !amb, liens, filleulsL, aFilleuls: filleulsL.length > 0,
+      copierLien: () => { try { navigator.clipboard.writeText(A.lien); } catch (e) {} set({ copie: true }); setTimeout(() => this.setState({ copie: false }), 2500); },
+      partagerLien: () => window.open("https://wa.me/?text=" + encodeURIComponent("Rejoins HSA, le réseau social scientifique n°1 dédié à la valorisation des résultats de la recherche : " + A.lien), "_blank"),
+      parNom: M.nom || "", parEmail: M.email || "", parOrg: ORGS.length ? ORGS[0].nom : "Aucune organisation liée", reglages: []
+    };
 
     const publis = arts.length
       ? arts.slice(0, 4).map((a) => ({ i: sig(a.titre), t: a.titre || "Article", m: [dt(a.date), nb(a.vues) + " lectures", nb(a.likes) + " j’aime"].filter(Boolean).join(" · "), s: "En ligne", pc: "p-ok" }))
@@ -1646,7 +1849,7 @@ class Component extends DCLogic {
     ];
     const faits = etapes.filter((e) => e[0]).length;
 
-    return Object.assign(v, {
+    return Object.assign(v, MAQ, {
       demo: false, p, prep: prepD, rp, liste, premium: prem, gratuit: charge && !prem,
       dispo: [{ t: "Accueil", m: "Tes publications et opportunités", go: pageGo("accueil") }, { t: "Fiches grand public", m: "Crée et télécharge ta fiche de vulgarisation", go: pageGo("fiches") }, { t: "E-learning", m: "Formations et fellowships", go: pageGo("elearning") }],
       initiales: ini, bandeauPill: "Compte gratuit",
