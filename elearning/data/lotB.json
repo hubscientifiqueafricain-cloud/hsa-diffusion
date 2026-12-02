@@ -1,0 +1,3107 @@
+[
+ {
+  "slug": "elearning-paludisme-institut-pasteur",
+  "short": "Paludisme (Malaria)",
+  "titre": "Malaria : comprendre et combattre le paludisme",
+  "cat": "E-learning · Santé",
+  "organisme": "Institut Pasteur",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/malaria/",
+  "langue": "Vidéos en anglais, sous-titres et quiz en français et en anglais",
+  "duree": "2 mois · 33 h",
+  "rythme": "À votre rythme, environ 4 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Le MOOC de l'Institut Pasteur qui couvre tout le paludisme, du parasite au vaccin.",
+  "description": "Le paludisme reste un problème majeur de santé publique dans les pays tropicaux, surtout chez les enfants de moins de cinq ans. Ce MOOC de l'Institut Pasteur fait le tour des disciplines de la recherche sur le paludisme : histoire et épidémiologie, cycle du parasite, physiopathologie, génomique, traitements, immunité et vaccins, moustiques vecteurs et stratégies d'élimination. Dix-huit sessions ont été mises à jour en 2026.",
+  "objectifs": [
+   "Décrire le cycle de vie de Plasmodium chez l'humain et chez le moustique",
+   "Expliquer la physiopathologie et les formes cliniques du paludisme",
+   "Connaître les traitements, les résistances et les vaccins disponibles",
+   "Comprendre les stratégies de lutte antivectorielle et d'élimination"
+  ],
+  "plan": [
+   "Chapitre 1 : Histoire et épidémiologie du paludisme",
+   "Chapitre 2 : Cycle de vie du parasite",
+   "Chapitre 3 : Physiopathologie et clinique",
+   "Chapitre 4 : Génomique",
+   "Chapitre 5 : Traitement",
+   "Chapitre 6 : Immunité et vaccins",
+   "Chapitre 7 : Moustiques, Plasmodium vivax et élimination du paludisme"
+  ],
+  "format": "7 chapitres de vidéos d'environ 10 minutes, chacune suivie de QCM. Vidéos en anglais sous-titrées en français et en anglais, tests en français et en anglais.",
+  "public": "Étudiants en sciences de la vie et en médecine, médecins, biologistes, chercheurs et acteurs de santé publique. Une licence scientifique est recommandée.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Quelle espèce de Plasmodium est responsable de la grande majorité des décès palustres en Afrique ?",
+    "o": [
+     "Plasmodium malariae",
+     "Plasmodium ovale",
+     "Plasmodium falciparum",
+     "Plasmodium vivax"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Sous quelle forme le parasite est-il injecté à l'humain lors de la piqûre du moustique ?",
+    "o": [
+     "Des mérozoïtes",
+     "Des trophozoïtes",
+     "Des gamétocytes",
+     "Des sporozoïtes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel organe le parasite colonise-t-il en premier après la piqûre ?",
+    "o": [
+     "La rate",
+     "La moelle osseuse",
+     "Le cerveau",
+     "Le foie"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle forme parasitaire dormante dans le foie explique les rechutes tardives du paludisme à P. vivax ?",
+    "o": [
+     "Les schizontes sanguins",
+     "Les ookinètes",
+     "Les gamétocytes mâles",
+     "Les hypnozoïtes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel traitement l'OMS recommande-t-elle en première intention contre le paludisme simple à P. falciparum ?",
+    "o": [
+     "Une combinaison thérapeutique à base d'artémisinine (CTA)",
+     "La chloroquine seule pendant trois jours",
+     "La quinine orale en monothérapie pendant sept jours, associée à un antipyrétique",
+     "La primaquine seule en dose unique"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Les mutations de quel gène parasitaire sont associées à la résistance partielle à l'artémisinine ?",
+    "o": [
+     "Le gène kelch13 (K13)",
+     "Le gène dhfr",
+     "Le gène du cytochrome b",
+     "Le gène pfcrt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel a été le premier vaccin antipaludique recommandé par l'OMS pour les enfants, en 2021 ?",
+    "o": [
+     "R21/Matrix-M",
+     "RTS,S/AS01",
+     "Le BCG",
+     "PfSPZ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel genre de moustique transmet le paludisme humain ?",
+    "o": [
+     "Culex",
+     "Anopheles",
+     "Aedes",
+     "Mansonia"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle protéine du parasite, exposée à la surface des globules rouges infectés, permet leur cytoadhérence aux capillaires ?",
+    "o": [
+     "PfEMP1",
+     "AMA1",
+     "La protéine circumsporozoïte (CSP)",
+     "Pfs25"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi recherche-t-on un déficit en G6PD avant de prescrire la primaquine ou la tafénoquine ?",
+    "o": [
+     "En raison du risque d'allergie croisée",
+     "En raison du risque d'hémolyse grave",
+     "En raison du risque de convulsions",
+     "En raison du risque d'insuffisance rénale"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 30 novembre 2027.",
+  "icon": "virus",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Institut Pasteur",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_addb293219c949da9545e87aad6c4a93~mv2.jpg"
+ },
+ {
+  "slug": "elearning-essais-cliniques-maladies-infectieuses",
+  "short": "Essais cliniques en maladies infectieuses",
+  "titre": "Essais cliniques dans les maladies infectieuses et tropicales",
+  "cat": "E-learning · Santé",
+  "organisme": "Institut Pasteur",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/essais-cliniques-dans-les-maladies-infectieuses-et-tropicales/",
+  "langue": "Vidéos en français, sous-titres en français et en anglais",
+  "duree": "8 semaines · 29 h",
+  "rythme": "À votre rythme, environ 3 à 4 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Concevoir des essais cliniques éthiques et rigoureux, y compris dans les pays à ressources limitées.",
+  "description": "Ce MOOC de l'Institut Pasteur donne aux professionnels, étudiants et chercheurs des sciences de la vie et de la santé les bases théoriques et pratiques pour concevoir des essais cliniques conformes aux critères internationaux d'éthique et de qualité. Il couvre la méthodologie, le management des essais, l'éthique et la réglementation, puis analyse des exemples d'essais réels, avec une attention particulière aux pays à ressources limitées.",
+  "objectifs": [
+   "Connaître les phases de développement d'un médicament",
+   "Choisir un plan d'essai adapté : supériorité, non-infériorité, pragmatique, communautaire",
+   "Organiser et gérer un essai clinique",
+   "Respecter les exigences éthiques et réglementaires internationales"
+  ],
+  "plan": [
+   "Chapitre 1 : Introduction (histoire des essais, phases de développement)",
+   "Chapitre 2 : Aspects méthodologiques (11 séquences)",
+   "Chapitre 3 : Management des essais cliniques",
+   "Chapitre 4 : Éthique et aspects réglementaires",
+   "Chapitre 5 : Exemples d'essais cliniques"
+  ],
+  "format": "5 chapitres de 3 à 11 séquences. Chaque séquence comprend une vidéo d'environ 10 minutes et un QCM.",
+  "public": "Médecins, pharmaciens, chercheurs, attachés de recherche clinique et étudiants. Un niveau licence en sciences de la vie est recommandé.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Quel est l'objectif principal d'un essai de phase I ?",
+    "o": [
+     "Démontrer l'efficacité sur un large effectif",
+     "Évaluer la tolérance et la pharmacocinétique",
+     "Surveiller les effets après la mise sur le marché",
+     "Comparer le produit au traitement de référence"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Un essai de non-infériorité cherche à montrer que le nouveau traitement :",
+    "o": [
+     "Est strictement supérieur au placebo sur tous les critères",
+     "Coûte moins cher que le traitement de référence",
+     "N'est pas moins efficace que le comparateur au-delà d'une marge fixée à l'avance",
+     "A exactement la même efficacité que le comparateur, démontrée par un test de supériorité bilatéral"
+    ],
+    "a": 2
+   },
+   {
+    "q": "À quoi sert principalement la randomisation ?",
+    "o": [
+     "À garantir que ni le patient ni le médecin ne connaissent le traitement",
+     "À réduire le nombre de patients nécessaires",
+     "À choisir les centres investigateurs",
+     "À répartir de façon équilibrée les facteurs de confusion, connus ou non"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Dans une analyse en intention de traiter, les patients sont analysés :",
+    "o": [
+     "Dans le groupe où ils ont été randomisés, quel que soit le traitement reçu",
+     "Selon le traitement qu'ils ont réellement reçu, quel que soit le groupe tiré au sort au départ",
+     "Seulement s'ils ont terminé le suivi",
+     "Seulement s'ils ont pris tout le traitement prévu"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel texte de l'Association médicale mondiale, adopté en 1964, fixe les principes éthiques de la recherche médicale sur l'être humain ?",
+    "o": [
+     "La Déclaration d'Helsinki",
+     "Le Rapport Belmont",
+     "Le Code de Nuremberg",
+     "La Convention d'Oviedo"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle ligne directrice harmonise au niveau international les Bonnes Pratiques Cliniques ?",
+    "o": [
+     "ISO 9001",
+     "CONSORT",
+     "ICH E6",
+     "ICH Q7"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Dans un essai communautaire (en grappes), on randomise :",
+    "o": [
+     "Les investigateurs plutôt que les patients",
+     "Les doses de traitement au sein d'un même patient",
+     "Des groupes comme des villages ou des écoles",
+     "Uniquement les patients hospitalisés"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel est le rôle d'un comité indépendant de surveillance des données (DSMB) ?",
+    "o": [
+     "Assurer le monitoring des cahiers d'observation et vérifier les données sources dans chaque centre",
+     "Examiner les données intermédiaires et pouvoir recommander l'arrêt de l'essai",
+     "Rédiger le protocole et recruter les patients",
+     "Délivrer l'autorisation de mise sur le marché"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle liste de contrôle sert à rapporter les résultats d'un essai randomisé dans une publication ?",
+    "o": [
+     "ARRIVE",
+     "PRISMA",
+     "STROBE",
+     "CONSORT"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que représente le risque alpha (erreur de première espèce) ?",
+    "o": [
+     "Conclure à tort à une différence qui n'existe pas",
+     "Perdre des patients de vue pendant le suivi",
+     "Mal estimer la taille de l'effet",
+     "Ne pas détecter une différence qui existe pourtant réellement entre les deux bras"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 6 avril 2027.",
+  "icon": "flask",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Institut Pasteur",
+  "langImg": "Français",
+  "mediaId": "3126f7_0c47344ee88644a9afac29777e2345f8~mv2.jpg"
+ },
+ {
+  "slug": "elearning-resistance-antibacteriens",
+  "short": "Résistance aux antibiotiques",
+  "titre": "Résistance aux agents antibactériens",
+  "cat": "E-learning · Santé",
+  "organisme": "Institut Pasteur",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/resistance-to-antibacterial-agents/",
+  "langue": "Vidéos en anglais, sous-titres et quiz en français, anglais et espagnol",
+  "duree": "9 semaines · 36 h",
+  "rythme": "À votre rythme, environ 4 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Comprendre l'antibiorésistance, de ses mécanismes aux nouveaux traitements, dans une approche One Health.",
+  "description": "L'émergence de bactéries multirésistantes est une menace croissante pour la santé publique mondiale. Ce MOOC de l'Institut Pasteur donne les bases sur l'origine et la dissémination de la résistance aux agents antibactériens, son diagnostic et ses conséquences. Il présente l'épidémiologie chez l'humain, l'animal et dans l'environnement, les moyens de la maîtriser dans une perspective One Health, et les alternatives aux antibiotiques. Treize vidéos ont été mises à jour en 2026.",
+  "objectifs": [
+   "Expliquer le mode d'action des principales familles d'antibiotiques",
+   "Décrire les mécanismes et gènes de résistance et leur transmission",
+   "Connaître l'épidémiologie de la résistance chez l'humain, l'animal et dans l'environnement",
+   "Identifier les leviers de lutte et les nouvelles pistes thérapeutiques"
+  ],
+  "plan": [
+   "Chapitre 1 : Agents antibactériens",
+   "Chapitre 2 : Épidémiologie de la résistance",
+   "Chapitre 3 : Diagnostic de la résistance",
+   "Chapitre 4 : Mécanismes et gènes de résistance",
+   "Chapitre 5 : Impact de l'environnement sur la résistance",
+   "Chapitre 6 : Lutte contre la résistance",
+   "Chapitre 7 : Vers de nouveaux traitements des infections"
+  ],
+  "format": "7 chapitres de 4 à 6 sessions. Chaque session est suivie de deux QCM, et un ensemble de QCM conclut chaque chapitre.",
+  "public": "Étudiants en médecine, pharmacie, biologie et médecine vétérinaire, cliniciens, microbiologistes et acteurs de santé publique.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Comment agissent les bêta-lactamines comme la pénicilline ?",
+    "o": [
+     "Elles bloquent la synthèse de la paroi bactérienne",
+     "Elles désorganisent la membrane externe",
+     "Elles inhibent l'ADN gyrase",
+     "Elles bloquent la sous-unité 30S du ribosome et arrêtent la synthèse protéique"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que sont capables d'hydrolyser les bêta-lactamases à spectre étendu (BLSE) ?",
+    "o": [
+     "Les fluoroquinolones",
+     "Les céphalosporines de troisième génération",
+     "Les aminosides",
+     "Les glycopeptides comme la vancomycine, réservés aux bactéries à Gram positif"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Le gène plasmidique mcr-1, décrit en 2015, confère une résistance à :",
+    "o": [
+     "La vancomycine",
+     "La méticilline",
+     "La rifampicine",
+     "La colistine"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Comment s'appelle le transfert de plasmides de résistance entre deux bactéries en contact ?",
+    "o": [
+     "La transformation",
+     "La transduction",
+     "La conjugaison",
+     "La sporulation"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que mesure la concentration minimale inhibitrice (CMI) ?",
+    "o": [
+     "La concentration d'antibiotique dans le sang",
+     "La concentration d'antibiotique qui tue 100 % des bactéries en moins de vingt-quatre heures",
+     "La plus faible concentration d'antibiotique qui empêche la croissance visible",
+     "La dose maximale tolérée par le patient"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Laquelle de ces bactéries figure dans la catégorie « critique » de la liste OMS des pathogènes prioritaires ?",
+    "o": [
+     "Shigella résistante aux fluoroquinolones",
+     "Streptococcus pneumoniae non sensible à la pénicilline",
+     "Neisseria gonorrhoeae résistante aux céphalosporines",
+     "Acinetobacter baumannii résistant aux carbapénèmes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel gène confère aux entérocoques une résistance de haut niveau à la vancomycine ?",
+    "o": [
+     "blaKPC",
+     "vanA",
+     "ermB",
+     "mecA"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Selon l'étude GRAM publiée dans The Lancet en 2022, combien de décès étaient directement attribuables à la résistance bactérienne en 2019 ?",
+    "o": [
+     "Environ 1,27 million",
+     "Environ 12,7 millions",
+     "Environ 127 000",
+     "Environ 4,95 millions"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi l'Union européenne a-t-elle interdit en 2006 les antibiotiques comme facteurs de croissance chez l'animal ?",
+    "o": [
+     "Ils sélectionnent des bactéries résistantes transmissibles à l'humain",
+     "Ils polluent les sols par les métaux lourds",
+     "Ils réduisent la qualité nutritionnelle de la viande et sa durée de conservation en rayon",
+     "Ils sont inefficaces sur la croissance des animaux"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Qu'est-ce que la phagothérapie ?",
+    "o": [
+     "L'injection d'anticorps dirigés contre les toxines",
+     "L'utilisation de globules blancs cultivés en laboratoire",
+     "L'association de deux antibiotiques de familles différentes pour éviter les résistances",
+     "L'utilisation de virus bactériophages pour détruire des bactéries"
+    ],
+    "a": 3
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 2 novembre 2027.",
+  "icon": "virus",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Institut Pasteur",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_017375fec31c49208978017da404acb6~mv2.jpg"
+ },
+ {
+  "slug": "elearning-biobanques",
+  "short": "Biobanques",
+  "titre": "Biobanques : gérer et conserver les ressources biologiques",
+  "cat": "E-learning · Recherche",
+  "organisme": "Institut Pasteur",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/biobanking/",
+  "langue": "Vidéos en anglais, sous-titres en français et en anglais",
+  "duree": "8 semaines · 24 h",
+  "rythme": "À votre rythme, environ 3 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Tout ce qu'il faut savoir pour gérer une biobanque de qualité, des échantillons aux données.",
+  "description": "Les biobanques assurent la gouvernance, la gestion et la conservation des ressources biologiques (cellules, virus, bactéries, champignons, échantillons humains) et des données associées, pour les mettre à disposition de la recherche. Ce MOOC de l'Institut Pasteur traite du recueil, du transport et de la conservation des matériaux biologiques, de l'organisation d'une biobanque et de son équipement, des spécificités des échantillons humains, et du contrôle qualité exigé par la réglementation internationale.",
+  "objectifs": [
+   "Définir le rôle d'une biobanque dans la recherche et sa reproductibilité",
+   "Maîtriser la science des échantillons et des données associées",
+   "Connaître les enjeux juridiques, éthiques et internationaux",
+   "Organiser la gestion de la qualité d'une biobanque"
+  ],
+  "plan": [
+   "Chapitre 1 : Biobanques, considérations générales et exemples",
+   "Chapitre 2 : Science des échantillons, science des données",
+   "Chapitre 3 : Questions internationales, juridiques et éthiques",
+   "Chapitre 4 : La biobanque en action"
+  ],
+  "format": "4 chapitres de 4 à 7 séquences, avec des vidéos de 10 à 20 minutes et des QCM.",
+  "public": "Personnels de laboratoire et de biobanques, chercheurs, ingénieurs, doctorants et responsables qualité.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Quelle norme ISO fixe les exigences générales spécifiques aux biobanques ?",
+    "o": [
+     "ISO 20387",
+     "ISO 9001",
+     "ISO 17025",
+     "ISO 15189"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel protocole international encadre l'accès aux ressources génétiques et le partage des avantages qui en découlent ?",
+    "o": [
+     "Le Protocole de Cartagena",
+     "Le Protocole de Montréal",
+     "Le Protocole de Kyoto",
+     "Le Protocole de Nagoya"
+    ],
+    "a": 3
+   },
+   {
+    "q": "À quelle température l'azote liquide maintient-il les échantillons cryoconservés ?",
+    "o": [
+     "Environ −80 °C",
+     "Environ −20 °C",
+     "Environ −196 °C",
+     "Environ −40 °C"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que décrit le code SPREC proposé par l'ISBER ?",
+    "o": [
+     "Les variables pré-analytiques d'un échantillon",
+     "Le statut du consentement du donneur",
+     "L'emplacement de l'échantillon dans le congélateur",
+     "Le niveau de biosécurité du laboratoire"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel cryoprotecteur est couramment utilisé pour congeler des cellules vivantes ?",
+    "o": [
+     "Le formol tamponné",
+     "L'éthanol absolu",
+     "L'acide éthylènediaminetétraacétique (EDTA)",
+     "Le diméthylsulfoxyde (DMSO)"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que signifient les principes FAIR appliqués aux données associées aux échantillons ?",
+    "o": [
+     "Fermées, archivées, intègres, robustes",
+     "Faciles à trouver, accessibles, interopérables, réutilisables",
+     "Fiables, anonymes, indexées, référencées",
+     "Financées, autorisées, inventoriées, révisées"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pourquoi évite-t-on les tubes héparinés quand on veut amplifier l'ADN par PCR ?",
+    "o": [
+     "L'héparine détruit l'ADN pendant le transport",
+     "L'héparine peut inhiber la PCR",
+     "L'héparine fait coaguler le sang",
+     "L'héparine empêche la congélation"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce qu'un consentement « large » (broad consent) en biobanque ?",
+    "o": [
+     "Un consentement oral sans document écrit",
+     "Un consentement signé par toute la famille du donneur",
+     "Un accord pour des recherches futures non précisées, dans un cadre défini",
+     "Un consentement valable pour un seul projet, renouvelé par écrit à chaque nouvelle analyse"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi aliquote-t-on les échantillons avant de les congeler ?",
+    "o": [
+     "Pour faciliter l'anonymisation des donneurs",
+     "Pour réduire le coût de l'azote liquide en remplissant moins de cuves de stockage",
+     "Pour accélérer la congélation des tubes",
+     "Pour éviter les cycles répétés de congélation et de décongélation"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi la qualité des biospécimens est-elle liée à la reproductibilité de la recherche ?",
+    "o": [
+     "Les échantillons de qualité dispensent de répéter les expériences dans d'autres laboratoires",
+     "Des échantillons mal conservés produisent des résultats non reproductibles",
+     "Les revues refusent les articles sans biobanque certifiée",
+     "La qualité détermine le prix de vente des échantillons"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 11 janvier 2028.",
+  "icon": "flask",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Institut Pasteur",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_5865cbf9fbd74d6ea64b8effa2418eb7~mv2.jpg"
+ },
+ {
+  "slug": "elearning-rage",
+  "short": "La rage (Rabies)",
+  "titre": "Rabies : comprendre la rage pour l'éliminer",
+  "cat": "E-learning · Santé",
+  "organisme": "Pasteur Network",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/rabies/",
+  "langue": "Vidéos en anglais, sous-titres en français, portugais et anglais",
+  "duree": "9 semaines · 29 h",
+  "rythme": "À votre rythme, environ 3 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Une maladie mortelle mais évitable : l'expertise One Health pour atteindre zéro décès.",
+  "description": "La rage est une encéphalite mortelle due à un Lyssavirus, transmise surtout par morsure ou griffure d'animaux infectés. Elle tue encore environ 60 000 personnes par an, principalement en Asie et en Afrique. Ce MOOC du Pasteur Network réunit des experts internationaux de la santé publique humaine et animale. Il insiste sur l'approche multidisciplinaire One Health et la coopération intersectorielle pour contrôler et éliminer la rage.",
+  "objectifs": [
+   "Décrire le virus de la rage, sa transmission et ses formes cliniques",
+   "Connaître le diagnostic chez l'animal et chez l'humain",
+   "Maîtriser les principes de la vaccination et de la prophylaxie",
+   "Comprendre les stratégies d'élimination et le rôle des organisations internationales"
+  ],
+  "plan": [
+   "Chapitre 1 : Introduction, histoire et virologie",
+   "Chapitre 2 : Transmission, clinique, prise en charge et diagnostic",
+   "Chapitre 3 : Épidémiologie de la rage animale et humaine",
+   "Chapitre 4 : Vaccins et stratégies vaccinales humaines et animales",
+   "Chapitre 5 : Perspectives prophylactiques et thérapeutiques",
+   "Chapitre 6 : Vers l'élimination : le rôle des organisations internationales",
+   "Chapitre 7 : Retours d'expérience de terrain"
+  ],
+  "format": "7 chapitres de 2 à 7 séquences, chacune avec une vidéo d'environ 10 minutes et un QCM. Des BOOCs (textes illustrés des vidéos) sont disponibles en français, anglais et portugais.",
+  "public": "Professionnels de la santé humaine et animale, vétérinaires, épidémiologistes, étudiants et acteurs de santé publique.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "À quelle famille virale appartient le virus de la rage ?",
+    "o": [
+     "Paramyxoviridae",
+     "Flaviviridae",
+     "Rhabdoviridae",
+     "Filoviridae"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quelle part des cas de rage humaine est due à des morsures de chiens selon l'OMS ?",
+    "o": [
+     "Environ 25 %",
+     "Environ 50 %",
+     "Environ 75 %",
+     "Jusqu'à 99 %"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que vise l'objectif mondial « Zéro d'ici 30 » ?",
+    "o": [
+     "Zéro décès humain dû à la rage transmise par le chien d'ici 2030",
+     "L'éradication du virus chez toutes les espèces sauvages d'ici 2030",
+     "Zéro chien errant dans les villes d'ici 2030",
+     "La vaccination préventive de tous les enfants d'ici 2030"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle couverture vaccinale des chiens est recommandée pour interrompre la transmission ?",
+    "o": [
+     "Environ 50 %",
+     "Environ 70 %",
+     "Environ 30 %",
+     "Au moins 95 %"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pour une exposition de catégorie III (morsure transdermique), la prophylaxie recommandée comprend :",
+    "o": [
+     "Une observation de l'animal pendant dix jours sans traitement",
+     "La vaccination seule, sans soin de la plaie",
+     "Des antibiotiques et une observation de l'animal",
+     "Le lavage de la plaie, la vaccination et les immunoglobulines antirabiques"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel est le premier geste après une morsure par un animal suspect ?",
+    "o": [
+     "Attendre l'apparition de signes avant de consulter",
+     "Suturer immédiatement la plaie pour limiter la diffusion du virus vers le système nerveux",
+     "Laver la plaie abondamment à l'eau et au savon pendant environ 15 minutes",
+     "Appliquer un garrot au-dessus de la morsure"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Une fois les signes cliniques déclarés, la rage est :",
+    "o": [
+     "Bénigne chez l'adulte vacciné tardivement",
+     "Guérissable par antiviraux dans la plupart des cas",
+     "Mortelle dans environ la moitié des cas",
+     "Presque toujours mortelle"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle technique est la référence pour diagnostiquer la rage chez l'animal après sa mort ?",
+    "o": [
+     "La sérologie sur prélèvement sanguin, qui détecte les anticorps dès le premier jour",
+     "L'immunofluorescence directe sur tissu cérébral",
+     "Le frottis sanguin coloré",
+     "La culture bactérienne de la salive"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Combien de jours dure l'observation d'un chien mordeur apparemment sain ?",
+    "o": [
+     "10 jours",
+     "30 jours",
+     "2 jours",
+     "90 jours"
+    ],
+    "a": 0
+   },
+   {
+    "q": "À qui Louis Pasteur a-t-il administré le premier traitement antirabique, en juillet 1885 ?",
+    "o": [
+     "Joseph Meister",
+     "Émile Roux",
+     "James Phipps",
+     "Jean-Baptiste Jupille"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 12 octobre 2027.",
+  "icon": "virus",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Pasteur Network",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_5d7535b6676648398c82c353984e33e5~mv2.jpg"
+ },
+ {
+  "slug": "elearning-gestion-recherche-epidemies",
+  "short": "Gestion de la recherche en épidémie",
+  "titre": "Research Management : la gestion de la recherche face aux épidémies",
+  "cat": "E-learning · Recherche",
+  "organisme": "Pasteur Network",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/research-management/",
+  "langue": "Vidéos en anglais, sous-titres en français et en anglais",
+  "duree": "8 semaines · 25 h",
+  "rythme": "À votre rythme, environ 3 h par semaine",
+  "attestation_officielle": "Cours gratuit. Badge numérique de réussite gratuit avec un score d'au moins 65 %.",
+  "accroche": "Le rôle méconnu des gestionnaires de recherche dans la préparation et la réponse aux épidémies.",
+  "description": "Lors d'une épidémie, la recherche doit être mobilisée très vite pour produire des diagnostics, des traitements et des vaccins. La COVID-19 a montré que beaucoup d'organisations n'y étaient pas prêtes. Ce MOOC du Pasteur Network, avec des intervenants comme Marion Koopmans ou Christian Drosten, présente les outils réglementaires, juridiques, logistiques et organisationnels de la gestion de la recherche en situation d'urgence, ainsi que la coordination, l'équité et l'engagement des parties prenantes.",
+  "objectifs": [
+   "Comprendre les besoins de recherche lors d'une épidémie",
+   "Maîtriser les bases de la gestion de la recherche",
+   "Intégrer l'équité, l'éthique et l'engagement des parties prenantes",
+   "Connaître les aspects réglementaires, le transfert de technologie et la logistique"
+  ],
+  "plan": [
+   "Chapitre 1 : Comprendre le contexte et les objectifs",
+   "Chapitre 2 : Introduction à la gestion de la recherche",
+   "Chapitre 3 : Engagement des parties prenantes et confiance",
+   "Chapitre 4 : L'équité dans la recherche",
+   "Chapitre 5 : Comprendre les aspects réglementaires",
+   "Chapitre 6 : Comprendre le transfert de technologie",
+   "Chapitre 7 : Éthique en situation d'urgence sanitaire mondiale",
+   "Chapitre 8 : Logistique, les fondamentaux"
+  ],
+  "format": "8 chapitres de 3 à 4 sessions d'environ 10 minutes, suivies de QCM.",
+  "public": "Gestionnaires et administrateurs de la recherche, chefs de projet, chercheurs et responsables d'instituts, en particulier dans les pays à ressources limitées.",
+  "preuve": "votre badge numérique de réussite FUN MOOC, ou votre page « Progression » montrant les QCM validés (au moins 65 %)",
+  "quiz": [
+   {
+    "q": "Quelle coalition internationale, créée en 2017, finance le développement de vaccins contre les maladies épidémiques ?",
+    "o": [
+     "Le Fonds mondial",
+     "Unitaid",
+     "La CEPI",
+     "Gavi, l'Alliance du vaccin"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Dans le plan R&D Blueprint de l'OMS, que désigne la « maladie X » ?",
+    "o": [
+     "La maladie infectieuse la plus meurtrière de l'année précédente, désignée chaque janvier",
+     "Un pathogène encore inconnu capable de provoquer une épidémie grave",
+     "Une maladie dont le vaccin est en phase III",
+     "Une maladie animale non transmissible à l'humain"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel essai international coordonné par l'OMS a évalué plusieurs traitements contre la COVID-19 dans de nombreux pays ?",
+    "o": [
+     "La plateforme GISAID",
+     "Le réseau GOARN",
+     "Le programme COVAX",
+     "L'essai Solidarity"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle procédure de l'OMS permet d'utiliser en urgence des produits de santé non encore homologués ?",
+    "o": [
+     "La procédure d'inscription d'urgence (EUL)",
+     "La préqualification standard",
+     "L'autorisation centralisée de l'Agence européenne des médicaments (EMA)",
+     "La norme du Codex Alimentarius"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que régit un accord de transfert de matériel (MTA) ?",
+    "o": [
+     "Le transport aérien des équipes de terrain",
+     "La propriété intellectuelle des articles scientifiques publiés à partir des échantillons",
+     "Le recrutement de chercheurs étrangers",
+     "L'échange d'échantillons biologiques entre institutions"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle plateforme a permis le partage rapide des séquences génomiques du SARS-CoV-2 ?",
+    "o": [
+     "ClinicalTrials.gov",
+     "PubMed",
+     "GISAID",
+     "ORCID"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que prévoit le Cadre de préparation en cas de grippe pandémique (PIP) de l'OMS ?",
+    "o": [
+     "Le financement des hôpitaux par l'OMS",
+     "Le partage des virus grippaux contre un accès aux vaccins et aux avantages",
+     "La vaccination obligatoire des voyageurs internationaux pendant toute la saison grippale",
+     "La fermeture des frontières dès le premier cas"
+    ],
+    "a": 1
+   },
+   {
+    "q": "À quelle température approximative fallait-il conserver le premier vaccin ARNm de Pfizer-BioNTech ?",
+    "o": [
+     "Environ −70 °C",
+     "Environ −20 °C",
+     "Environ −196 °C",
+     "Entre +2 et +8 °C"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Dans quel pays l'OMS a-t-elle installé en 2021 son pôle de transfert de technologie pour les vaccins à ARNm ?",
+    "o": [
+     "L'Égypte",
+     "L'Afrique du Sud",
+     "Le Sénégal",
+     "Le Kenya"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pourquoi l'engagement communautaire a-t-il été décisif pendant l'épidémie d'Ebola en Afrique de l'Ouest ?",
+    "o": [
+     "Il a confié la gestion des centres de traitement aux familles pour désengorger les hôpitaux",
+     "Il a remplacé la recherche clinique par des remèdes traditionnels",
+     "Il a permis de supprimer le besoin de vaccination",
+     "Il a permis d'adapter les mesures, comme les enterrements, et de restaurer la confiance"
+    ],
+    "a": 3
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 31 mars 2027.",
+  "icon": "briefcase",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "Pasteur Network",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_1dfab7e2e3ad4678a848070552510f8f~mv2.jpg"
+ },
+ {
+  "slug": "elearning-sciences-sociales-epidemies",
+  "short": "Sciences sociales et épidémies",
+  "titre": "Sciences humaines et sociales et gestion des épidémies",
+  "cat": "E-learning · Santé",
+  "organisme": "Pasteur Network",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/sciences-humaines-et-sociales-et-gestion-des-epidemies/",
+  "langue": "Vidéos en français, sous-titres en français et en anglais",
+  "duree": "13 semaines · 29 h",
+  "rythme": "À votre rythme, environ 2 h 30 par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Ce que l'anthropologie et la sociologie apportent à la lutte contre le VIH, Ebola et la COVID-19.",
+  "description": "Les sciences humaines et sociales sont essentielles pour comprendre les dimensions sociales et culturelles des maladies et rendre la réponse sanitaire efficace. Conçu par une équipe interdisciplinaire du Pasteur Network, ce MOOC présente les méthodes qualitatives en contexte d'urgence, leurs défis méthodologiques et éthiques, et des études de cas sur le VIH, Ebola et la COVID-19. Il montre comment mobiliser les résultats pour adapter les interventions aux contextes locaux.",
+  "objectifs": [
+   "Comprendre le rôle des SHS dans la réponse aux épidémies",
+   "Maîtriser les méthodes qualitatives en contexte d'urgence sanitaire",
+   "Identifier les enjeux éthiques de la recherche en épidémie",
+   "Renforcer l'impact de la recherche sur la décision"
+  ],
+  "plan": [
+   "Chapitre 1 : Le rôle des SHS dans l'étude et le contrôle des maladies émergentes",
+   "Chapitre 2 : Contributions majeures des chercheurs en SHS",
+   "Chapitre 3 : Interdisciplinarité et recherche qualitative en contexte épidémique",
+   "Chapitre 4 : Production de données qualitatives : adaptation, défis et limites",
+   "Chapitre 5 : Enjeux éthiques de la recherche qualitative",
+   "Chapitre 6 : Renforcer l'impact de la recherche et la décision éclairée"
+  ],
+  "format": "6 chapitres de 5 à 6 sessions, chacune suivie de deux QCM. Vidéos en français, QCM en français et en anglais.",
+  "public": "Chercheurs en sciences sociales et en santé publique, professionnels de la santé, acteurs humanitaires et étudiants de master ou doctorat.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Laquelle de ces méthodes relève de la recherche qualitative ?",
+    "o": [
+     "Le questionnaire fermé à grande échelle",
+     "Le modèle épidémiologique SIR",
+     "L'observation participante",
+     "L'essai randomisé contrôlé"
+    ],
+    "a": 2
+   },
+   {
+    "q": "En recherche qualitative, que signifie la « saturation » des données ?",
+    "o": [
+     "Les enregistrements audio dépassent la capacité de stockage",
+     "De nouveaux entretiens n'apportent plus d'information nouvelle",
+     "Le nombre maximal d'entretiens autorisé par le comité d'éthique est atteint",
+     "Tous les participants ont donné la même réponse"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pendant Ebola en Afrique de l'Ouest, que visaient les « enterrements sécurisés et dignes » ?",
+    "o": [
+     "Interdire toute cérémonie et incinérer systématiquement les corps",
+     "Retarder les funérailles jusqu'à la fin de l'épidémie",
+     "Confier les enterrements à l'armée pour accélérer la réponse",
+     "Concilier la prévention de la transmission et le respect des rites funéraires"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que désigne l'« infodémie » selon l'OMS ?",
+    "o": [
+     "Une surabondance d'informations, vraies ou fausses, pendant une épidémie",
+     "Une épidémie transmise par les réseaux informatiques",
+     "La censure des données sanitaires par les États pour éviter la panique de la population",
+     "Le manque total d'information dans les zones rurales"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Qu'est-ce que la théorisation ancrée (grounded theory) ?",
+    "o": [
+     "Appliquer une théorie classique à un nouveau terrain",
+     "Modéliser statistiquement la propagation d'un virus",
+     "Construire la théorie à partir des données recueillies sur le terrain",
+     "Tester une hypothèse fixée avant toute collecte, à l'aide d'un questionnaire standardisé"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel principe, porté par les associations de patients dans la lutte contre le VIH, a transformé la recherche ?",
+    "o": [
+     "L'anonymat obligatoire des chercheurs impliqués",
+     "La priorité absolue donnée à la recherche fondamentale sur les mécanismes du virus",
+     "Le recours exclusif à des chercheurs du Nord",
+     "La participation accrue des personnes vivant avec le VIH aux décisions"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi le consentement éclairé est-il plus délicat à garantir en contexte épidémique ?",
+    "o": [
+     "Les participants refusent systématiquement de signer",
+     "La peur, l'urgence et la dépendance aux soins augmentent la vulnérabilité",
+     "Le consentement n'est pas exigé en situation d'urgence sanitaire déclarée par l'OMS",
+     "Les comités d'éthique sont suspendus pendant les épidémies"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce que la triangulation en recherche qualitative ?",
+    "o": [
+     "Croiser plusieurs sources, méthodes ou chercheurs pour renforcer la validité",
+     "Mener les entretiens dans trois langues",
+     "Interroger trois personnes par foyer",
+     "Diviser l'équipe en trois groupes indépendants qui analysent chacun une partie des données"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi étudie-t-on la confiance envers les autorités sanitaires lors d'une épidémie ?",
+    "o": [
+     "Elle remplace la surveillance épidémiologique",
+     "Elle permet de mesurer directement la létalité du virus dans chaque district sanitaire",
+     "Elle conditionne l'adhésion aux mesures comme la vaccination ou l'isolement",
+     "Elle détermine le budget alloué par l'OMS"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Dans une recherche-action participative, les communautés sont :",
+    "o": [
+     "Associées comme co-actrices de la recherche, de la question aux résultats",
+     "Exclues pour garantir la neutralité",
+     "Uniquement informées des résultats à la fin, pour ne pas influencer la collecte des données",
+     "Rémunérées pour répondre à un questionnaire"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 31 août 2027.",
+  "icon": "people",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Pasteur Network",
+  "langImg": "Français",
+  "mediaId": "3126f7_f4885f87f02b40c6b584f671c1363fc6~mv2.jpg"
+ },
+ {
+  "slug": "elearning-epigenetique",
+  "short": "Épigénétique (Epigenetics)",
+  "titre": "Epigenetics : les mécanismes de l'épigénétique",
+  "cat": "E-learning · Recherche",
+  "organisme": "Institut Pasteur",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/epigenetics/",
+  "langue": "Vidéos en anglais, sous-titres et QCM en français et en anglais",
+  "duree": "9 semaines · 25 h",
+  "rythme": "À votre rythme, environ 3 h par semaine",
+  "attestation_officielle": "Parcours Découverte gratuit. Certificat facultatif payant (150 €), obtenu par un examen surveillé à distance.",
+  "accroche": "Comprendre comment l'environnement et le mode de vie marquent nos gènes, et parfois nos descendants.",
+  "description": "L'épigénétique est une forme d'information héréditaire transmise avec l'ADN dans chaque cellule, et parfois aux générations suivantes. Elle explique comment des cellules au même ADN deviennent des types cellulaires différents, et comment l'environnement peut influencer la vie des générations futures. Ce MOOC de l'Institut Pasteur présente les molécules et mécanismes épigénétiques, leur rôle dans le développement et l'implication de l'épigénétique dans les maladies.",
+  "objectifs": [
+   "Définir ce qui relève de l'épigénétique",
+   "Décrire la méthylation de l'ADN, les modifications des histones et les ARN non codants",
+   "Comprendre l'influence de l'environnement et du microbiote",
+   "Relier les mécanismes épigénétiques aux maladies et aux thérapies"
+  ],
+  "plan": [
+   "Chapitre 1 : Principes fondamentaux de l'épigénétique",
+   "Chapitre 2 : Mécanismes et molécules des processus épigénétiques",
+   "Chapitre 3 : L'épigénétique dans différents organismes",
+   "Chapitre 4 : L'influence de l'épigénétique sur la vie d'un organisme",
+   "Chapitre 5 : Épigénétique environnementale et microbiote",
+   "Chapitre 6 : Mécanismes épigénétiques des maladies",
+   "Chapitre 7 : Perspectives"
+  ],
+  "format": "7 chapitres de 2 à 5 sessions. Chaque session est suivie de deux QCM, et un ensemble de QCM conclut chaque chapitre.",
+  "public": "Étudiants en biologie de la licence à la thèse, médecins, enseignants et chercheurs.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant toutes les séquences et les QCM du Parcours Découverte terminés",
+  "quiz": [
+   {
+    "q": "Chez les mammifères, sur quels sites la méthylation de l'ADN a-t-elle lieu principalement ?",
+    "o": [
+     "Les adénines des séquences GATC",
+     "Les cytosines des dinucléotides CpG",
+     "Les thymines des promoteurs",
+     "Les guanines des télomères"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle enzyme maintient le profil de méthylation de l'ADN lors de la réplication ?",
+    "o": [
+     "TET2",
+     "HDAC1",
+     "DNMT3A",
+     "DNMT1"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel est le rôle des enzymes TET ?",
+    "o": [
+     "Ajouter des groupes méthyle sur les histones pour compacter durablement la chromatine",
+     "Acétyler les lysines des histones",
+     "Oxyder la 5-méthylcytosine, première étape de la déméthylation",
+     "Réparer les cassures double brin de l'ADN"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel complexe dépose la marque répressive H3K27me3 ?",
+    "o": [
+     "Le complexe Trithorax",
+     "Le complexe Mediator",
+     "Le complexe Polycomb PRC2",
+     "Le complexe SWI/SNF"
+    ],
+    "a": 2
+   },
+   {
+    "q": "L'acétylation des histones est généralement associée à :",
+    "o": [
+     "Une chromatine compacte et une répression durable de la transcription des gènes voisins",
+     "Une chromatine ouverte et une activation de la transcription",
+     "La cassure de l'ADN",
+     "La méthylation des cytosines voisines"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel ARN non codant déclenche l'inactivation d'un chromosome X chez la femelle des mammifères ?",
+    "o": [
+     "Xist",
+     "MALAT1",
+     "HOTAIR",
+     "H19"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Qu'est-ce que l'empreinte parentale (imprinting) ?",
+    "o": [
+     "La transmission des mitochondries par la mère uniquement",
+     "La copie de l'ADN parental lors de la méiose, avec échange de segments entre chromosomes",
+     "L'apprentissage précoce du petit auprès de ses parents",
+     "L'expression d'un seul allèle d'un gène selon son origine paternelle ou maternelle"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Chez la souris agouti viable (Avy), qu'est-ce qui modifie la couleur du pelage des petits ?",
+    "o": [
+     "La température d'incubation des embryons",
+     "La méthylation, influencée par l'alimentation de la mère en donneurs de méthyle",
+     "L'exposition des petits à la lumière",
+     "Une mutation ponctuelle du gène agouti, transmise de façon mendélienne à la descendance"
+    ],
+    "a": 1
+   },
+   {
+    "q": "L'hiver de la faim aux Pays-Bas (1944-1945) est souvent cité comme exemple de :",
+    "o": [
+     "L'effet durable d'une exposition prénatale sur la santé à l'âge adulte",
+     "Une maladie mitochondriale héréditaire",
+     "Une mutation génétique transmise à toute une population par sélection pendant la famine",
+     "Une épidémie due à un virus modifiant l'ADN"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel médicament, inhibiteur des ADN méthyltransférases, est utilisé contre les syndromes myélodysplasiques ?",
+    "o": [
+     "Le méthotrexate",
+     "Le tamoxifène",
+     "L'azacitidine",
+     "L'imatinib"
+    ],
+    "a": 2
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 28 septembre 2027.",
+  "icon": "dna",
+  "certImg": "Certificat payant (150 €), facultatif",
+  "orgImg": "Institut Pasteur",
+  "langImg": "Anglais, sous-titré français",
+  "mediaId": "3126f7_32e85c2afe06421ca7bd65e11997e610~mv2.jpg"
+ },
+ {
+  "slug": "elearning-changements-climatiques-sante-inspq",
+  "short": "Changements climatiques et santé",
+  "titre": "Changements climatiques et santé : prévenir, soigner et s'adapter",
+  "cat": "E-learning · Santé",
+  "organisme": "Institut national de santé publique du Québec (INSPQ)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/changements-climatiques-et-sante-prevenir-soigner-et-sadapter/",
+  "langue": "Français",
+  "duree": "7 modules · 10 h",
+  "rythme": "À votre rythme",
+  "attestation_officielle": "Pas de badge ni de certificat : quiz d'auto-évaluation uniquement. Le certificat HSA valide votre parcours.",
+  "accroche": "Le MOOC francophone de l'INSPQ sur les effets du climat sur la santé, et les moyens de s'en protéger.",
+  "description": "Les changements climatiques touchent les fondements de la santé publique : air, eau, alimentation, logement, et risques de maladies. Ce MOOC de l'Institut national de santé publique du Québec met en lumière ces impacts, souvent oubliés dans les débats sur le climat, et propose des mesures d'adaptation et de prévention. Il s'adresse au grand public comme aux professionnels de la santé et des services sociaux.",
+  "objectifs": [
+   "Comprendre les impacts majeurs des changements climatiques sur la santé humaine",
+   "Connaître les effets sur le cœur, les poumons, les reins et la santé mentale",
+   "Identifier les mesures de prévention et d'adaptation utiles",
+   "Stimuler des approches innovantes de préparation aux changements climatiques"
+  ],
+  "plan": [
+   "Module 1 : Liens entre la santé et le climat",
+   "Module 2 : Décès, blessures et autres impacts directs et indirects",
+   "Module 3 : Maladies du cœur, des poumons et des reins",
+   "Module 4 : Santé mentale et climat : stress, écoémotions et impacts neurologiques",
+   "Module 5 : Les effets sur nos milieux de vie",
+   "Module 6 : Grossesse, accès à l'eau et à l'alimentation, effets cumulés"
+  ],
+  "format": "Modules vidéo avec quiz de fin de module et quiz final d'auto-évaluation, sans date de rendu. Verbatims téléchargeables.",
+  "public": "Grand public, professionnels de la santé et des services sociaux, étudiants et acteurs de santé publique.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant tous les modules et quiz terminés",
+  "quiz": [
+   {
+    "q": "Combien de décès la canicule de l'été 2003 a-t-elle causés en Europe, selon les estimations les plus citées ?",
+    "o": [
+     "Environ 7 000",
+     "Environ 70 000",
+     "Environ 700",
+     "Environ 700 000"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle maladie vectorielle progresse vers le nord, notamment au Québec, avec le réchauffement ?",
+    "o": [
+     "Le paludisme",
+     "La fièvre jaune",
+     "La maladie de Lyme",
+     "La maladie du sommeil"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi la saison des allergies au pollen s'allonge-t-elle ?",
+    "o": [
+     "Des températures plus élevées allongent la période de pollinisation",
+     "Les plantes allergisantes disparaissent des villes",
+     "Les pollens deviennent résistants aux antihistaminiques",
+     "Les pluies plus fréquentes dispersent davantage de pollen dans l'air des grandes villes"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que désigne l'écoanxiété ?",
+    "o": [
+     "Une détresse liée à la conscience des menaces environnementales",
+     "Une phobie des insectes vecteurs de maladies",
+     "Une maladie respiratoire liée aux feux de forêt",
+     "Un trouble causé par l'exposition prolongée aux pesticides et aux solvants agricoles"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi les pics d'ozone au sol sont-ils plus fréquents lors des épisodes de chaleur ?",
+    "o": [
+     "Les arbres émettent directement de l'ozone en été",
+     "La chaleur et l'ensoleillement accélèrent les réactions qui forment l'ozone",
+     "L'ozone est rejeté par les climatiseurs",
+     "La couche d'ozone stratosphérique descend au niveau du sol sous l'effet de la chaleur"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Par quel mécanisme principal les vagues de chaleur aggravent-elles les maladies rénales ?",
+    "o": [
+     "L'infection des reins par des bactéries thermophiles",
+     "La baisse de la pression atmosphérique",
+     "La hausse du taux de sucre dans le sang",
+     "La déshydratation, qui favorise l'insuffisance rénale aiguë"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel effet de la chaleur extrême pendant la grossesse est le plus documenté ?",
+    "o": [
+     "Une hausse des grossesses gémellaires",
+     "Un allongement de la durée de la grossesse",
+     "Une hausse du risque de naissance prématurée",
+     "Une baisse du risque de diabète gestationnel"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quels médicaments augmentent le risque de coup de chaleur ?",
+    "o": [
+     "Ceux qui altèrent l'hydratation ou la thermorégulation, comme les diurétiques",
+     "Les vitamines et compléments alimentaires",
+     "Les antibiotiques de la famille des pénicillines, qui font monter la température corporelle",
+     "Les vaccins administrés en été"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi le réchauffement des lacs inquiète-t-il les autorités de santé publique ?",
+    "o": [
+     "Il augmente la radioactivité naturelle de l'eau",
+     "Il favorise les proliférations de cyanobactéries productrices de toxines",
+     "Il rend l'eau trop chaude pour la baignade",
+     "Il fait disparaître le chlore des réseaux d'eau potable alimentés par ces lacs"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Laquelle de ces mesures est une adaptation contre les îlots de chaleur urbains ?",
+    "o": [
+     "Fermer les parcs pendant les canicules",
+     "Remplacer les arbres par des surfaces asphaltées",
+     "Végétaliser les cours d'école et les rues",
+     "Climatiser uniquement les bâtiments administratifs"
+    ],
+    "a": 2
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 1er mars 2027.",
+  "icon": "cross",
+  "certImg": "Pas de certificat de la plateforme",
+  "orgImg": "INSPQ (Québec)",
+  "langImg": "",
+  "mediaId": "3126f7_1e943a1fe04547239ec878b90265fc05~mv2.jpg"
+ },
+ {
+  "slug": "elearning-sante-environnementale",
+  "short": "Santé environnementale",
+  "titre": "Santé environnementale : connaissances validées pour les professionnels",
+  "cat": "E-learning · Santé",
+  "organisme": "Université de Bordeaux",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/sante-environnementale/",
+  "langue": "Français",
+  "duree": "8 modules · 12 h",
+  "rythme": "À votre rythme, tous les contenus disponibles dès le début",
+  "attestation_officielle": "Badge de suivi gratuit si vous réussissez 80 % des tests. Pas de certificat ni de diplôme.",
+  "accroche": "Perturbateurs endocriniens, air intérieur, exposome : des données scientifiques validées pour conseiller les patients.",
+  "description": "La santé environnementale couvre les aspects de la santé humaine déterminés par les facteurs physiques, chimiques, biologiques et sociaux de notre environnement. Ce MOOC de l'Université de Bordeaux apporte des connaissances scientifiques validées, organisées par population : femme enceinte, enfant, travailleur, personnes vulnérables, habitants des milieux ruraux et urbains, personnes âgées. Il propose des cas pratiques et des fiches conseils à transmettre aux patients.",
+  "objectifs": [
+   "Définir la santé environnementale et ses concepts clés : exposition, danger, risque, exposome",
+   "Connaître les risques selon les âges et les milieux de vie",
+   "Conseiller les patients à partir de données validées",
+   "Situer les acteurs de la santé environnementale et de la santé au travail"
+  ],
+  "plan": [
+   "Module 1 : Introduction à la santé environnementale",
+   "Module 2 : Le couple avec désir de grossesse et la femme enceinte",
+   "Module 3 : L'enfant et l'adolescent",
+   "Module 4 : Santé des personnes au travail",
+   "Module 5 : Populations en situation de vulnérabilité",
+   "Module 6 : L'habitant en milieu rural",
+   "Module 7 : L'habitant en milieu urbain",
+   "Module 8 : La personne âgée"
+  ],
+  "format": "8 modules à votre rythme : vidéos, quiz, cas pratiques finaux, ressources complémentaires et fiches conseils pour les patients.",
+  "public": "Professionnels de santé (médecins, sages-femmes, infirmiers, pharmaciens…), professionnels de la santé environnementale et personnes ayant des bases scientifiques.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Que désigne le concept DOHaD ?",
+    "o": [
+     "Un registre européen des maladies professionnelles liées aux expositions chimiques",
+     "Un indicateur de pollution de l'air intérieur",
+     "La dose journalière admissible d'un additif",
+     "Les origines développementales de la santé et des maladies"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Lequel de ces composés est un perturbateur endocrinien reconnu ?",
+    "o": [
+     "Le bisphénol A",
+     "Le chlorure de sodium",
+     "Le dioxyde de silicium alimentaire",
+     "L'acide ascorbique"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que recouvre le concept d'exposome ?",
+    "o": [
+     "L'ensemble des expositions d'une personne, de la conception à la mort",
+     "La liste des substances interdites en Europe",
+     "La carte des sites pollués d'un territoire",
+     "Le séquençage du génome d'un patient exposé pour y détecter les mutations acquises"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel texte fondateur de la promotion de la santé a été adopté en 1986 ?",
+    "o": [
+     "La Charte d'Ottawa",
+     "La Déclaration d'Alma-Ata",
+     "Le Règlement sanitaire international",
+     "La Convention de Stockholm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Le radon, gaz radioactif naturel, est reconnu comme :",
+    "o": [
+     "La première cause d'asthme chez l'enfant",
+     "La principale cause de leucémie chez l'adulte",
+     "La deuxième cause de cancer du poumon après le tabac",
+     "Un gaz sans effet aux concentrations domestiques"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi l'intoxication au monoxyde de carbone est-elle particulièrement dangereuse ?",
+    "o": [
+     "Il n'est présent que dans les zones industrielles",
+     "Il n'affecte que les personnes asthmatiques",
+     "C'est un gaz inodore et incolore produit par des appareils mal entretenus",
+     "C'est un gaz très irritant qui provoque une toux immédiate et une forte odeur d'œuf pourri"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Le saturnisme infantile est dû à une exposition :",
+    "o": [
+     "Au mercure présent dans les poissons",
+     "À l'amiante des faux plafonds",
+     "À l'arsenic de l'eau de puits",
+     "Au plomb, notamment dans les peintures anciennes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que propose l'approche de salutogenèse d'Aaron Antonovsky ?",
+    "o": [
+     "Traiter les maladies par des cures thermales",
+     "Mesurer la santé par le seul taux de mortalité",
+     "Supprimer toute exposition chimique dès la naissance pour prévenir les maladies chroniques",
+     "S'intéresser aux facteurs qui créent et maintiennent la santé"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle relation distingue le risque du danger ?",
+    "o": [
+     "Le risque et le danger sont des synonymes",
+     "Le risque ne concerne que les produits chimiques",
+     "Le risque dépend du danger et du niveau d'exposition",
+     "Le danger est toujours plus faible que le risque"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que désigne l'« effet cocktail » ?",
+    "o": [
+     "L'accumulation d'un seul polluant dans les graisses tout au long de la chaîne alimentaire",
+     "Les effets combinés de plusieurs substances, différents de leurs effets isolés",
+     "La dilution d'un polluant dans l'eau de boisson",
+     "L'effet protecteur d'une alimentation variée"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 17 septembre 2027.",
+  "icon": "leaf",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "Université de Bordeaux",
+  "langImg": "",
+  "mediaId": "3126f7_a1a8a84b0fb84bb98c2556a2ae7198ea~mv2.jpg"
+ },
+ {
+  "slug": "elearning-inegalites-sante-perinatale",
+  "short": "Inégalités sociales en santé périnatale",
+  "titre": "Inégalités sociales en santé maternelle et périnatale",
+  "cat": "E-learning · Santé",
+  "organisme": "Université Paris Cité",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/mooc-inegalites-sociales-en-sante-maternelle-et-perinatale/",
+  "langue": "Français",
+  "duree": "5 modules · 8 h",
+  "rythme": "À votre rythme, 1 h 30 à 2 h par module",
+  "attestation_officielle": "Badge numérique gratuit avec au moins 70 % de bonnes réponses à l'ensemble des quiz.",
+  "accroche": "Repérer, accueillir et orienter les futures mères en situation de vulnérabilité sociale.",
+  "description": "Pendant la grossesse et après la naissance, une situation sociale difficile peut avoir un impact très fort sur la santé de la mère et de l'enfant : accès aux soins, précarité, violences, migration. La période périnatale est aussi un moment unique pour repérer, accompagner et prévenir. Ce MOOC de l'Université Paris Cité, porté par une équipe de gynécologues-obstétriciens, pédiatres, psychiatres, sages-femmes et assistantes sociales, présente des recommandations pratiques et les dispositifs mobilisables.",
+  "objectifs": [
+   "Comprendre les mécanismes des inégalités sociales de santé en périnatalité",
+   "Repérer les situations de vulnérabilité : logement, violences, santé mentale, migration",
+   "Accueillir et orienter vers les dispositifs adaptés",
+   "Connaître les dispositifs qui réduisent les inégalités"
+  ],
+  "plan": [
+   "Introduction : cadre théorique et enjeux",
+   "Module 1 : Difficultés d'accès au logement",
+   "Module 2 : Violences, inégalités sociales et santé",
+   "Module 3 : Psychiatrie périnatale, contexte social et vulnérabilité",
+   "Module 4 : Migration et inégalités de santé",
+   "Module 5 : Dispositifs pour réduire les inégalités sociales en santé"
+  ],
+  "format": "16 cours vidéo de 10 à 15 minutes répartis en 5 modules, ressources complémentaires, quiz de module et quiz final.",
+  "public": "Professionnels et futurs professionnels de la périnatalité : sages-femmes, médecins, infirmiers, puéricultrices, travailleurs sociaux, chercheurs en santé publique.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Que décrit le « gradient social de santé » ?",
+    "o": [
+     "Les inégalités de santé disparaissent après 65 ans",
+     "La santé dépend uniquement de l'accès aux soins",
+     "La santé s'améliore progressivement à chaque niveau de l'échelle sociale",
+     "Seuls les plus pauvres ont une santé dégradée, les autres groupes sociaux étant tous égaux"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que signifie l'« universalisme proportionné » proposé par Michael Marmot ?",
+    "o": [
+     "Des actions réservées aux seules personnes précaires",
+     "Des actions pour tous, avec une intensité proportionnée aux besoins",
+     "La même aide pour chacun, sans tenir compte des besoins, afin de garantir l'égalité stricte",
+     "Une aide proportionnelle aux revenus déclarés"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle échelle est couramment utilisée pour repérer la dépression du post-partum ?",
+    "o": [
+     "L'échelle de Glasgow",
+     "Le score d'Apgar",
+     "L'échelle de Braden",
+     "L'échelle EPDS (Édimbourg)"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle proportion approximative des mères est touchée par une dépression du post-partum ?",
+    "o": [
+     "Environ 1 à 2 %",
+     "Environ 10 à 20 %",
+     "Plus de 70 %",
+     "Environ 40 à 50 %"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Que montrent les études sur les violences conjugales pendant la grossesse ?",
+    "o": [
+     "Elles n'ont pas d'effet sur la santé du fœtus",
+     "Elles disparaissent presque toujours pendant la grossesse",
+     "Elles peuvent débuter ou s'aggraver pendant la grossesse",
+     "Elles ne concernent que les couples très jeunes"
+    ],
+    "a": 2
+   },
+   {
+    "q": "En France, l'enquête nationale sur la mortalité maternelle montre pour les femmes nées en Afrique subsaharienne un risque :",
+    "o": [
+     "Environ deux à trois fois plus élevé",
+     "Équivalent à celui des femmes nées en France",
+     "Légèrement plus faible",
+     "Dix fois plus faible"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel est le rôle des permanences d'accès aux soins de santé (PASS) ?",
+    "o": [
+     "Délivrer les titres de séjour aux femmes enceintes en situation irrégulière",
+     "Financer les maternités privées",
+     "Accueillir et soigner les personnes sans couverture sociale effective",
+     "Former les sages-femmes à l'échographie"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi faire appel à un interprète professionnel plutôt qu'à un proche ?",
+    "o": [
+     "Pour garantir la confidentialité et l'exactitude des échanges",
+     "Parce que les proches facturent leurs services",
+     "Pour raccourcir la durée de la consultation",
+     "Parce que la loi interdit aux familles d'accompagner les patientes"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle conséquence de l'hébergement en hôtel social est souvent décrite pour le suivi de grossesse ?",
+    "o": [
+     "Une baisse du recours aux urgences",
+     "Un suivi discontinu lié aux déménagements fréquents et à l'isolement",
+     "Un meilleur accès à une alimentation équilibrée",
+     "Un suivi renforcé grâce à un médecin présent sur place dans chaque hôtel social"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pourquoi la période périnatale est-elle une « fenêtre d'opportunité » ?",
+    "o": [
+     "Les inégalités sociales y sont naturellement absentes grâce à la gratuité des soins",
+     "Les aides sociales y sont automatiquement versées",
+     "Les femmes y ont moins besoin de soins",
+     "Les femmes rencontrent souvent des professionnels qui peuvent repérer et accompagner"
+    ],
+    "a": 3
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 10 juin 2027.",
+  "icon": "people",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "Université Paris Cité",
+  "langImg": "",
+  "mediaId": "3126f7_89da139dba374f198c6a2b5ac41ef0f1~mv2.jpg"
+ },
+ {
+  "slug": "elearning-risques-biologiques-alimentation",
+  "short": "Risques biologiques dans l'alimentation",
+  "titre": "Risques chimiques et biologiques dans la chaîne alimentaire : les risques biologiques",
+  "cat": "E-learning · Santé",
+  "organisme": "Université de Liège",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/risques-biologiques-dans-la-chaine-alimentaire/",
+  "langue": "Français",
+  "duree": "10 semaines · 20 h",
+  "rythme": "À votre rythme, environ 2 h par semaine",
+  "attestation_officielle": "Badge gratuit après une évaluation finale.",
+  "accroche": "Bactéries, virus, parasites, toxines, prions : comprendre et maîtriser les dangers de nos aliments.",
+  "description": "Nos aliments peuvent nous rendre malades s'ils sont contaminés par des agents pathogènes. Ce MOOC de l'Université de Liège, unique dans le monde francophone, donne une vue globale des risques biologiques liés à l'alimentation. Il présente chaque danger en détail (parasites, bactéries, virus, toxines microbiennes, agents transmissibles non conventionnels) pour aider à concevoir des mesures de maîtrise efficaces.",
+  "objectifs": [
+   "Distinguer danger et risque dans la chaîne alimentaire",
+   "Connaître la surveillance des toxi-infections alimentaires",
+   "Décrire les principaux dangers parasitaires, bactériens et viraux",
+   "Concevoir des mesures de maîtrise adaptées à chaque danger"
+  ],
+  "plan": [
+   "Module 1 : Introduction aux risques liés à l'alimentation",
+   "Module 2 : Surveillance des toxi-infections d'origine alimentaire",
+   "Module 3 : Risques parasitaires",
+   "Module 4 : Risques bactériens",
+   "Module 5 : Risques viraux",
+   "Module 6 : Toxines microbiennes",
+   "Module 7 : Agents transmissibles non conventionnels"
+  ],
+  "format": "Modules de capsules vidéo, une par danger, avec documents de référence et évaluations formatives, puis une évaluation finale.",
+  "public": "Étudiants et professionnels de l'agroalimentaire, de la santé publique, de la médecine vétérinaire et des services d'inspection.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Quand parle-t-on de toxi-infection alimentaire collective (TIAC) ?",
+    "o": [
+     "Une épidémie touchant plus de mille personnes",
+     "Un seul cas grave hospitalisé après un repas pris dans un restaurant collectif",
+     "Toute intoxication survenue dans une cantine",
+     "Au moins deux cas groupés aux symptômes similaires, liés à un même aliment"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi Listeria monocytogenes est-elle redoutée dans les aliments réfrigérés ?",
+    "o": [
+     "Elle peut se multiplier à la température du réfrigérateur",
+     "Elle ne provoque des symptômes qu'après plusieurs années",
+     "Elle se transmet uniquement par l'eau du robinet",
+     "Elle est détruite par la cuisson mais résiste à l'eau"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Dans quelles conditions Clostridium botulinum produit-il sa toxine ?",
+    "o": [
+     "Uniquement dans les produits laitiers frais",
+     "À la surface des fruits exposés au soleil",
+     "En absence d'oxygène, par exemple dans des conserves mal stérilisées",
+     "Dans les aliments très acides exposés à l'air, comme les fruits coupés à température ambiante"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quelle est la zoonose bactérienne la plus déclarée dans l'Union européenne ?",
+    "o": [
+     "La campylobactériose",
+     "La listériose",
+     "La brucellose",
+     "La salmonellose"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel virus est la cause la plus fréquente de gastro-entérites d'origine alimentaire ?",
+    "o": [
+     "Le rotavirus du bétail",
+     "Le norovirus",
+     "Le virus de la grippe aviaire",
+     "Le virus de l'hépatite B"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel agent est responsable de l'encéphalopathie spongiforme bovine (ESB) ?",
+    "o": [
+     "Un champignon microscopique",
+     "Un virus à ARN",
+     "Un prion",
+     "Une bactérie sporulée"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel est le principe de la méthode HACCP ?",
+    "o": [
+     "Remplacer les inspections officielles par l'autocontrôle",
+     "Analyser les dangers et maîtriser les points critiques du procédé",
+     "Stériliser systématiquement tous les aliments",
+     "Contrôler uniquement le produit fini avant la vente par des analyses en laboratoire"
+    ],
+    "a": 1
+   },
+   {
+    "q": "La trichinellose est principalement transmise par la consommation de :",
+    "o": [
+     "Lait cru de chèvre",
+     "Légumes crus mal lavés",
+     "Poisson cru d'eau douce mariné, consommé sans congélation préalable",
+     "Viande de porc ou de gibier insuffisamment cuite"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi réchauffer un plat contaminé par Staphylococcus aureus ne suffit-il pas toujours ?",
+    "o": [
+     "Son entérotoxine résiste à la chaleur",
+     "La bactérie forme des spores indestructibles",
+     "La chaleur rend la toxine plus dangereuse",
+     "Le staphylocoque se multiplie pendant le réchauffage"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Qu'est-ce qu'une zoonose ?",
+    "o": [
+     "Une maladie propre aux animaux de zoo, qui ne se transmet jamais à l'humain",
+     "Une maladie transmissible de l'animal à l'humain",
+     "Une intoxication due aux plantes sauvages",
+     "Une maladie transmise uniquement par l'eau"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 3 mai 2027.",
+  "icon": "plate",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "Université de Liège",
+  "langImg": "",
+  "mediaId": "3126f7_bb25d6418f21438a98172b31189ecc99~mv2.jpg"
+ },
+ {
+  "slug": "elearning-droits-humains-espace-civique-afrique",
+  "short": "Droits humains et espace civique en Afrique",
+  "titre": "Protection des droits humains et de l'espace civique en Afrique",
+  "cat": "E-learning · Humanitaire et développement",
+  "organisme": "Terre des hommes Lausanne, avec l'IDE et le CEJA",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/protection-des-droits-humains-et-de-lespace-civique-en-afrique/",
+  "langue": "Français",
+  "duree": "6 modules · 30 h",
+  "rythme": "À votre rythme, environ 5 h par module",
+  "attestation_officielle": "Open badge gratuit après toutes les activités obligatoires (vidéos, lectures, QCM, cas pratiques).",
+  "accroche": "Un parcours ancré dans les réalités africaines pour défendre les droits humains et les libertés.",
+  "description": "Conçu par Terre des hommes Lausanne avec l'Institut international des droits de l'enfant, le CEJA et des experts africains, ce MOOC renforce les capacités des personnes engagées dans la défense des droits humains. Il traite des fondements des droits et de l'espace civique, des mécanismes africains et internationaux de protection, du rôle de la société civile, de la sécurité des défenseurs et des tensions entre sécurité et libertés.",
+  "objectifs": [
+   "Connaître les fondements et les sources des libertés fondamentales",
+   "Mobiliser les mécanismes africains et internationaux de protection",
+   "Comprendre et défendre l'espace civique",
+   "Se protéger en tant que défenseur ou défenseure des droits humains"
+  ],
+  "plan": [
+   "Module 1 : Théorie générale des droits et libertés fondamentales",
+   "Module 2 : Les systèmes africains de protection des droits humains",
+   "Module 3 : Comprendre et défendre l'espace civique",
+   "Module 4 : Rôle de la société civile et des institutions nationales",
+   "Module 5 : Se protéger en tant que défenseur des droits humains",
+   "Module 6 : Sécurité et libertés fondamentales"
+  ],
+  "format": "6 modules interactifs : vidéos de 8 à 15 minutes, lectures ciblées, études de cas, QCM et un cas pratique en fin de module.",
+  "public": "Militants, juristes, journalistes, membres d'ONG, étudiants et toute personne engagée pour les droits humains en Afrique.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "En quelle année et où la Charte africaine des droits de l'homme et des peuples a-t-elle été adoptée ?",
+    "o": [
+     "En 1981, à Nairobi",
+     "En 1990, à Abuja",
+     "En 2000, à Lomé",
+     "En 1963, à Addis-Abeba"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Où siège la Commission africaine des droits de l'homme et des peuples ?",
+    "o": [
+     "À Addis-Abeba, en Éthiopie",
+     "À Midrand, en Afrique du Sud",
+     "À Banjul, en Gambie",
+     "À Arusha, en Tanzanie"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Où siège la Cour africaine des droits de l'homme et des peuples ?",
+    "o": [
+     "À Banjul, en Gambie",
+     "À Kigali, au Rwanda",
+     "À Arusha, en Tanzanie",
+     "À Dakar, au Sénégal"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel instrument de 2003 protège spécifiquement les droits des femmes en Afrique ?",
+    "o": [
+     "Le Protocole de Ouagadougou",
+     "La Convention de Kampala",
+     "La Charte de Banjul révisée",
+     "Le Protocole de Maputo"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle originalité distingue la Charte africaine des autres traités régionaux de droits humains ?",
+    "o": [
+     "Elle consacre des droits des peuples et des devoirs des individus",
+     "Elle exclut le droit au développement",
+     "Elle ne protège que les droits civils et politiques, à l'exclusion des droits sociaux",
+     "Elle n'a jamais été ratifiée par les États"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelles libertés forment le cœur de l'« espace civique » ?",
+    "o": [
+     "Le droit de propriété et la liberté du commerce",
+     "Le droit de vote réservé aux partis enregistrés",
+     "La liberté de circulation des capitaux, des biens et des services entre États membres",
+     "Les libertés d'association, de réunion pacifique et d'expression"
+    ],
+    "a": 3
+   },
+   {
+    "q": "À quels principes internationaux doivent se conformer les institutions nationales des droits de l'homme ?",
+    "o": [
+     "Les Principes de Yogyakarta",
+     "Les Principes de Chatham House",
+     "Les Principes de Bangalore",
+     "Les Principes de Paris (1993)"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel texte des Nations Unies protège spécifiquement les défenseurs des droits humains depuis 1998 ?",
+    "o": [
+     "Le Pacte international relatif aux droits civils et politiques",
+     "La Déclaration sur les défenseurs des droits de l'homme",
+     "La Convention contre la torture",
+     "La Déclaration universelle des droits de l'homme"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pourquoi la déclaration prévue à l'article 34.6 du Protocole de la Cour africaine est-elle importante ?",
+    "o": [
+     "Elle autorise la Cour à juger pénalement les chefs d'État et de gouvernement en exercice",
+     "Elle crée le Parlement panafricain",
+     "Elle permet aux individus et aux ONG de saisir directement la Cour",
+     "Elle fixe le nombre de juges de la Cour"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quelle juridiction sous-régionale peut être saisie directement par des individus pour des violations des droits humains, sans épuisement des recours internes ?",
+    "o": [
+     "La Cour de justice de la CEDEAO",
+     "La Cour commune de justice et d'arbitrage de l'OHADA",
+     "La Cour internationale de justice",
+     "La Cour pénale internationale"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 15 mars 2027.",
+  "icon": "scale",
+  "certImg": "Open badge gratuit",
+  "orgImg": "Terre des hommes",
+  "langImg": "",
+  "mediaId": "3126f7_24d4bec31280499b8de7a16935f761ef~mv2.jpg"
+ },
+ {
+  "slug": "elearning-lutter-contre-pauvrete-duflo",
+  "short": "Lutter contre la pauvreté",
+  "titre": "Lutter contre la pauvreté : de la science aux politiques publiques",
+  "cat": "E-learning · Humanitaire et développement",
+  "organisme": "Paris Sciences & Lettres (PSL), d'après l'enseignement d'Esther Duflo",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/lutter-contre-la-pauvrete-de-la-science-aux-politiques-publiques/",
+  "langue": "Français",
+  "duree": "25 semaines · 50 h",
+  "rythme": "Un module toutes les deux semaines, environ 2 h par semaine",
+  "attestation_officielle": "Badge gratuit avec au moins 60 % (quiz, devoirs hebdomadaires et quiz finaux).",
+  "accroche": "Le cours d'Esther Duflo, prix Nobel d'économie, pour évaluer ce qui marche vraiment contre la pauvreté.",
+  "description": "Comment savoir si une politique de lutte contre la pauvreté est efficace ? Tiré de l'enseignement d'Esther Duflo au Collège de France, ce MOOC montre comment utiliser l'économie et les évaluations d'impact pour comprendre pourquoi certaines politiques réussissent et d'autres échouent. Il couvre l'éducation, la santé, le travail et les migrations, le genre, la protection sociale, l'environnement, la gouvernance et les institutions.",
+  "objectifs": [
+   "Utiliser l'économie pour évaluer l'impact des politiques publiques",
+   "Connaître les résultats de la recherche sur l'éducation et la santé dans les pays pauvres",
+   "Analyser les politiques du travail, des migrations, du genre et de la protection sociale",
+   "Participer de façon éclairée aux débats sur la pauvreté mondiale"
+  ],
+  "plan": [
+   "Introduction : pourquoi l'économie pour lutter contre la pauvreté ?",
+   "Module 1 : Éducation",
+   "Module 2 : Santé",
+   "Module 3 : Marché du travail et migration",
+   "Module 4 : Genre",
+   "Module 5 : Protection sociale",
+   "Modules suivants : environnement, gouvernance, institutions et autres grands défis du développement"
+  ],
+  "format": "Une introduction puis douze modules thématiques de deux semaines : deux heures de vidéo par module découpées en segments courts, quiz et un court devoir par module.",
+  "public": "Étudiants en économie et sciences politiques, futurs conseillers de gouvernements, chercheurs, professionnels du développement et citoyens curieux.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Avec qui Esther Duflo a-t-elle reçu le prix Nobel d'économie en 2019 ?",
+    "o": [
+     "Jean Tirole et Thomas Piketty",
+     "Abhijit Banerjee et Michael Kremer",
+     "Angus Deaton et Amartya Sen",
+     "Joseph Stiglitz et Paul Krugman"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle méthode est au cœur du travail d'Esther Duflo pour évaluer les politiques ?",
+    "o": [
+     "La comptabilité nationale",
+     "Le modèle d'équilibre général calculable",
+     "L'essai randomisé contrôlé",
+     "L'enquête d'opinion auprès des décideurs"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Qu'a montré l'étude de Miguel et Kremer sur le déparasitage des écoliers au Kenya ?",
+    "o": [
+     "Une baisse de l'absentéisme scolaire pour un coût très faible",
+     "Une hausse des résultats en mathématiques dès la première semaine",
+     "Une hausse du travail des enfants",
+     "Aucun effet sur la santé ni sur l'école"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sur quel principe repose l'approche « Teaching at the Right Level » de l'ONG Pratham ?",
+    "o": [
+     "Augmenter le nombre d'heures de cours magistraux pour terminer le programme officiel",
+     "Supprimer les évaluations en classe",
+     "Regrouper les élèves par niveau réel plutôt que par âge",
+     "Remplacer les enseignants par des tablettes"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel programme mexicain est l'exemple fondateur des transferts monétaires conditionnels ?",
+    "o": [
+     "Juntos",
+     "Progresa (devenu Oportunidades)",
+     "Bolsa Família",
+     "Familias en Acción"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Que concluent les six évaluations randomisées du microcrédit publiées en 2015 ?",
+    "o": [
+     "Une sortie massive et durable de la pauvreté en deux ans pour la majorité des emprunteurs",
+     "Des effets uniquement chez les hommes",
+     "Une hausse générale du surendettement",
+     "Des effets modestes, sans transformation radicale des revenus"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Qu'ont montré Cohen et Dupas sur les moustiquaires imprégnées au Kenya ?",
+    "o": [
+     "Les faire payer, même un peu, garantit une meilleure utilisation par les ménages",
+     "Les moustiquaires gratuites sont revendues",
+     "La gratuité augmente fortement l'adoption sans réduire l'utilisation",
+     "La demande ne dépend pas du prix"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Qu'est-ce qu'un « piège à pauvreté » ?",
+    "o": [
+     "Une aide sociale versée sous condition de ressources qui décourage la reprise d'emploi",
+     "Une situation où la pauvreté empêche d'investir pour en sortir",
+     "Un impôt qui frappe surtout les pauvres",
+     "Une fraude aux prestations sociales"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Que combine l'approche de « graduation » développée par BRAC ?",
+    "o": [
+     "Un actif productif, un soutien à la consommation et un accompagnement",
+     "Une assurance santé et un emploi public garanti",
+     "Une bourse d'études et un logement social",
+     "Un prêt bancaire classique à taux réduit et une formation en ligne à la gestion"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que désigne la « validité externe » d'une évaluation d'impact ?",
+    "o": [
+     "La possibilité de généraliser les résultats à d'autres contextes",
+     "L'absence de biais dans le groupe de contrôle",
+     "La publication dans une revue internationale",
+     "La validation de l'étude par un comité scientifique extérieur avant sa publication"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Cours ouvert du 20 novembre 2026 au 19 novembre 2027, inscriptions jusqu'au 31 octobre 2027.",
+  "icon": "chart",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "PSL · Esther Duflo",
+  "langImg": "",
+  "mediaId": "3126f7_b2bc189dd519445997cd076379f6ee4b~mv2.jpg"
+ },
+ {
+  "slug": "elearning-education-informee-recherche",
+  "short": "Éducation informée par la recherche",
+  "titre": "L'éducation informée par la recherche : une introduction aux évaluations d'impact",
+  "cat": "E-learning · Recherche",
+  "organisme": "J-PAL Europe et Paris Sciences & Lettres (PSL)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/leducation-informee-par-la-recherche/",
+  "langue": "Français",
+  "duree": "6 semaines · 12 h",
+  "rythme": "À votre rythme, tous les contenus disponibles dès le début",
+  "attestation_officielle": "Badge de réussite gratuit avec une note d'au moins 60 %.",
+  "accroche": "Lire, comprendre et utiliser les évaluations d'impact pour décider en éducation.",
+  "description": "Développé par J-PAL Europe dans le cadre du programme IDEE (Innovations, Données et Expérimentations en Éducation), ce MOOC fait découvrir la recherche expérimentale et les évaluations d'impact en éducation. Il apprend à distinguer corrélation et causalité, à mesurer un impact, à repérer les affirmations fragiles et à utiliser les données probantes dans les décisions.",
+  "objectifs": [
+   "Distinguer études descriptives, corrélationnelles et causales",
+   "Comprendre les méthodes d'évaluation d'impact et la mesure",
+   "Connaître les enjeux éthiques de la recherche en éducation",
+   "Décrypter les affirmations d'efficacité et utiliser les résultats probants"
+  ],
+  "plan": [
+   "1. La recherche en éducation : définitions",
+   "2. Évaluer l'impact d'interventions éducatives",
+   "3. Considérations éthiques en recherche",
+   "4. Décrypter les affirmations d'efficacité et utiliser les résultats probants",
+   "5. Participer à une recherche expérimentale"
+  ],
+  "format": "Cours à votre rythme : courtes vidéos, étude de cas, interviews de professionnels de l'éducation, quiz continus (40 %) et quiz final (60 %).",
+  "public": "Enseignants, chefs d'établissement, cadres de l'éducation, chercheurs, étudiants et décideurs publics.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Pourquoi une corrélation entre deux variables ne prouve-t-elle pas un effet causal ?",
+    "o": [
+     "Les corrélations sont toujours inférieures à 0,5",
+     "Les corrélations ne s'appliquent qu'aux grands échantillons",
+     "La causalité ne peut jamais être étudiée",
+     "Un troisième facteur peut expliquer les deux variables"
+    ],
+    "a": 3
+   },
+   {
+    "q": "À quoi sert le groupe de contrôle dans une évaluation d'impact ?",
+    "o": [
+     "À augmenter le nombre de participants",
+     "À estimer ce qui se serait passé sans l'intervention",
+     "À recueillir l'avis des parents",
+     "À vérifier que les enseignants appliquent le programme"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce qu'un biais de sélection ?",
+    "o": [
+     "Les participants diffèrent des non-participants pour des raisons liées au résultat",
+     "Les élèves choisissent leurs options au lycée",
+     "Le comité choisit les projets financés",
+     "Le chercheur choisit lui-même les questions de l'enquête selon ses propres hypothèses"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que mesure la puissance statistique d'une étude ?",
+    "o": [
+     "La probabilité de détecter un effet s'il existe réellement",
+     "La notoriété de la revue de publication",
+     "Le nombre de variables mesurées",
+     "L'ampleur de l'effet du programme, mesurée en points de pourcentage de réussite"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Pourquoi exprime-t-on souvent les effets en éducation en fraction d'écart-type ?",
+    "o": [
+     "Pour rendre les effets plus impressionnants",
+     "Pour éviter de calculer une moyenne",
+     "Parce que les notes sont toujours sur 20",
+     "Pour comparer des effets mesurés avec des tests différents"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que désigne l'effet Hawthorne ?",
+    "o": [
+     "Les participants changent de comportement parce qu'ils se savent observés",
+     "Le groupe de contrôle copie les pratiques du groupe traité au cours de l'expérience",
+     "Les meilleurs élèves quittent l'étude",
+     "Les résultats s'améliorent naturellement avec l'âge"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sur quoi repose la méthode des doubles différences ?",
+    "o": [
+     "Comparer les élèves les plus forts et les plus faibles au sein d'un même établissement",
+     "Comparer deux tests passés le même jour",
+     "Calculer deux fois la moyenne de chaque groupe",
+     "Comparer l'évolution d'un groupe traité à celle d'un groupe non traité"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quand peut-on utiliser une régression sur discontinuité ?",
+    "o": [
+     "Quand on dispose d'une seule observation",
+     "Quand l'accès au programme dépend d'un seuil, comme une note limite",
+     "Quand le programme est arrêté en cours d'année",
+     "Quand tous les élèves reçoivent le programme au même moment, sans aucune exception"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Pourquoi pré-enregistrer une étude avant de la mener ?",
+    "o": [
+     "Pour réserver un créneau de publication",
+     "Pour obtenir automatiquement un financement",
+     "Pour limiter le choix des analyses après avoir vu les résultats",
+     "Pour garder les données confidentielles jusqu'à la fin de la période d'embargo"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Qu'est-ce qu'une méta-analyse ?",
+    "o": [
+     "L'analyse d'une seule étude par plusieurs chercheurs indépendants qui comparent leurs conclusions",
+     "Une étude menée sur les chercheurs eux-mêmes",
+     "Une synthèse statistique des résultats de plusieurs études",
+     "Un commentaire sur la méthode d'une étude"
+    ],
+    "a": 2
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 23 septembre 2027.",
+  "icon": "book",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "J-PAL Europe (PSL)",
+  "langImg": "",
+  "mediaId": "3126f7_52987bfb0c474866b3e978083c580c65~mv2.jpg"
+ },
+ {
+  "slug": "elearning-evaluer-politiques-publiques",
+  "short": "Évaluer les politiques publiques",
+  "titre": "Évaluer les politiques publiques : concepts et outils",
+  "cat": "E-learning · Économie et finance",
+  "organisme": "Cour des comptes (France)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/evaluer-les-politiques-publiques/",
+  "langue": "Français",
+  "duree": "8 h",
+  "rythme": "À votre rythme",
+  "attestation_officielle": "Badge de réussite gratuit délivré par FUN et la Cour des comptes si vous obtenez plus de 70 % au quiz final. Pas d'équivalence de diplôme ni de crédits ECTS.",
+  "accroche": "La Cour des comptes vous apprend à juger si une politique publique atteint vraiment ses objectifs.",
+  "description": "L'évaluation des politiques publiques vise à améliorer l'action publique, à éclairer le débat public et à engager la responsabilité des décideurs. Ce MOOC de la Cour des comptes présente ses principaux concepts et outils de façon concise et pratique : ce que l'on évalue, quand, comment, par qui et pourquoi. Il est illustré de nombreux exemples, d'interviews d'experts et de cas pratiques.",
+  "objectifs": [
+   "Caractériser une évaluation : son objet, son moment, ses étapes, ses acteurs et ses finalités",
+   "Juger de la qualité d'un indicateur de suivi de l'action publique",
+   "Mesurer les conséquences imputables à une action publique",
+   "Identifier les ressorts de succès ou d'échec et formuler des recommandations",
+   "Conduire une évaluation, du choix du sujet à la valorisation des résultats"
+  ],
+  "plan": [
+   "Qu'est-ce que l'évaluation des politiques publiques ?",
+   "Quels sont les outils de l'évaluation ?",
+   "Construire un indicateur de l'action publique",
+   "Quantifier le coût et les conséquences d'une action publique",
+   "Identifier les facteurs de succès ou d'échec",
+   "Conduire une évaluation en pratique : initiation, mise en œuvre et valorisation"
+  ],
+  "format": "Vidéos, interviews d'experts, quiz et cas pratiques, avec un livret du participant téléchargeable pour chaque module.",
+  "public": "Agents publics, élus, chercheurs, étudiants, membres d'ONG et toute personne intéressée par l'action publique. Aucun prérequis.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Comment définit-on le critère d'efficience dans une évaluation ?",
+    "o": [
+     "Le degré d'atteinte des objectifs fixés, quel qu'en soit le coût",
+     "L'adéquation des objectifs aux besoins de la population",
+     "La conformité des dépenses aux règles budgétaires",
+     "Le rapport entre les résultats obtenus et les ressources mobilisées"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel critère vérifie que les objectifs d'une politique répondent bien aux besoins identifiés ?",
+    "o": [
+     "La durabilité",
+     "La pertinence",
+     "L'efficience",
+     "La cohérence externe"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Depuis la révision constitutionnelle de 2008, quel article de la Constitution française confie à la Cour des comptes une mission d'assistance à l'évaluation des politiques publiques ?",
+    "o": [
+     "L'article 88-4",
+     "L'article 34",
+     "L'article 49-3",
+     "L'article 47-2"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Qu'est-ce qu'une évaluation ex ante ?",
+    "o": [
+     "Une évaluation menée longtemps après la fin du programme pour en mesurer les effets durables",
+     "Une enquête de satisfaction auprès des bénéficiaires",
+     "Une évaluation menée avant la mise en œuvre pour en anticiper les effets",
+     "Un audit de la régularité des comptes du programme"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Dans une chaîne de résultats, que vient juste après les « réalisations » (outputs) ?",
+    "o": [
+     "Les résultats, c'est-à-dire les effets à court terme sur les bénéficiaires",
+     "Les activités menées par l'administration",
+     "Les objectifs politiques initiaux",
+     "Les intrants, comme le budget et le personnel affectés à la mise en œuvre"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que désigne le « contrefactuel » ?",
+    "o": [
+     "Les faits contestés par les opposants à la politique",
+     "Le scénario le plus favorable prévu par le gouvernement",
+     "Ce qui se serait passé en l'absence de la politique évaluée",
+     "Les données erronées corrigées après publication"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi comparer simplement la situation avant et après une politique ne suffit-il pas à mesurer son impact ?",
+    "o": [
+     "La loi interdit ce type de comparaison",
+     "Les données d'avant sont toujours confidentielles et ne peuvent pas être utilisées",
+     "Les effets d'une politique sont toujours immédiats",
+     "D'autres facteurs ont pu évoluer en même temps et expliquer le changement"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Qu'est-ce qui distingue l'évaluation du contrôle ?",
+    "o": [
+     "L'évaluation juge la valeur et les effets d'une politique, le contrôle vérifie la conformité aux règles",
+     "Il n'y a aucune différence entre les deux",
+     "Le contrôle porte sur les effets, l'évaluation sur les procédures",
+     "L'évaluation est toujours réalisée par un juge"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle qualité attend-on d'un bon indicateur de suivi ?",
+    "o": [
+     "Il est pertinent, fiable, disponible à temps et compréhensible",
+     "Il est le plus complexe possible pour couvrir tous les cas",
+     "Il est choisi par le service évalué sans validation",
+     "Il ne change jamais de définition, même si l'objectif change"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Dans une analyse coût-bénéfice, que cherche-t-on à établir ?",
+    "o": [
+     "Le coût de la politique uniquement pour l'État",
+     "Si les bénéfices monétarisés de la politique dépassent ses coûts",
+     "Le nombre d'agents nécessaires pour la mettre en œuvre sur l'ensemble du territoire",
+     "La popularité de la mesure dans les sondages"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 10 mars 2027.",
+  "icon": "scale",
+  "certImg": "Badge FUN gratuit (70 %)",
+  "orgImg": "Cour des comptes",
+  "langImg": "Français",
+  "mediaId": "3126f7_9f0a5486d83b4eab9722be56424e4bfd~mv2.jpg"
+ },
+ {
+  "slug": "elearning-migrations-internationales",
+  "short": "Migrations internationales",
+  "titre": "Migrations internationales : comment les mobilités transforment les sociétés",
+  "cat": "E-learning · Humanitaire et développement",
+  "organisme": "Université de Liège (CEDEM)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/migrations-internationales-comment-les-mobilites-transforment-les-societes/",
+  "langue": "Français, sous-titres français et anglais",
+  "duree": "7 semaines · 14 h",
+  "rythme": "Environ 2 h par semaine",
+  "attestation_officielle": "Badge de réussite gratuit en fin de MOOC. Pas de certificat payant.",
+  "accroche": "Comprendre les migrations sans clichés : du départ à l'intégration, avec les chercheurs du CEDEM de Liège.",
+  "description": "Pourquoi les migrants partent-ils ? Comment voyagent-ils ? Comment s'intègrent-ils, et rentreront-ils un jour ? Ce MOOC de l'Université de Liège suit en 7 étapes le parcours des migrants, de la société d'origine à la société d'installation, pour donner les outils d'une réflexion critique et autonome sur un phénomène souvent controversé. Il mêle capsules vidéo, interviews d'experts et quiz avec retour.",
+  "objectifs": [
+   "Maîtriser les termes juridiques et usuels des migrations : réfugié, migrant, déplacé",
+   "Analyser les causes et les conséquences des mouvements migratoires",
+   "Déconstruire les stéréotypes les plus répandus",
+   "Comprendre l'intégration, le retour et le transnationalisme"
+  ],
+  "plan": [
+   "Module 1 : Définir les migrations internationales",
+   "Module 2 : Tendances : d'où part-on et pourquoi ?",
+   "Module 3 : Itinéraire et voyage : comment migre-t-on ?",
+   "Module 4 : Transit et étapes",
+   "Module 5 : Arrivée et installation",
+   "Module 6 : Intégration",
+   "Module 7 : Retour et transnationalisme"
+  ],
+  "format": "7 modules : capsules vidéo, interviews d'experts, quiz avec retour. Vidéos en français, sous-titres français et anglais.",
+  "public": "Étudiants, professionnels de l'humanitaire, du social et de l'action publique, journalistes et citoyens. Aucun prérequis.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Selon le Rapport sur les migrations dans le monde de l'OIM, combien y avait-il de migrants internationaux en 2020 ?",
+    "o": [
+     "Environ 28 millions",
+     "Environ 1 milliard",
+     "Environ 281 millions",
+     "Environ 80 millions"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel texte international définit le statut de réfugié ?",
+    "o": [
+     "La Convention de Montego Bay de 1982",
+     "La Convention de Genève de 1951",
+     "La Déclaration universelle des droits de l'homme de 1948",
+     "Le Pacte de Marrakech de 2018"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce qu'un déplacé interne ?",
+    "o": [
+     "Un réfugié réinstallé dans un pays tiers",
+     "Un étranger expulsé vers son pays d'origine",
+     "Une personne forcée de fuir qui reste à l'intérieur des frontières de son pays",
+     "Un migrant qui change de région pour un emploi saisonnier, sans quitter son pays"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Que dit le principe de non-refoulement ?",
+    "o": [
+     "On ne peut pas renvoyer une personne vers un pays où elle risque la persécution",
+     "Un réfugié doit rester dans le premier pays d'accueil",
+     "Un État ne peut refuser aucun visa de travail",
+     "Un migrant ne peut pas être contrôlé à la frontière s'il déclare vouloir demander l'asile"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vers où se dirigent majoritairement les migrants africains ?",
+    "o": [
+     "Vers l'Amérique du Nord",
+     "Vers l'Europe occidentale",
+     "Vers d'autres pays d'Afrique",
+     "Vers les pays du Golfe"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pour les pays à revenu faible et intermédiaire, que représentent les envois de fonds des migrants par rapport à l'aide publique au développement ?",
+    "o": [
+     "Un montant négligeable, moins de 5 % de l'aide publique",
+     "Un montant impossible à estimer faute de données",
+     "Un montant strictement égal à l'aide publique",
+     "Un montant nettement supérieur, plus de trois fois l'aide publique"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que désigne le transnationalisme en sociologie des migrations ?",
+    "o": [
+     "Le passage clandestin de plusieurs frontières",
+     "Le maintien par les migrants de liens actifs entre pays d'origine et pays d'installation",
+     "La naturalisation automatique des enfants de migrants nés dans le pays d'installation",
+     "L'abolition des frontières entre États voisins"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel accord de l'ONU, adopté en 2018, porte sur des migrations sûres, ordonnées et régulières ?",
+    "o": [
+     "Le Protocole de Kyoto",
+     "L'Accord de Paris",
+     "La Convention de Kampala",
+     "Le Pacte mondial de Marrakech"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel géographe a formulé dès les années 1880 des « lois des migrations » ?",
+    "o": [
+     "Ernst Georg Ravenstein",
+     "Thomas Malthus",
+     "Max Weber",
+     "Émile Durkheim"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Dans la théorie « push-pull », qu'est-ce qu'un facteur « pull » ?",
+    "o": [
+     "Un facteur d'attraction du pays de destination, comme l'emploi",
+     "Un facteur qui pousse au départ, comme un conflit",
+     "Un obstacle au voyage, comme le coût du passeur ou la fermeture des frontières",
+     "Une politique de retour volontaire"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 31 août 2027.",
+  "icon": "globe",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "Université de Liège",
+  "langImg": "Français, sous-titres anglais",
+  "mediaId": "3126f7_5465bcebb17b43fe9d5b92b9d0c5149a~mv2.jpg"
+ },
+ {
+  "slug": "elearning-techniques-irrigation",
+  "short": "Les techniques d'irrigation",
+  "titre": "Les techniques d'irrigation : gravitaire, aspersion, micro-irrigation",
+  "cat": "E-learning · Climat et environnement",
+  "organisme": "Université de Liège",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/les-techniques-dirrigation/",
+  "langue": "Français",
+  "duree": "6 modules · 24 h",
+  "rythme": "À votre rythme, accès libre",
+  "attestation_officielle": "Pas de badge ni de certificat : un quiz après chaque module pour tester votre compréhension. Le certificat HSA valide votre parcours.",
+  "accroche": "Irriguer mieux avec moins d'eau : les bases de l'irrigation, de la mer d'Aral au goutte-à-goutte.",
+  "description": "Ce cours de l'Université de Liège présente les concepts de base de l'irrigation : pourquoi irriguer et avec quelles conséquences, le continuum eau-sol-plante, puis les grandes familles de techniques (gravitaire, aspersion, micro-irrigation) et le choix de la bonne technique selon la situation. Des interviews d'acteurs de terrain et des exercices avec le modèle AquaCrop de la FAO ancrent les notions dans la pratique.",
+  "objectifs": [
+   "Comprendre pourquoi irriguer et les conséquences possibles",
+   "Expliquer les interactions entre la plante, le sol et l'eau",
+   "Connaître l'irrigation gravitaire, l'aspersion et la micro-irrigation",
+   "Choisir une technique adaptée à une situation donnée",
+   "Planifier une irrigation avec le modèle AquaCrop"
+  ],
+  "plan": [
+   "Module 1 : Pourquoi irriguer et quelles en sont les conséquences",
+   "Module 2 : Trois sphères en interaction : la plante, le sol et l'eau",
+   "Module 3 : L'irrigation gravitaire",
+   "Module 4 : L'irrigation par aspersion",
+   "Module 5 : La micro-irrigation",
+   "Module 6 : Quelle irrigation pour quelle situation ?"
+  ],
+  "format": "Vidéos de trois professeurs, interviews d'acteurs de terrain, exercices et quiz de fin de module. Sans forum ni animation.",
+  "public": "Étudiants en sciences de l'environnement, agriculteurs, agents de l'État et consultants en gestion de l'eau. Aucun prérequis.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant tous les modules et quiz terminés",
+  "quiz": [
+   {
+    "q": "Quelle part des prélèvements mondiaux d'eau douce est utilisée par l'agriculture, principalement pour l'irrigation ?",
+    "o": [
+     "Environ 40 %",
+     "Environ 20 %",
+     "Environ 70 %",
+     "Environ 95 %"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quelle culture irriguée a fortement contribué à l'assèchement de la mer d'Aral ?",
+    "o": [
+     "Le café",
+     "Le coton",
+     "La vigne",
+     "Le cacao"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quels fleuves alimentaient la mer d'Aral avant leur détournement pour l'irrigation ?",
+    "o": [
+     "L'Amou-Daria et le Syr-Daria",
+     "L'Indus et le Gange",
+     "Le Tigre et l'Euphrate",
+     "La Volga et l'Oural"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel organisme a développé le modèle AquaCrop de simulation du rendement en fonction de l'eau ?",
+    "o": [
+     "La FAO",
+     "La Banque mondiale",
+     "Le PNUD",
+     "L'OMS"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que désigne l'évapotranspiration ?",
+    "o": [
+     "L'eau stockée dans les tissus de la plante",
+     "La condensation de la rosée sur les feuilles",
+     "L'eau qui s'infiltre sous la zone des racines et rejoint la nappe phréatique",
+     "La perte d'eau combinée par évaporation du sol et transpiration des plantes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Comment calcule-t-on le besoin en eau d'une culture à partir de l'évapotranspiration de référence ET0 ?",
+    "o": [
+     "En ajoutant la pluie de l'année précédente à ET0",
+     "En soustrayant la réserve utile à ET0",
+     "En multipliant ET0 par un coefficient cultural Kc",
+     "En divisant ET0 par la surface irriguée"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quelle technique offre en général la meilleure efficience d'application de l'eau ?",
+    "o": [
+     "L'irrigation par sillons",
+     "La micro-irrigation (goutte-à-goutte)",
+     "L'aspersion par canon enrouleur",
+     "L'irrigation gravitaire par submersion"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel risque une irrigation mal drainée fait-elle courir aux sols en climat aride ?",
+    "o": [
+     "L'acidification par les pluies",
+     "La salinisation",
+     "L'enrichissement en matière organique",
+     "Le gel des horizons profonds"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Que mesure le SAR (taux d'adsorption du sodium) d'une eau d'irrigation ?",
+    "o": [
+     "Le risque de dégradation de la structure du sol par le sodium",
+     "La quantité de pesticides dissous",
+     "La teneur en nitrates de l'eau et le risque de pollution des nappes souterraines",
+     "La température de l'eau de pompage"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que désigne la réserve utile d'un sol ?",
+    "o": [
+     "L'eau souterraine inaccessible aux plantes",
+     "La pluie tombée pendant la saison de croissance",
+     "Le volume d'eau d'un barrage réservé à l'irrigation pendant la saison sèche",
+     "La quantité d'eau que le sol peut stocker et que les plantes peuvent extraire"
+    ],
+    "a": 3
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Cours en accès libre sur FUN MOOC jusqu'au 16 juin 2027.",
+  "icon": "drop",
+  "certImg": "Pas de certificat de la plateforme",
+  "orgImg": "Université de Liège",
+  "langImg": "Français",
+  "mediaId": "3126f7_57d07ca2b4c8458dbc7aca2a3122eb76~mv2.jpg"
+ },
+ {
+  "slug": "elearning-durabilite-aquaculture",
+  "short": "Durabilité de l'aquaculture",
+  "titre": "Durabilité des pêches et de l'aquaculture : parcours Aquaculture",
+  "cat": "E-learning · Climat et environnement",
+  "organisme": "L'Institut Agro Rennes-Angers (Pôle halieutique, mer et littoral)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/durabilite-des-peches-et-de-laquaculture-parcours-aquaculture/",
+  "langue": "Français",
+  "duree": "4 semaines · 5 h",
+  "rythme": "Environ 1 h 15 par semaine",
+  "attestation_officielle": "Badge « Aquaculture » gratuit si vous suivez le parcours de bout en bout. Pas de certificat payant.",
+  "accroche": "Élever du poisson sans abîmer les océans : les défis et solutions de l'aquaculture durable.",
+  "description": "Les secteurs de la pêche et de l'aquaculture font face à des défis nouveaux : conservation de la biodiversité, dérèglement climatique, sécurité alimentaire. Ce parcours du MOOC de L'Institut Agro porte sur l'aquaculture : ses spécificités, les besoins biologiques des espèces élevées, ses effets sur l'environnement et les moyens d'y remédier, et la gouvernance des espaces maritimes.",
+  "objectifs": [
+   "Appréhender l'aquaculture et ses spécificités",
+   "Comprendre les besoins biologiques des espèces élevées",
+   "Connaître les effets environnementaux de l'aquaculture et les solutions disponibles",
+   "Comprendre la gouvernance des espaces maritimes"
+  ],
+  "plan": [
+   "Semaine 1 : L'aquaculture aujourd'hui",
+   "Semaine 2 : Des élevages respectant les exigences des espèces",
+   "Semaine 3 : Effets et remédiation de l'aquaculture",
+   "Semaine 4 : Gouvernance des espaces maritimes"
+  ],
+  "format": "4 semaines de 5 à 6 vidéos d'environ 7 minutes, sous-titrées, avec supports de cours, quiz et mini-questionnaires.",
+  "public": "Grand public, étudiants et professionnels de la pêche, de l'aquaculture, de l'environnement et des politiques maritimes.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Selon le rapport SOFIA 2024 de la FAO, quelle évolution historique a-t-on observée en 2022 ?",
+    "o": [
+     "La consommation mondiale de poisson s'est effondrée",
+     "La pêche de capture a doublé en dix ans grâce aux nouvelles flottilles industrielles",
+     "L'aquaculture a dépassé la pêche de capture en production d'animaux aquatiques",
+     "L'aquaculture a reculé de moitié en Asie"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel pays est de loin le premier producteur aquacole mondial ?",
+    "o": [
+     "Le Sénégal",
+     "La Chine",
+     "Le Chili",
+     "La Norvège"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel pays est le premier producteur aquacole d'Afrique, notamment de tilapia ?",
+    "o": [
+     "L'Égypte",
+     "L'Afrique du Sud",
+     "Le Nigeria",
+     "Le Maroc"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Que mesure l'indice de conversion alimentaire en élevage ?",
+    "o": [
+     "La part de poissons qui survivent jusqu'à la récolte",
+     "La quantité d'oxygène consommée par kilo de poisson",
+     "Le prix de vente rapporté au coût de production",
+     "La quantité d'aliment nécessaire pour produire un kilo de poisson"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi l'usage de farines et d'huiles de poisson dans l'aliment pose-t-il un problème de durabilité ?",
+    "o": [
+     "Il est interdit dans l'Union européenne",
+     "Il rend la chair des poissons d'élevage toxique pour les consommateurs réguliers",
+     "Il augmente la température de l'eau des bassins",
+     "Il exerce une pression sur les stocks de poissons sauvages"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que désigne l'aquaculture multitrophique intégrée (AMTI) ?",
+    "o": [
+     "La culture de poissons dans des rizières uniquement",
+     "L'élevage de poissons génétiquement modifiés",
+     "L'élevage combiné d'espèces dont les déchets des unes nourrissent les autres",
+     "L'élevage d'une seule espèce à très haute densité"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi l'élevage de bivalves comme les moules et les huîtres est-il considéré comme peu impactant ?",
+    "o": [
+     "Ils sont élevés uniquement en eau douce",
+     "Ils ne rejettent aucun déchet organique et peuvent être élevés à n'importe quelle densité",
+     "Ils se reproduisent sans intervention humaine",
+     "Ils filtrent l'eau et ne nécessitent pas d'aliment ajouté"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel effet environnemental peut provoquer un excès de rejets azotés et phosphorés d'élevage ?",
+    "o": [
+     "La baisse de la température de l'eau",
+     "L'eutrophisation du milieu",
+     "La désalinisation de l'eau de mer",
+     "La disparition des courants marins"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce qu'un système d'aquaculture en recirculation (RAS) ?",
+    "o": [
+     "Un élevage extensif en étangs sans renouvellement d'eau, alimenté par la pluie",
+     "Un repeuplement des rivières par des alevins",
+     "Un élevage où l'eau est filtrée et réutilisée en circuit fermé",
+     "Un élevage en cages flottantes en haute mer"
+    ],
+    "a": 2
+   },
+   {
+    "q": "À quoi sert la planification spatiale maritime ?",
+    "o": [
+     "À fixer le prix du poisson sur les marchés",
+     "À répartir les usages de la mer entre activités pour limiter les conflits et les impacts",
+     "À tracer les routes des navires de pêche industrielle",
+     "À délimiter les frontières maritimes entre États et leurs zones économiques exclusives"
+    ],
+    "a": 1
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 28 février 2027.",
+  "icon": "fish",
+  "certImg": "Badge FUN gratuit",
+  "orgImg": "L'Institut Agro Rennes-Angers",
+  "langImg": "Français",
+  "mediaId": "3126f7_749ff901bf8d42368962420091a3d5b8~mv2.jpg"
+ },
+ {
+  "slug": "elearning-precarites-alimentaires",
+  "short": "Les précarités alimentaires",
+  "titre": "Les précarités alimentaires : agir pour une alimentation digne et durable",
+  "cat": "E-learning · Humanitaire et développement",
+  "organisme": "Centre national de la fonction publique territoriale (CNFPT)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/les-precarites-alimentaires/",
+  "langue": "Français",
+  "duree": "4 semaines · 12 h",
+  "rythme": "Environ 3 h par semaine",
+  "attestation_officielle": "Badge de réussite gratuit délivré par FUN et le CNFPT si vous obtenez plus de 50 % à l'ensemble des 4 quiz. Pas d'équivalence de diplôme.",
+  "accroche": "Comprendre la précarité alimentaire et les réponses possibles, au-delà de la seule aide alimentaire.",
+  "description": "La précarité alimentaire : de quoi s'agit-il, qui est concerné, et quelles réponses y apporter ? Ce MOOC du CNFPT donne la parole à des agents territoriaux et de l'État, des associations, des chercheurs et des personnes directement concernées. Il présente la diversité des dispositifs existants, leurs intérêts et leurs limites, et ouvre des pistes pour une approche plus large et moins seulement curative de l'accès de toutes et tous à une alimentation durable.",
+  "objectifs": [
+   "Définir la précarité alimentaire dans ses multiples dimensions",
+   "Connaître l'histoire, les acteurs et les dispositifs de lutte contre la précarité alimentaire",
+   "Identifier les intérêts et les limites de ces dispositifs",
+   "Proposer des pistes d'action adaptées à votre périmètre"
+  ],
+  "plan": [
+   "Séance 1 : Définition, caractérisation et mesure de la précarité alimentaire",
+   "Séance 2 : La lutte contre la précarité alimentaire : histoire, acteurs, dispositifs",
+   "Séance 3 : Améliorer le système d'aide",
+   "Séance 4 : Adopter une approche systémique"
+  ],
+  "format": "4 séances avec interviews d'experts, clips animés, activités interactives et quiz.",
+  "public": "Agents des collectivités et de l'État, acteurs associatifs et humanitaires, étudiants et chercheurs.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Selon la définition de la FAO issue du Sommet mondial de l'alimentation de 1996, combien de dimensions compte la sécurité alimentaire ?",
+    "o": [
+     "Deux : production et consommation",
+     "Trois : prix, quantité et qualité",
+     "Cinq : terre, eau, énergie, travail et capital",
+     "Quatre : disponibilité, accès, utilisation et stabilité"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Que mesure l'échelle FIES de la FAO ?",
+    "o": [
+     "Le prix moyen d'un panier alimentaire",
+     "L'insécurité alimentaire vécue, à partir des expériences déclarées par les personnes",
+     "La quantité de calories produites par habitant",
+     "Le nombre de repas distribués chaque année par les associations d'aide alimentaire"
+    ],
+    "a": 1
+   },
+   {
+    "q": "En quelle année Coluche a-t-il fondé les Restos du cœur ?",
+    "o": [
+     "1985",
+     "2005",
+     "1968",
+     "1995"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle loi française de 2016 interdit aux grandes surfaces de détruire les invendus alimentaires consommables ?",
+    "o": [
+     "La loi Garot",
+     "La loi Egalim 2",
+     "La loi Sapin",
+     "La loi Evin"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel article du Pacte international relatif aux droits économiques, sociaux et culturels consacre le droit à l'alimentation ?",
+    "o": [
+     "L'article 25",
+     "L'article 1er",
+     "L'article 11",
+     "L'article 3"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Pourquoi parle-t-on de précarité alimentaire plutôt que de simple pauvreté ?",
+    "o": [
+     "Elle désigne la famine dans les pays du Sud",
+     "Elle couvre aussi la qualité, le choix, la régularité et la dimension sociale de l'alimentation",
+     "Elle ne concerne que les personnes sans domicile",
+     "Elle se mesure uniquement par le revenu, sous le seuil de 60 % du revenu médian"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'est-ce qu'une épicerie sociale ou solidaire ?",
+    "o": [
+     "Une plateforme de dons en ligne entre particuliers",
+     "Un lieu où des personnes en difficulté achètent des produits à prix réduit en choisissant elles-mêmes",
+     "Une épicerie réservée aux agents publics, financée par les comités d'entreprise des collectivités",
+     "Un supermarché qui ne vend que des produits bio"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quel principe le projet de « sécurité sociale de l'alimentation » propose-t-il ?",
+    "o": [
+     "Une allocation universelle pour des aliments conventionnés, financée par des cotisations",
+     "La fermeture des banques alimentaires",
+     "La suppression de la TVA sur tous les produits alimentaires, compensée par une taxe carbone",
+     "La distribution gratuite de colis par l'armée"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle critique majeure adresse-t-on au modèle d'aide alimentaire distributive ?",
+    "o": [
+     "Il coûte plus cher que tous les autres dispositifs publics de lutte contre la pauvreté",
+     "Il ne s'appuie jamais sur des bénévoles",
+     "Il est interdit par le droit européen",
+     "Il laisse peu de choix aux personnes et peut porter atteinte à leur dignité"
+    ],
+    "a": 3
+   },
+   {
+    "q": "En quelle année la première banque alimentaire française a-t-elle été créée ?",
+    "o": [
+     "2010",
+     "1945",
+     "1984",
+     "1992"
+    ],
+    "a": 2
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 24 décembre 2027.",
+  "icon": "plate",
+  "certImg": "Badge FUN gratuit (50 %)",
+  "orgImg": "CNFPT",
+  "langImg": "Français",
+  "mediaId": "3126f7_3917ce266faa47fbaa173c75f91af596~mv2.jpg"
+ },
+ {
+  "slug": "elearning-comprendre-climat-rechauffement",
+  "short": "Comprendre le climat et son réchauffement",
+  "titre": "Tout comprendre sur le climat et son réchauffement",
+  "cat": "E-learning · Climat et environnement",
+  "organisme": "Université de Liège (Laboratoire de climatologie)",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/tout-comprendre-sur-le-climat-et-son-rechauffement/",
+  "langue": "Français",
+  "duree": "6 semaines · 10 h",
+  "rythme": "Environ 1 h 45 par semaine",
+  "attestation_officielle": "Badge de fin de cours gratuit si votre note moyenne atteint au moins 50 %. Pas de certificat payant.",
+  "accroche": "Effet de serre, mesures, climats passés et futurs : la climatologie expliquée simplement par l'ULiège.",
+  "description": "Qu'est-ce que le climat ? Qu'est-ce que l'effet de serre ? Comment mesure-t-on et simule-t-on le climat ? Comment a-t-il varié et comment va-t-il varier ? Ce MOOC du laboratoire de climatologie de l'Université de Liège répond simplement à ces questions, déconstruit les idées reçues et aborde les conséquences du réchauffement ainsi que les solutions d'adaptation et d'atténuation.",
+  "objectifs": [
+   "Maîtriser les bases de la climatologie",
+   "Comprendre les concepts clés : effet de serre, bilan radiatif, rétroactions",
+   "Expliquer les évolutions passées du climat",
+   "Anticiper ses évolutions futures et les solutions possibles"
+  ],
+  "plan": [
+   "Séquence 1 : Définitions et concepts clés",
+   "Séquence 2 : Décrire, mesurer et simuler le climat",
+   "Séquence 3 : L'évolution du climat",
+   "Séquence 4 : Les conséquences du réchauffement",
+   "Séquence 5 : Adaptation, politiques, transition et résilience"
+  ],
+  "format": "6 séquences de capsules vidéo suivies d'exercices, avec des intervenants spécialistes.",
+  "public": "Élèves du secondaire, étudiants, enseignants, chercheurs, salariés du public et du privé et curieux. Aucun prérequis.",
+  "preuve": "votre badge numérique FUN MOOC, ou votre page « Progression » montrant tous les quiz validés",
+  "quiz": [
+   {
+    "q": "Sans effet de serre naturel, quelle serait la température moyenne à la surface de la Terre ?",
+    "o": [
+     "Environ 0 °C",
+     "Environ −60 °C",
+     "Environ +5 °C",
+     "Environ −18 °C"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel est le principal gaz à effet de serre naturel de l'atmosphère, en contribution à l'effet de serre ?",
+    "o": [
+     "La vapeur d'eau",
+     "Le méthane",
+     "Le protoxyde d'azote",
+     "L'ozone"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quelle était la concentration de CO2 dans l'atmosphère avant l'ère industrielle ?",
+    "o": [
+     "Environ 180 ppm",
+     "Environ 1 000 ppm",
+     "Environ 280 ppm",
+     "Environ 420 ppm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Où Charles David Keeling a-t-il lancé en 1958 la célèbre série de mesures continues du CO2 ?",
+    "o": [
+     "À l'observatoire du Mauna Loa, à Hawaï",
+     "Au large des îles Kerguelen",
+     "Au sommet du mont Blanc",
+     "À la station antarctique de Vostok"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sur combien d'années la carotte de glace EPICA (Dôme C) a-t-elle permis de reconstituer le climat ?",
+    "o": [
+     "Environ 8 000 ans",
+     "Environ 800 000 ans",
+     "Environ 80 millions d'années",
+     "Environ 2 000 ans"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Qu'expliquent les cycles de Milankovitch ?",
+    "o": [
+     "Les cycles de 11 ans des taches solaires qui font varier fortement l'énergie reçue",
+     "Le phénomène El Niño",
+     "Les éruptions volcaniques majeures",
+     "L'alternance des glaciations par les variations de l'orbite terrestre"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Sur quelle durée minimale l'Organisation météorologique mondiale calcule-t-elle une normale climatique ?",
+    "o": [
+     "100 ans",
+     "10 ans",
+     "1 an",
+     "30 ans"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Pourquoi la fonte de la banquise arctique accélère-t-elle le réchauffement ?",
+    "o": [
+     "La fonte libère de grandes quantités de méthane marin",
+     "La glace claire réfléchit le soleil ; l'océan sombre qui la remplace l'absorbe davantage",
+     "La banquise produisait de l'oxygène qui refroidissait l'air au-dessus de l'océan Arctique",
+     "L'eau douce de fonte réchauffe directement l'air"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quelle conséquence directe de la hausse du CO2 menace les coraux et les coquillages ?",
+    "o": [
+     "La salinisation des océans",
+     "L'acidification des océans",
+     "Le refroidissement des eaux profondes",
+     "La baisse du niveau des mers"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Que signifie atteindre la neutralité carbone ?",
+    "o": [
+     "Équilibrer les émissions restantes par des absorptions équivalentes",
+     "Planter un arbre pour chaque habitant",
+     "Compenser uniquement les émissions des transports",
+     "Supprimer totalement toute émission humaine de CO2 dès demain, sans aucune compensation"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 30 avril 2027.",
+  "icon": "sun",
+  "certImg": "Badge FUN gratuit (50 %)",
+  "orgImg": "Université de Liège",
+  "langImg": "Français",
+  "mediaId": "3126f7_e87e57250ca64d68b1763abe1e3c15a1~mv2.jpg"
+ },
+ {
+  "slug": "elearning-informer-biodiversite",
+  "short": "Bien informer sur la biodiversité",
+  "titre": "Bien informer sur la biodiversité : le MOOC des médias",
+  "cat": "E-learning · Climat et environnement",
+  "organisme": "Reporters d'Espoirs et IJBA, avec l'Université Paris-Saclay",
+  "plateforme": "FUN MOOC",
+  "url": "https://www.fun-mooc.fr/fr/cours/bien-informer-sur-la-biodiversite-le-mooc/",
+  "langue": "Français",
+  "duree": "4 chapitres · 3 h",
+  "rythme": "À votre rythme",
+  "attestation_officielle": "Formation de culture générale : pas de badge ni de certificat, un test d'auto-évaluation par chapitre. Le certificat HSA valide votre parcours.",
+  "accroche": "Communiquer la science de la biodiversité avec rigueur et sans catastrophisme : sources, formats, journalisme de solutions.",
+  "description": "La biodiversité reste peu et mal traitée par les médias. Proposé par Reporters d'Espoirs et l'Institut de journalisme Bordeaux Aquitaine (IJBA), ce MOOC donne aux journalistes, communicants, chercheurs et citoyens les outils pour s'emparer du sujet : définition de la biodiversité, causes de sa crise, usage des sources scientifiques, journalisme de solutions, choix des formats et organisation du travail.",
+  "objectifs": [
+   "Définir la biodiversité et son importance pour nos sociétés",
+   "Expliquer les causes de la crise de la biodiversité",
+   "S'appuyer sur des sources scientifiques fiables",
+   "Appliquer le journalisme de solutions et diversifier les formats",
+   "Organiser son travail pour traiter le sujet dans la durée"
+  ],
+  "plan": [
+   "Chapitre 1 : La biodiversité est mal traitée par les médias, mais ce n'est pas une fatalité",
+   "Chapitre 2 : La biodiversité, est-ce si important que ça ?",
+   "Chapitre 3 : Techniques et bonnes pratiques : sources scientifiques, journalisme de solutions, formats, pitch",
+   "Chapitre 4 : L'organisation, un point clé"
+  ],
+  "format": "4 chapitres en 12 parties, avec cas concrets, témoignages et un test d'auto-évaluation à la fin de chaque chapitre.",
+  "public": "Journalistes, communicants scientifiques, chercheurs qui vulgarisent, étudiants et citoyens intéressés par l'environnement.",
+  "preuve": "votre page « Progression » sur FUN MOOC montrant tous les modules et quiz terminés",
+  "quiz": [
+   {
+    "q": "Selon l'évaluation mondiale de l'IPBES publiée en 2019, combien d'espèces animales et végétales sont menacées d'extinction ?",
+    "o": [
+     "Environ 500",
+     "Environ 100 millions",
+     "Environ 1 million",
+     "Environ 10 000"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel organisme est souvent présenté comme le « GIEC de la biodiversité » ?",
+    "o": [
+     "L'IPBES",
+     "L'UICN",
+     "Le WWF",
+     "L'UNESCO"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Selon l'IPBES, quelle est la première cause directe d'érosion de la biodiversité ?",
+    "o": [
+     "Le changement d'usage des terres et des mers",
+     "Le tourisme de masse",
+     "La pollution lumineuse",
+     "Les espèces exotiques envahissantes transportées par le commerce mondial"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quel objectif phare fixe le cadre mondial de Kunming-Montréal adopté en 2022 ?",
+    "o": [
+     "Planter mille milliards d'arbres d'ici 2050",
+     "Interdire toute pêche en haute mer dès 2025",
+     "Protéger au moins 30 % des terres et des mers d'ici 2030",
+     "Diviser par deux la population de grands prédateurs"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quels sont les trois niveaux classiques de la biodiversité ?",
+    "o": [
+     "La faune terrestre, marine et aérienne",
+     "La diversité génétique, la diversité des espèces et la diversité des écosystèmes",
+     "Les espèces communes, rares et disparues",
+     "Les animaux, les végétaux et les champignons"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Selon le rapport Planète Vivante 2024 du WWF, de combien la taille moyenne des populations d'animaux sauvages suivies a-t-elle baissé depuis 1970 ?",
+    "o": [
+     "De 30 %",
+     "De 7 %",
+     "De 99 %",
+     "De 73 %"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Qu'est-ce que le journalisme de solutions ?",
+    "o": [
+     "Un journalisme qui ignore les problèmes pour rester positif et rassurer son public",
+     "La publication de communiqués d'ONG sans vérification",
+     "Une publicité pour des produits écologiques",
+     "Un traitement rigoureux de réponses concrètes à un problème, avec leurs résultats et leurs limites"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quel outil de l'UICN classe les espèces selon leur risque d'extinction ?",
+    "o": [
+     "Le Livre blanc des espèces",
+     "La Liste verte des aires protégées",
+     "La Liste rouge",
+     "L'Indice Planète Vivante"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Quel service rendu par la nature est souvent cité pour l'agriculture ?",
+    "o": [
+     "La production de pétrole par les forêts",
+     "La régulation des prix agricoles par les oiseaux",
+     "La fabrication d'engrais par les volcans",
+     "La pollinisation des cultures par les insectes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Quelle précaution prendre avec une étude scientifique non encore relue par les pairs (preprint) ?",
+    "o": [
+     "La présenter comme préliminaire et la croiser avec d'autres sources",
+     "La présenter comme une vérité établie dès lors qu'elle est citée par plusieurs médias",
+     "Attendre dix ans avant d'en parler",
+     "Ne jamais citer ses auteurs"
+    ],
+    "a": 0
+   }
+  ],
+  "sessionTexte": "Session HSA : du 5 janvier au 15 février 2027.",
+  "dispoTexte": "Inscriptions ouvertes sur FUN MOOC jusqu'au 14 mars 2027.",
+  "icon": "tree",
+  "certImg": "Pas de certificat de la plateforme",
+  "orgImg": "Reporters d'Espoirs et IJBA",
+  "langImg": "Français",
+  "mediaId": "3126f7_d577ec59ff7f4b6f87005f424073749c~mv2.jpg"
+ }
+]
