@@ -308,6 +308,11 @@
   .chrono.grand { max-width: 620px; margin: 0 auto 28px; text-align: center; }
   .chrono.grand .cases b { font-size: clamp(28px, 7vw, 44px); }
   .maquette-note { position: relative; z-index: 30; margin: 12px auto 0; max-width: 1120px; padding: 10px 16px; border-radius: 14px; background: #ffcc00; color: #230e02; font-size: 14px; font-weight: 600; text-align: center; }
+
+  /* Vitrine (cadre Wix) : le fond et la barre suivent l'écran comme dans la maquette */
+  html.vitrine body { position: relative; }
+  html.vitrine .ciel, html.vitrine .grain { position: absolute; inset: auto; left: 0; right: 0; top: 0; height: 100vh; }
+  html.vitrine .top { position: relative; top: auto; will-change: transform; }
 </style>
 </head>
 <body>
@@ -866,6 +871,59 @@ $("#envoyer").addEventListener("click", async () => {
   envoyer(d);
   attente = setTimeout(() => finir(false), 25000);
 });
+</script>
+<script>
+/* Vitrine : dans le cadre Wix, reproduit le fond fixe (dégradés, halos, petits points) et la barre vitrée collante de la maquette,
+   et affiche sur mobile la page à la largeur de la maquette (390 px). */
+(function () {
+  var racine = document.documentElement;
+  racine.classList.add("vitrine");
+  var S = window.innerWidth <= 340 ? window.innerWidth / 390 : 1;
+  var hote = document.body, ech = null;
+  if (S < 1) {
+    ech = document.createElement("div");
+    ech.id = "echelle";
+    ech.style.cssText = "width:390px;position:absolute;left:0;top:0;transform:scale(" + S + ");transform-origin:0 0;";
+    Array.prototype.slice.call(document.body.childNodes).forEach(function (n) { if (n.tagName !== "SCRIPT") ech.appendChild(n); });
+    document.body.appendChild(ech);
+    document.body.style.overflow = "hidden";
+    hote = ech;
+  }
+  var ciel = document.querySelector(".ciel"), grain = document.querySelector(".grain"), barre = document.querySelector(".top");
+  function hauteur() { return ech ? Math.ceil(ech.offsetHeight * S) : document.documentElement.scrollHeight; }
+  if (ech) {
+    var fixer = function () { document.body.style.height = hauteur() + "px"; };
+    fixer();
+    if (window.ResizeObserver) new ResizeObserver(fixer).observe(ech);
+  }
+  var hautBarre = (barre.getBoundingClientRect().top - hote.getBoundingClientRect().top) / S;
+  var vis = { t: 0, b: window.innerHeight };
+  function appliquer() {
+    var t = vis.t / S, h = Math.max(1, vis.b - vis.t) / S;
+    [ciel, grain].forEach(function (e) { if (e) { e.style.top = t + "px"; e.style.height = h + "px"; } });
+    var d = Math.max(0, t + 12 - hautBarre);
+    barre.style.transform = d ? "translateY(" + d + "px)" : "";
+  }
+  appliquer();
+  if (!window.IntersectionObserver) return;
+  var vus = new Map(), seuils = [];
+  for (var i = 0; i <= 100; i++) seuils.push(i / 100);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRect.height > 0) vus.set(e.target, e.intersectionRect); else vus.delete(e.target);
+    });
+    var t = Infinity, b = -Infinity;
+    vus.forEach(function (r) { t = Math.min(t, r.top); b = Math.max(b, r.bottom); });
+    if (t < Infinity) { vis = { t: t, b: b }; appliquer(); }
+  }, { threshold: seuils });
+  var H = hauteur(), pas = 100;
+  for (var y = 0; y < H; y += pas) {
+    var s = document.createElement("div");
+    s.style.cssText = "position:absolute;left:0;width:1px;opacity:0;pointer-events:none;top:" + y + "px;height:" + Math.min(pas, H - y) + "px";
+    document.body.appendChild(s);
+    io.observe(s);
+  }
+})();
 </script>
 </body>
 </html>
