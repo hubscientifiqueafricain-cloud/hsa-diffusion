@@ -275,6 +275,12 @@
 
 <script>
 /* Réglages à adapter */
+const LOGO_HSA_URL = "https://static.wixstatic.com/media/3126f7_68ad3f51c2864cc3a493097d03a6013c~mv2.png/v1/crop/x_0,y_383,w_2000,h_1233/fill/w_440,h_206,al_c,q_90/logo-hsa.png";
+let logoData = null;
+function chargerLogo() {
+  if (logoData) return Promise.resolve(logoData);
+  return fetch(LOGO_HSA_URL, { headers: { Accept: "image/png" } }).then(r => r.blob()).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => { logoData = fr.result; res(logoData); }; fr.readAsDataURL(b); })).catch(() => null);
+}
 const LIEN_PASS = "https://www.hubscientifiqueafricain.com/tarifs";
 const WHATSAPP_HSA = "2250707892970";
 
@@ -429,6 +435,7 @@ function compute() {
 function color(p) { return p >= 67 ? "var(--vert)" : p >= 40 ? "var(--orange)" : "var(--rouge)"; }
 
 function renderResult() {
+  chargerLogo();
   const r = result;
   $("r-hello").textContent = profil.prenom + ", voici ta Boussole de valorisation";
   $("gauge").style.setProperty("--p", r.score);
@@ -464,7 +471,8 @@ function sendToSite() {
 
 $("btn-restart").onclick = () => { answers.fill(null); cur = 0; show("s-profil"); };
 
-$("btn-pdf").onclick = () => {
+$("btn-pdf").onclick = async () => {
+  const logo = await chargerLogo();
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 16, CW = W - 2 * M;
@@ -485,6 +493,7 @@ $("btn-pdf").onclick = () => {
 
   doc.setFillColor.apply(doc, brun);
   doc.rect(0, 0, W, 42, "F");
+  if (logo) try { doc.addImage(logo, "PNG", W - M - 34, 9, 34, 15.9); } catch (e) {}
   doc.setTextColor.apply(doc, jaune);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
