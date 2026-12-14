@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boussole de valorisation HSA : diagnostic gratuit de ta recherche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --nuit: #160801; --brun: #230e02; --or: #ffcc00; --or-2: #ffb347;
+    --texte: #fbf4ea; --doux: #d9c6b0; --pale: #a8927c;
+    --verre: rgba(255,255,255,.07); --verre-fort: rgba(255,255,255,.12); --bord: rgba(255,255,255,.16);
+    --ok: #4ade80; --vert: #4ade80; --orange: #fb923c; --rouge: #f87171;
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; font-family: var(--body); color: var(--texte); background: #120601; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .ciel { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #3b1a07 0%, #1d0b02 55%, #120601 100%); pointer-events: none; }
+  .ciel i { position: absolute; border-radius: 50%; filter: blur(90px); animation: flotte 18s ease-in-out infinite alternate; }
+  .ciel i:nth-child(1) { width: 520px; height: 520px; background: #ffcc00; top: -200px; right: -140px; opacity: .26; }
+  .ciel i:nth-child(2) { width: 420px; height: 420px; background: #c2410c; top: 35%; left: -220px; opacity: .33; animation-duration: 22s; }
+  .ciel i:nth-child(3) { width: 380px; height: 380px; background: #ffb347; bottom: -180px; right: 8%; opacity: .2; animation-duration: 26s; }
+  @keyframes flotte { to { transform: translate3d(40px, 60px, 0) scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .ciel i { animation: none; } }
+  .grain { position: fixed; inset: 0; z-index: 0; opacity: .05; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 3px 3px; pointer-events: none; }
+  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 34px 20px 40px; }
+  .verre { background: var(--verre); border: 1px solid var(--bord); border-radius: 22px; backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+  a { color: inherit; }
+  .hidden { display: none !important; }
+
+  /* Accueil : texte + formulaire */
+  .accueil { display: grid; grid-template-columns: 1fr 1.02fr; gap: 40px; align-items: start; }
+  .pastille { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; background: var(--verre-fort); border: 1px solid var(--bord); margin-bottom: 20px; }
+  .pastille .pt { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(74,222,128,.22); flex: 0 0 auto; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 16px; text-wrap: balance; }
+  .or { background: linear-gradient(120deg, var(--or), var(--or-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 17px; color: var(--doux); margin: 0 0 24px; max-width: 52ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--verre); border: 1px solid var(--bord); }
+  .chip svg { color: var(--or); }
+  .etapes { display: grid; gap: 12px; }
+  .etape { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; }
+  .etape .num { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, var(--or), var(--or-2)); color: var(--brun); font-weight: 800; flex: 0 0 auto; }
+  .etape b { display: block; font-size: 15px; }
+  .etape span { color: var(--doux); font-size: 14px; }
+
+  /* Cartes */
+  .card { padding: 26px; margin-bottom: 18px; }
+  .centre { max-width: 780px; margin: 0 auto; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -.01em; }
+  .card-titre { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .card-titre .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--or), var(--or-2)); color: var(--brun); flex: 0 0 auto; }
+  .card-titre h2 { margin: 0; }
+  .sous { color: var(--doux); font-size: 14px; margin: 0 0 6px; }
+
+  /* Formulaire */
+  label.field { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; color: var(--texte); }
+  input[type=text], input[type=email], input[type=tel], select {
+    width: 100%; padding: 13px 14px; font: 500 16px var(--body); color: var(--texte);
+    background: rgba(0,0,0,.22); border: 1px solid var(--bord); border-radius: 14px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  input::placeholder { color: var(--pale); }
+  input:focus, select:focus { border-color: var(--or); box-shadow: 0 0 0 4px rgba(255,204,0,.18); background: rgba(0,0,0,.3); }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  select option { background: #2a1004; color: var(--texte); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+
+  /* Boutons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px 24px; font: 700 16px var(--body); text-decoration: none; text-align: center; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:focus-visible, .opt:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn-main { background: linear-gradient(135deg, var(--or), var(--or-2)); color: var(--brun); box-shadow: 0 10px 30px rgba(255,204,0,.32); }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,204,0,.45); }
+  .btn-dark, .btn-ghost { background: var(--verre-fort); color: var(--texte); border: 1px solid var(--bord); }
+  .btn-dark:hover, .btn-ghost:hover { background: rgba(255,255,255,.18); }
+  .btn-wa { background: #25d366; color: #06290f; }
+  .btn-wa:hover { transform: translateY(-2px); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .row .btn { flex: 1 1 220px; }
+  .err { color: #fecaca; background: rgba(248,113,113,.14); border: 1px solid rgba(248,113,113,.35); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 14px; display: none; }
+  .small { font-size: 13px; color: var(--pale); margin: 14px 0 0; }
+
+  /* Quiz */
+  .progress { height: 8px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--or), var(--or-2)); width: 0; transition: width .35s; box-shadow: 0 0 16px rgba(255,204,0,.6); }
+  .step-info { font-size: 13px; color: var(--doux); margin-bottom: 16px; font-weight: 600; letter-spacing: .02em; }
+  .q { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 2.6vw, 26px); line-height: 1.25; margin-bottom: 18px; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 15px 18px; margin-bottom: 10px; border: 1px solid var(--bord); border-radius: 16px; background: rgba(255,255,255,.05); font: 500 16px var(--body); cursor: pointer; color: var(--texte); transition: border-color .2s, background .2s, transform .15s; }
+  .opt::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--pale); flex: 0 0 auto; transition: all .2s; }
+  .opt:hover { border-color: rgba(255,204,0,.6); background: rgba(255,204,0,.08); transform: translateX(3px); }
+  .opt.sel { border-color: var(--or); background: rgba(255,204,0,.14); font-weight: 700; }
+  .opt.sel::before { border-color: var(--or); background: var(--or); box-shadow: inset 0 0 0 3px #3a1a08; }
+
+  /* Résultats */
+  .score-box { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .gauge { width: 140px; height: 140px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--or) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); flex: 0 0 auto; box-shadow: 0 0 40px rgba(255,204,0,.25); }
+  .gauge div { width: 108px; height: 108px; border-radius: 50%; background: #23100470; background: #2a1205; display: grid; place-items: center; font-family: var(--display); font-size: 36px; font-weight: 800; color: var(--or); }
+  .statut { font-family: var(--display); font-size: 24px; font-weight: 800; margin: 0; }
+  .statut-desc { margin: 6px 0 0; color: var(--doux); }
+  .dim { margin: 12px 0; }
+  .dim .lab { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; }
+  .bar { height: 10px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar span { display: block; height: 100%; border-radius: 99px; }
+  ul.reco { padding-left: 20px; margin: 8px 0 0; color: var(--doux); }
+  ul.reco li { margin-bottom: 10px; }
+  ul.reco b { color: var(--texte); }
+  .voie { border-left: 3px solid var(--or); padding: 12px 14px; margin-bottom: 10px; background: rgba(255,204,0,.07); border-radius: 0 14px 14px 0; color: var(--doux); }
+  .voie b { color: var(--texte); }
+  .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plan div { background: rgba(255,255,255,.06); border: 1px solid var(--bord); border-radius: 16px; padding: 14px; font-size: 14px; color: var(--doux); }
+  .plan h3 { margin: 0 0 8px; font-size: 15px; color: var(--or); }
+  .cta { padding: 28px; margin-bottom: 18px; border-radius: 22px; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(255,204,0,.16), rgba(194,65,12,.18)); border: 1px solid rgba(255,204,0,.35); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .cta h2 { color: var(--texte); }
+  .cta p { color: var(--doux); margin: 0 0 6px; }
+  .cta ul { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
+  .cta li { display: flex; gap: 10px; align-items: flex-start; }
+  .cta li::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .price { font-family: var(--display); font-size: 30px; font-weight: 800; color: var(--or); }
+  .price span { font-family: var(--body); font-size: 16px; font-weight: 600; color: var(--texte); }
+  .cta .small { color: var(--doux); }
+
+  @media (max-width: 900px) {
+    .accueil { grid-template-columns: 1fr; gap: 26px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 22px 14px 30px; }
+    .grid2, .plan { grid-template-columns: 1fr; }
+    .card, .cta { padding: 20px; }
+    .lead { font-size: 16px; }
+    .pastille { font-size: 13px; }
+    .etapes { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ciel" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- Étape 1 : profil -->
+  <section id="s-profil" class="accueil">
+    <div class="intro">
+      <span class="pastille"><span class="pt"></span><span>Diagnostic gratuit pour masterants, doctorants et chercheurs</span></span>
+      <h1>Ta recherche peut-elle te <span class="or">rapporter de l'argent ?</span></h1>
+      <p class="lead">La Boussole de valorisation HSA analyse ton mémoire ou ta thèse en 14 questions. Tu découvres ton statut, tes points forts, les façons de gagner de l'argent adaptées à ton sujet et ton plan d'action sur 90 jours.</p>
+      <div class="chips">
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 minutes</span>
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100 % gratuit</span>
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>Résultat en PDF</span>
+      </div>
+      <div class="etapes">
+        <div class="etape verre"><span class="num">1</span><div><b>Parle-nous de toi</b><span>Ton niveau, ta discipline et ton sujet.</span></div></div>
+        <div class="etape verre"><span class="num">2</span><div><b>Réponds à 14 questions</b><span>Maturité, utilité, visibilité, réseau, passage à l'action.</span></div></div>
+        <div class="etape verre"><span class="num">3</span><div><b>Reçois ta Boussole</b><span>Ton score sur 100, tes recommandations et ton plan sur 90 jours.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card verre" style="margin-bottom:0">
+      <div class="card-titre"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><h2>Pour commencer, parle-nous de toi</h2></div>
+      <div class="grid2">
+        <div>
+          <label class="field" for="prenom">Prénom</label>
+          <input id="prenom" type="text" autocomplete="given-name">
+        </div>
+        <div>
+          <label class="field" for="nom">Nom</label>
+          <input id="nom" type="text" autocomplete="family-name">
+        </div>
+        <div>
+          <label class="field" for="whatsapp">Numéro WhatsApp</label>
+          <input id="whatsapp" type="tel" placeholder="07 00 00 00 00" autocomplete="tel">
+        </div>
+        <div>
+          <label class="field" for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email">
+        </div>
+        <div>
+          <label class="field" for="niveau">Ton niveau</label>
+          <select id="niveau">
+            <option value="">Choisir…</option>
+            <option>Masterant(e)</option>
+            <option>Master soutenu</option>
+            <option>Doctorant(e)</option>
+            <option>Docteur / jeune chercheur</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="discipline">Ta discipline</label>
+          <input id="discipline" type="text" placeholder="Ex. : agroéconomie, santé publique…">
+        </div>
+      </div>
+      <label class="field" for="titre">Titre (ou sujet) de ton mémoire ou de ta thèse</label>
+      <input id="titre" type="text">
+      <div id="err-profil" class="err">Merci de remplir au moins ton prénom, ton WhatsApp et ton niveau.</div>
+      <div class="row"><button class="btn btn-main" id="go-quiz">Commencer le diagnostic <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <p class="small">Tes réponses servent à calculer ton résultat et à t'envoyer des conseils sur WhatsApp. HSA ne les partage avec personne.</p>
+    </div>
+  </section>
+
+  <!-- Étape 2 : questions -->
+  <section id="s-quiz" class="card verre centre hidden">
+    <div class="progress"><span id="prog"></span></div>
+    <div class="step-info" id="step-info"></div>
+    <div class="q" id="q-text"></div>
+    <div id="q-opts"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="prev" style="flex:0 0 auto">← Retour</button>
+    </div>
+  </section>
+
+  <!-- Étape 3 : résultats -->
+  <section id="s-result" class="centre hidden">
+    <div class="card verre">
+      <h2 id="r-hello"></h2>
+      <div class="score-box">
+        <div class="gauge" id="gauge"><div id="r-score"></div></div>
+        <div style="flex:1 1 260px">
+          <p class="statut" id="r-statut"></p>
+          <p class="statut-desc" id="r-statut-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card verre">
+      <h2>Ta capacité à valoriser, dimension par dimension</h2>
+      <div id="r-dims"></div>
+    </div>
+
+    <div class="card verre">
+      <h2>Tes recommandations prioritaires</h2>
+      <ul class="reco" id="r-reco"></ul>
+    </div>
+
+    <div class="card verre">
+      <h2>Les façons de gagner de l'argent les plus adaptées à ta recherche</h2>
+      <div id="r-voies"></div>
+    </div>
+
+    <div class="card verre">
+      <h2>Ton plan d'action sur 90 jours</h2>
+      <div class="plan" id="r-plan"></div>
+    </div>
+
+    <div class="cta" id="cta">
+      <h2>Passe à l'action avec HSA Fellowship</h2>
+      <p>Ton diagnostic montre ce qu'il te reste à faire. HSA Fellowship te donne la méthode, le réseau et l'accompagnement pour le faire, pendant un an.</p>
+      <ul>
+        <li>Ton profil de chercheur sur HSA, visible par les entreprises, ONG et institutions</li>
+        <li>Le Cercle : un groupe de 2 à 5 pour écrire un article commun, accompagné par HSA jusqu'à la publication</li>
+        <li>Les financements, bourses, prix et opportunités, mis à jour chaque jour</li>
+        <li>Les coachings mensuels et le HSA Magazine</li>
+        <li>Les programmes HSA à 8 000 FCFA au lieu de 10 000 FCFA</li>
+      </ul>
+      <div class="price">10 000 FCFA <span>pour toute l'année</span></div>
+      <p class="small">Moins de 30 FCFA par jour. Paiement par mobile money (Wave, Orange Money, MTN, Moov).</p>
+      <div class="row">
+        <a class="btn btn-main" id="btn-pass" target="_top" href="https://www.hubscientifiqueafricain.com/tarifs">Je rejoins HSA Fellowship</a>
+        <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener" href="#">Recevoir mon résultat sur WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-dark" id="btn-pdf">Télécharger mon résultat en PDF</button>
+      <button class="btn btn-ghost" id="btn-restart">Refaire le diagnostic</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* Réglages à adapter */
+const LIEN_PASS = "https://www.hubscientifiqueafricain.com/tarifs";
+const WHATSAPP_HSA = "2250707892970";
+
+const DIMS = {
+  maturite: "Maturité de tes résultats",
+  utilite: "Utilité pour la société et le marché",
+  visibilite: "Visibilité de ta recherche",
+  vulgarisation: "Capacité à expliquer simplement",
+  reseau: "Réseau hors de l'université",
+  action: "Passage à l'action"
+};
+
+const QUESTIONS = [
+  { dim: "maturite", q: "Où en est ton mémoire ou ta thèse ?", o: ["En cours de rédaction", "Terminé, pas encore soutenu", "Soutenu", "Soutenu et publié (article, chapitre, communication)"] },
+  { dim: "maturite", q: "Qu'as-tu obtenu de concret ?", o: ["Surtout une revue de littérature ou une réflexion théorique", "Des données et des chiffres sur une situation", "Une méthode, un questionnaire ou un outil réutilisable", "Un produit, un prototype ou une solution testée sur le terrain"] },
+  { dim: "utilite", q: "Qui pourrait avoir besoin de tes résultats ?", o: ["Je ne sais pas vraiment", "Surtout d'autres chercheurs", "Des ONG, l'État ou des collectivités", "Des entreprises ou des organisations que je peux nommer"] },
+  { dim: "utilite", q: "Le problème que règle ta recherche est-il clair ?", o: ["Pas vraiment", "C'est un problème général (« la pauvreté », « la santé »)", "C'est un problème précis, pour un public précis", "Des personnes m'ont déjà demandé de l'aide sur ce problème"] },
+  { dim: "visibilite", q: "Ta présence en ligne aujourd'hui ?", o: ["Aucune", "Seulement un compte Facebook personnel", "Un profil LinkedIn à jour", "Un profil scientifique (HSA, ORCID, Google Scholar) et LinkedIn"] },
+  { dim: "visibilite", q: "Ton travail est-il accessible ?", o: ["Il n'est disponible nulle part", "Seulement à la bibliothèque de l'université", "En ligne (dépôt, site, plateforme)", "Publié et déjà lu ou cité"] },
+  { dim: "vulgarisation", q: "Peux-tu expliquer ta recherche en 1 minute à quelqu'un qui n'est pas du domaine ?", o: ["Non, c'est trop technique", "Avec difficulté", "Oui, assez facilement", "Oui, et je l'ai déjà fait en public (conférence, vidéo, radio)"] },
+  { dim: "vulgarisation", q: "Quels supports as-tu pour présenter ton travail ?", o: ["Aucun", "Ma présentation de soutenance", "Un poster ou une présentation claire", "Un article grand public, une vidéo ou une infographie"] },
+  { dim: "reseau", q: "Tes contacts hors de l'université, liés à ton sujet ?", o: ["Aucun", "Quelques personnes rencontrées sur le terrain", "Plusieurs professionnels que je peux appeler", "Des partenaires avec qui je travaille déjà"] },
+  { dim: "reseau", q: "Ton encadrant ou ton labo peut-il t'ouvrir des portes ?", o: ["Non", "Peut-être, je n'ai jamais demandé", "Oui, il m'a déjà mis en relation", "Oui, il soutient activement mon projet"] },
+  { dim: "action", q: "Combien de temps peux-tu consacrer à valoriser ta recherche ?", o: ["Pas de temps pour l'instant", "1 à 2 heures par semaine", "3 à 5 heures par semaine", "Plus de 5 heures par semaine"] },
+  { dim: "action", q: "As-tu déjà gagné de l'argent avec tes compétences ?", o: ["Jamais", "De petits services occasionnels", "Quelques missions payées (enquêtes, cours, analyses)", "Oui, régulièrement"] },
+  { dim: null, key: "type", q: "Ta recherche produit surtout…", o: ["Des connaissances et des analyses sur un sujet", "Une méthode ou un outil que d'autres peuvent utiliser", "Un produit, une technologie ou un prototype", "Une solution pour une communauté ou un problème social"] },
+  { dim: null, key: "objectif", q: "Ce que tu attends le plus de ta recherche ?", o: ["Gagner de l'argent", "Trouver un emploi", "Obtenir une place ou une bourse de doctorat", "Avoir un impact sur la société"] }
+];
+
+const STATUTS = [
+  { min: 0, nom: "Chercheur en veille", desc: "Ta recherche a du potentiel, mais elle dort encore. Bonne nouvelle : les premiers pas sont simples et rapides, et ce sont eux qui font la plus grande différence." },
+  { min: 35, nom: "Chercheur en éveil", desc: "Tu as de bonnes bases. Il te manque surtout de la méthode pour rendre ta recherche visible et utile à ceux qui peuvent la payer." },
+  { min: 60, nom: "Chercheur valorisable", desc: "Ta recherche est prête à être valorisée. Avec une offre claire et un peu de visibilité, tu peux en tirer tes premiers revenus dans les prochains mois." },
+  { min: 80, nom: "Prêt à monétiser", desc: "Tu as presque tout en main. Il te faut maintenant une offre structurée, un prix et un plan pour trouver tes premiers clients ou financeurs." }
+];
+
+const RECOS = {
+  maturite: "Rédige une fiche d'une page avec tes 3 résultats les plus concrets : un chiffre, une méthode, une recommandation. C'est la base de toute valorisation.",
+  utilite: "Fais la liste de 10 organisations (entreprises, ONG, administrations) qui ont le problème que ta recherche étudie. Pour chacune, note ce que tes résultats pourraient leur apporter.",
+  visibilite: "Crée ton profil de chercheur sur HSA et ton identifiant ORCID, puis dépose ton mémoire ou ta thèse avec un résumé en langage simple.",
+  vulgarisation: "Écris ta recherche en 3 phrases qu'un ami comprendrait : le problème, ce que tu as trouvé, à quoi cela sert. Entraîne-toi à la dire en 1 minute.",
+  reseau: "Contacte 5 professionnels de ton sujet cette semaine (LinkedIn, WhatsApp, terrain) pour leur présenter tes résultats en 2 minutes. Demande à ton encadrant 2 contacts utiles.",
+  action: "Bloque 2 créneaux d'une heure par semaine dans ton agenda, uniquement pour valoriser ta recherche. La régularité compte plus que la durée."
+};
+
+const VOIES = {
+  consultance: { nom: "Expertise et consultance", txt: "Vends ton savoir sous forme d'études, de diagnostics ou d'analyses à des organisations qui en ont besoin. C'est souvent le chemin le plus rapide vers un premier revenu." },
+  formation: { nom: "Formation et ateliers", txt: "Transforme ce que tu as appris en formation de quelques heures pour des professionnels, des étudiants ou des communautés." },
+  licence: { nom: "Méthode ou outil sous licence", txt: "Ta méthode ou ton outil peut être utilisé par d'autres contre paiement ou dans le cadre d'un partenariat." },
+  startup: { nom: "Produit ou startup", txt: "Ton résultat peut devenir un produit à vendre. Commence par le tester avec 5 à 10 utilisateurs avant d'investir." },
+  financement: { nom: "Prix, concours et financements", txt: "Présente ta recherche à des prix d'innovation, des appels à projets et des bourses pour financer la suite." },
+  sociale: { nom: "Innovation sociale", txt: "Ta solution peut être portée avec une ONG, une coopérative ou une collectivité, souvent avec des financements dédiés." },
+  medias: { nom: "Vulgarisation et visibilité", txt: "Articles, vidéos et interviews font de toi une référence sur ton sujet. C'est ce qui attire ensuite clients, recruteurs et jurys." },
+  carriere: { nom: "Valorisation pour ta carrière", txt: "Un portfolio de recherche valorisée (article, poster, vidéo, profil HSA) fait la différence dans un dossier de recrutement ou de doctorat." }
+};
+
+const profil = {};
+const answers = new Array(QUESTIONS.length).fill(null);
+let cur = 0;
+let result = null;
+
+const $ = id => document.getElementById(id);
+function show(id) {
+  ["s-profil", "s-quiz", "s-result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+  try { window.parent.postMessage({ type: "hsa-boussole-scroll" }, "*"); } catch (e) {}
+}
+
+$("go-quiz").onclick = () => {
+  ["prenom", "nom", "whatsapp", "email", "niveau", "discipline", "titre"].forEach(k => profil[k] = $(k).value.trim());
+  if (!profil.prenom || !profil.whatsapp || !profil.niveau) {
+    $("err-profil").style.display = "block";
+    return;
+  }
+  $("err-profil").style.display = "none";
+  cur = 0;
+  renderQ();
+  show("s-quiz");
+};
+
+function renderQ() {
+  const Q = QUESTIONS[cur];
+  $("prog").style.width = Math.round(cur / QUESTIONS.length * 100) + "%";
+  $("step-info").textContent = "Question " + (cur + 1) + " sur " + QUESTIONS.length + (Q.dim ? " · " + DIMS[Q.dim] : "");
+  $("q-text").textContent = Q.q;
+  const box = $("q-opts");
+  box.innerHTML = "";
+  Q.o.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[cur] === i ? " sel" : "");
+    b.textContent = txt;
+    b.onclick = () => {
+      answers[cur] = i;
+      if (cur < QUESTIONS.length - 1) { cur++; renderQ(); }
+      else { compute(); }
+    };
+    box.appendChild(b);
+  });
+  $("prev").style.visibility = "visible";
+}
+
+$("prev").onclick = () => {
+  if (cur === 0) { show("s-profil"); return; }
+  cur--;
+  renderQ();
+};
+
+function compute() {
+  const dimScores = {};
+  Object.keys(DIMS).forEach(d => dimScores[d] = { s: 0, max: 0 });
+  QUESTIONS.forEach((Q, i) => {
+    if (!Q.dim) return;
+    dimScores[Q.dim].s += answers[i];
+    dimScores[Q.dim].max += 3;
+  });
+  let tot = 0, max = 0;
+  const dims = Object.keys(DIMS).map(d => {
+    tot += dimScores[d].s;
+    max += dimScores[d].max;
+    return { key: d, nom: DIMS[d], pct: Math.round(dimScores[d].s / dimScores[d].max * 100) };
+  });
+  const score = Math.round(tot / max * 100);
+  const statut = STATUTS.filter(s => score >= s.min).pop();
+
+  const faibles = dims.slice().sort((a, b) => a.pct - b.pct).filter(d => d.pct < 67).slice(0, 3);
+  const recos = (faibles.length ? faibles : dims.slice().sort((a, b) => a.pct - b.pct).slice(0, 2)).map(d => ({ nom: d.nom, txt: RECOS[d.key] }));
+
+  const type = answers[QUESTIONS.findIndex(q => q.key === "type")];
+  const obj = answers[QUESTIONS.findIndex(q => q.key === "objectif")];
+  const voiesParType = [
+    ["consultance", "formation", "medias"],
+    ["formation", "licence", "consultance"],
+    ["startup", "financement", "licence"],
+    ["sociale", "financement", "consultance"]
+  ];
+  let voies = voiesParType[type].slice();
+  if (obj === 1 || obj === 2) voies = [voies[0], voies[1], "carriere"];
+  if (obj === 3 && !voies.includes("sociale")) voies = [voies[0], "sociale", voies[1]];
+
+  const v0 = VOIES[voies[0]].nom.toLowerCase();
+  const plan = [
+    { t: "Jours 1 à 30", items: ["Crée ton profil de chercheur HSA et dépose ton travail", "Écris ta recherche en 3 phrases simples", "Liste 10 organisations qui ont besoin de tes résultats"] },
+    { t: "Jours 31 à 60", items: ["Publie un post par semaine sur ta recherche", "Contacte 5 professionnels de ton sujet", "Prépare une première offre : " + v0] },
+    { t: "Jours 61 à 90", items: ["Présente ton offre à 10 organisations", "Postule à 1 prix, concours ou financement", "Obtiens ton premier client, partenaire ou financement"] }
+  ];
+
+  result = { score, statut, dims, recos, voies: voies.map(v => VOIES[v]), plan, objectif: QUESTIONS[13].o[obj], type: QUESTIONS[12].o[type] };
+  renderResult();
+  sendToSite();
+}
+
+function color(p) { return p >= 67 ? "var(--vert)" : p >= 40 ? "var(--orange)" : "var(--rouge)"; }
+
+function renderResult() {
+  const r = result;
+  $("r-hello").textContent = profil.prenom + ", voici ta Boussole de valorisation";
+  $("gauge").style.setProperty("--p", r.score);
+  $("r-score").textContent = r.score;
+  $("r-statut").textContent = "Ton statut : " + r.statut.nom;
+  $("r-statut-desc").textContent = r.statut.desc;
+  $("r-dims").innerHTML = r.dims.map(d =>
+    '<div class="dim"><div class="lab"><span>' + d.nom + '</span><span>' + d.pct + ' %</span></div>' +
+    '<div class="bar"><span style="width:' + d.pct + '%;background:' + color(d.pct) + '"></span></div></div>').join("");
+  $("r-reco").innerHTML = r.recos.map(x => "<li><b>" + x.nom + " :</b> " + x.txt + "</li>").join("");
+  $("r-voies").innerHTML = r.voies.map((v, i) => '<div class="voie"><b>' + (i + 1) + ". " + v.nom + "</b><br>" + v.txt + "</div>").join("");
+  $("r-plan").innerHTML = r.plan.map(p => "<div><h3>" + p.t + "</h3>" + p.items.map(i => "• " + i).join("<br>") + "</div>").join("");
+  $("btn-pass").href = LIEN_PASS;
+  const msg = "Bonjour HSA, je suis " + profil.prenom + " (" + profil.niveau + (profil.discipline ? ", " + profil.discipline : "") + "). " +
+    "Ma Boussole de valorisation : " + r.score + "/100, statut « " + r.statut.nom + " ». Je veux rejoindre HSA Fellowship (10 000 FCFA par an).";
+  $("btn-wa").href = "https://wa.me/" + WHATSAPP_HSA + "?text=" + encodeURIComponent(msg);
+  show("s-result");
+}
+
+function sendToSite() {
+  try {
+    window.parent.postMessage({
+      type: "hsa-boussole",
+      profil: profil,
+      score: result.score,
+      statut: result.statut.nom,
+      dimensions: result.dims.map(d => d.nom + " : " + d.pct + " %").join(" | "),
+      voies: result.voies.map(v => v.nom).join(", "),
+      objectif: result.objectif
+    }, "*");
+  } catch (e) {}
+}
+
+$("btn-restart").onclick = () => { answers.fill(null); cur = 0; show("s-profil"); };
+
+$("btn-pdf").onclick = () => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const W = 210, M = 16, CW = W - 2 * M;
+  let y = 0;
+  const brun = [35, 14, 2], jaune = [255, 204, 0], gris = [107, 98, 92];
+  const ensure = h => { if (y + h > 280) { doc.addPage(); y = 18; } };
+  const text = (t, size, opts) => {
+    opts = opts || {};
+    doc.setFont("helvetica", opts.bold ? "bold" : "normal");
+    doc.setFontSize(size);
+    doc.setTextColor.apply(doc, opts.color || [31, 26, 23]);
+    const lines = doc.splitTextToSize(t, opts.w || CW);
+    const lh = size * 0.45;
+    lines.forEach(l => { ensure(lh); doc.text(l, opts.x || M, y); y += lh; });
+    y += opts.after == null ? 2 : opts.after;
+  };
+  const h2 = t => { y += 3; ensure(14); text(t, 14, { bold: true, color: brun, after: 3 }); };
+
+  doc.setFillColor.apply(doc, brun);
+  doc.rect(0, 0, W, 42, "F");
+  doc.setTextColor.apply(doc, jaune);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("HUB SCIENTIFIQUE AFRICAIN", M, 14);
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(20);
+  doc.text("Boussole de valorisation HSA", M, 25);
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "normal");
+  const d = new Date();
+  doc.text("Résultat de " + profil.prenom + " " + (profil.nom || "") + " · " + d.toLocaleDateString("fr-FR"), M, 34);
+  y = 54;
+
+  const r = result;
+  text((profil.niveau || "") + (profil.discipline ? " · " + profil.discipline : ""), 11, { color: gris, after: 1 });
+  if (profil.titre) text("Recherche : " + profil.titre, 11, { color: gris });
+  y += 2;
+  doc.setFillColor(255, 248, 230);
+  doc.roundedRect(M, y, CW, 30, 3, 3, "F");
+  doc.setTextColor.apply(doc, brun);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(28);
+  doc.text(r.score + "/100", M + 6, y + 19);
+  doc.setFontSize(14);
+  doc.text("Statut : " + r.statut.nom, M + 58, y + 11);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(31, 26, 23);
+  doc.text(doc.splitTextToSize(r.statut.desc, CW - 64), M + 58, y + 17);
+  y += 38;
+
+  h2("Ta capacité à valoriser");
+  r.dims.forEach(dm => {
+    ensure(12);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10.5);
+    doc.setTextColor(31, 26, 23);
+    doc.text(dm.nom, M, y);
+    doc.text(dm.pct + " %", M + CW, y, { align: "right" });
+    y += 2.5;
+    doc.setFillColor(255, 248, 230);
+    doc.roundedRect(M, y, CW, 3.5, 1.5, 1.5, "F");
+    const c = dm.pct >= 67 ? [47, 143, 78] : dm.pct >= 40 ? [217, 130, 43] : [192, 57, 43];
+    doc.setFillColor.apply(doc, c);
+    if (dm.pct > 0) doc.roundedRect(M, y, CW * dm.pct / 100, 3.5, 1.5, 1.5, "F");
+    y += 9;
+  });
+
+  h2("Tes recommandations prioritaires");
+  r.recos.forEach(x => text("• " + x.nom + " : " + x.txt, 10.5, { after: 2.5 }));
+
+  h2("Les façons de gagner de l'argent les plus adaptées");
+  r.voies.forEach((v, i) => { text((i + 1) + ". " + v.nom, 11, { bold: true, color: brun, after: 1 }); text(v.txt, 10.5, { after: 3 }); });
+
+  h2("Ton plan d'action sur 90 jours");
+  r.plan.forEach(p => { text(p.t, 11, { bold: true, color: brun, after: 1 }); p.items.forEach(i => text("• " + i, 10.5, { after: 1 })); y += 2; });
+
+  ensure(72);
+  y += 4;
+  const top = y;
+  doc.setFillColor.apply(doc, brun);
+  doc.roundedRect(M, top, CW, 68, 4, 4, "F");
+  y = top + 10;
+  text("Prochaine étape : HSA Fellowship", 14, { bold: true, color: jaune, x: M + 6, w: CW - 12, after: 2 });
+  text("Pour mettre ce plan en œuvre avec méthode, réseau et accompagnement pendant un an :", 10.5, { color: [255, 255, 255], x: M + 6, w: CW - 12, after: 2 });
+  ["Ton profil de chercheur visible par les entreprises, ONG et institutions",
+   "Le Cercle : un groupe pour écrire un article commun, accompagné jusqu'à la publication",
+   "Les financements, bourses, prix et opportunités, mis à jour chaque jour",
+   "Les coachings mensuels et le HSA Magazine",
+   "Les programmes HSA à 8 000 FCFA au lieu de 10 000 FCFA"].forEach(t => text("• " + t, 10, { color: [255, 255, 255], x: M + 6, w: CW - 12, after: 0.5 }));
+  y += 2;
+  text("10 000 FCFA pour toute l'année", 15, { bold: true, color: jaune, x: M + 6, after: 1 });
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(10);
+  doc.textWithLink("Rejoins HSA : " + LIEN_PASS.replace("https://", ""), M + 6, y, { url: LIEN_PASS });
+  y += 5;
+  doc.textWithLink("WhatsApp HSA : +" + WHATSAPP_HSA, M + 6, y, { url: "https://wa.me/" + WHATSAPP_HSA });
+
+  doc.save("Boussole-valorisation-HSA-" + (profil.prenom || "resultat") + ".pdf");
+};
+</script>
+<script>
+/* Liens : dans le cadre Wix, on passe par la page parente si le navigateur bloque */
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest("a[href]");
+  if (!a || a.getAttribute("href") === "#" || !a.target) return;
+  ev.preventDefault();
+  var url = a.href;
+  if (a.target === "_blank") {
+    var w = null;
+    try { w = window.open(url, "_blank"); } catch (e) {}
+    if (w) { try { w.opener = null; } catch (e) {} return; }
+  }
+  try { window.parent.postMessage({ type: "hsa-open", url: url }, "*"); } catch (e) {}
+});
+</script>
+</body>
+</html>
