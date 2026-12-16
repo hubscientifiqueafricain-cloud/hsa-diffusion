@@ -1,0 +1,13 @@
+<style id="hsa-fond-maquette">
+html{background:#120601}
+body{background:transparent!important}
+.hsa-ciel{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,#3b1a07 0%,#1d0b02 55%,#120601 100%)}
+.hsa-ciel i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:hsaflotte 18s ease-in-out infinite alternate}
+.hsa-ciel i:nth-child(1){width:520px;height:520px;background:#ffcc00;top:-180px;right:-120px;opacity:.28}
+.hsa-ciel i:nth-child(2){width:420px;height:420px;background:#c2410c;top:40%;left:-200px;opacity:.35;animation-duration:22s}
+.hsa-ciel i:nth-child(3){width:380px;height:380px;background:#ffb347;bottom:-160px;right:10%;opacity:.22;animation-duration:26s}
+@keyframes hsaflotte{to{transform:translate3d(40px,60px,0) scale(1.08)}}
+.hsa-grain{position:fixed;inset:0;z-index:-1;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hsa-ciel i{animation:none}}
+</style>
+<div class="hsa-ciel" aria-hidden="true"><i></i><i></i><i></i></div><div class="hsa-grain" aria-hidden="true"></div>
