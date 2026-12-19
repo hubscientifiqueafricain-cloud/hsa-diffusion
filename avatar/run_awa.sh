@@ -14,7 +14,8 @@ ffmpeg -v error -y -i /content/voix.mp3 -ar 16000 -ac 1 /content/voix.wav; }
 [ -d SadTalker ] || git clone -q https://github.com/OpenTalker/SadTalker.git
 cd /content/SadTalker
 pip -q install face_alignment==1.4.1 imageio imageio-ffmpeg librosa resampy pydub kornia yacs joblib scikit-image av safetensors lmdb addict future yapf
-pip -q install --no-build-isolation basicsr facexlib gfpgan 2>&1 | tail -3
+mkdir -p /tmp/bsr && cd /tmp/bsr && wget -q -O b.tgz https://files.pythonhosted.org/packages/source/b/basicsr/basicsr-1.4.2.tar.gz && tar xzf b.tgz && sed -i "s/exec(compile(f.read(), version_file, 'exec'))/ns = {}; exec(compile(f.read(), version_file, 'exec'), ns)/; s/return locals()\['__version__'\]/return ns['__version__']/" basicsr-1.4.2/setup.py && pip -q install --no-build-isolation ./basicsr-1.4.2 && pip -q install facexlib gfpgan
+cd /content/SadTalker
 python3 - <<'PY'
 import glob, re, site, os
 for sp in site.getsitepackages():
