@@ -26,6 +26,7 @@ for f in glob.glob("/content/SadTalker/src/**/*.py", recursive=True):
     s = open(f).read(); o = s
     s = re.sub(r"np\.float\b", "np.float64", s)
     s = s.replace("t = np.stack([sTx, sTy], axis=0)", "t = np.array([float(np.squeeze(sTx)), float(np.squeeze(sTy))]); s = np.float64(np.squeeze(s))")
+    s = s.replace("np.array([float(item) for item in np.hsplit(trans_params, 5)]).astype(np.float32)", "np.array([float(np.squeeze(item)) for item in trans_params]).astype(np.float32)")
     s = s.replace("np.VisibleDeprecationWarning", "np.exceptions.VisibleDeprecationWarning")
     s = s.replace("trans_params = np.array([w0, h0, s, t[0], t[1]])", "trans_params = np.array([w0, h0, s, float(t[0]), float(t[1])])")
     s = s.replace("librosa.filters.mel(hp.sample_rate, hp.n_fft,", "librosa.filters.mel(sr=hp.sample_rate, n_fft=hp.n_fft,")
