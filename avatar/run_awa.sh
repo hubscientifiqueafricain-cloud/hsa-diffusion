@@ -14,7 +14,7 @@ ffmpeg -v error -y -i /content/voix.mp3 -ar 16000 -ac 1 /content/voix.wav; }
 [ -d SadTalker ] || git clone -q https://github.com/OpenTalker/SadTalker.git
 cd /content/SadTalker
 pip -q install face_alignment==1.4.1 imageio imageio-ffmpeg librosa resampy pydub kornia yacs joblib scikit-image av safetensors lmdb addict future yapf
-mkdir -p /tmp/bsr && cd /tmp/bsr && wget -q -O b.tgz https://files.pythonhosted.org/packages/source/b/basicsr/basicsr-1.4.2.tar.gz && tar xzf b.tgz && sed -i "s/exec(compile(f.read(), version_file, 'exec'))/ns = {}; exec(compile(f.read(), version_file, 'exec'), ns)/; s/return locals()\['__version__'\]/return ns['__version__']/" basicsr-1.4.2/setup.py && pip -q install --no-build-isolation ./basicsr-1.4.2 && pip -q install facexlib gfpgan
+python3 -c "import gfpgan" 2>/dev/null || { mkdir -p /tmp/bsr && cd /tmp/bsr && wget -q -O b.tgz https://files.pythonhosted.org/packages/source/b/basicsr/basicsr-1.4.2.tar.gz && tar xzf b.tgz && sed -i "s/exec(compile(f.read(), version_file, 'exec'))/ns = {}; exec(compile(f.read(), version_file, 'exec'), ns)/; s/return locals()\['__version__'\]/return ns['__version__']/" basicsr-1.4.2/setup.py && pip -q install --no-build-isolation ./basicsr-1.4.2 && pip -q install facexlib gfpgan; }
 cd /content/SadTalker
 python3 - <<'PY'
 import glob, re, site, os
@@ -25,6 +25,7 @@ for sp in site.getsitepackages():
 for f in glob.glob("/content/SadTalker/src/**/*.py", recursive=True):
     s = open(f).read(); o = s
     s = re.sub(r"np\.float\b", "np.float64", s)
+    s = s.replace("t = np.stack([sTx, sTy], axis=0)", "t = np.array([float(np.squeeze(sTx)), float(np.squeeze(sTy))]); s = np.float64(np.squeeze(s))")
     s = s.replace("np.VisibleDeprecationWarning", "np.exceptions.VisibleDeprecationWarning")
     s = s.replace("trans_params = np.array([w0, h0, s, t[0], t[1]])", "trans_params = np.array([w0, h0, s, float(t[0]), float(t[1])])")
     s = s.replace("librosa.filters.mel(hp.sample_rate, hp.n_fft,", "librosa.filters.mel(sr=hp.sample_rate, n_fft=hp.n_fft,")
