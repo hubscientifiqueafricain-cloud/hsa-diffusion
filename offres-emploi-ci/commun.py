@@ -142,7 +142,7 @@ def trouver_date_limite(texte, ref):
 # techniciens BTS/DUT compris), stages qualifiés et téléconseillers. On écarte les petits métiers.
 METIERS_ECARTES = [
     r"chauffeur", r"conducteur (?:de|d'engins?|poids|bus|camion|vl|pl)\b", r"coursier", r"gardien", r"vigile",
-    r"agent(?:e|s|es)? de s[ée]curit[ée]", r"agent(?:e|s|es)? de gardiennage", r"agents? de contr[ôo]le des prestations de s[ée]curit", r"indrive", r"agents? d.usine", r"cynophile", r"agents? simples?", r"op[ée]rateurs? radio", r"\bvtc\b", r"yango", r"m[ée]nag[èe]re", r"nounou", r"baby-?sitter",
+    r"agent(?:e|s|es)? de s[ée]curit[ée]", r"agent(?:e|s|es)? de gardiennage", r"agents? de contr[ôo]le des prestations de s[ée]curit", r"indrive", r"agents? d.usine", r"cynophile", r"agents? simples?", r"op[ée]rateurs? radio", r"\bvtc\b", r"yango", r"op[ée]rat(?:eur|rice)s? (?:de production|de ligne|manitou|pont|btp|unit[ée]|machine|de chargeuse|chargeuse)", r"agents? hydrauliques?", r"m[ée]nag[èe]re", r"nounou", r"baby-?sitter",
     r"agent(?:e|s|es)? d'entretien", r"agent(?:e|s|es)? de nettoyage", r"technicien(?:ne)? de surface", r"femme de m[ée]nage",
     r"man(?:œ|oe)uvre", r"magasinier", r"serveu(?:r|se)", r"caissi(?:er|[èe]re)", r"vendeu(?:r|se)", r"livreur",
     r"plongeu(?:r|se)", r"cuisini(?:er|[èe]re)", r"chef de cuisine", r"sous-?\s*chef de cuisine", r"de cuisine", r"aide[- ]cuisin", r"jardinier", r"blanchisseu", r"porteur",
@@ -168,7 +168,7 @@ def dans_perimetre(o):
         return True, ""
     if RE_ECARTE.search(o.get("titre", "").replace("\u2019", "'")) or RE_ECARTE.search(titre):
         # « Chef de chantier », « Responsable des achats » restent ; « Chef plombier » est un métier écarté.
-        if not re.search(r"\b(ingenieur|responsable|directeur|manager|coordonnat|superviseur|chef de (projet|service|chantier)|charge)", titre):
+        if not re.search(r"\b(ingenieur|responsable|directeur|manager|coordonnat|superviseur|chef de (projet|service|chantier)|charge(?:e|s|es)?\b)", titre):
             return False, "métier hors périmètre"
     niv = (o.get("niveau") or "").strip()
     if niv and NIVEAUX_BAS.search(niv):

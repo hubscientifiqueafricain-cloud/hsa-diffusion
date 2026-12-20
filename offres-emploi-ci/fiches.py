@@ -140,6 +140,14 @@ def fiche(o, visuels, logos=None):
     fam_cle, fam_lib = famille(o.get("secteur", ""), o["titre"])
     o["employeur"] = (o["employeur"] or "").replace("\\'", "'")  # EduCarrière échappe parfois l'apostrophe
     o["titre"] = o["titre"].replace("\\'", "'")
+    # Habillage du titre : « Un (e) (01) Chef… », « 02 comptables » → « Chef… », « Comptables » ; fautes de frappe courantes.
+    t = re.sub(r"^\s*(?:un\s*\(e\)\s*|une?\s*\(?e?\)?\s+(?=\())?(?:\(\s*0?\d+\s*\)\s*|0\d\s+)?", "", o["titre"], flags=re.I).strip()
+    for faux, juste in (("SOUTENANNCE", "SOUTENANCE"), ("MAMAGER", "MANAGER"), ("INDISTRUEL", "INDUSTRIEL"),
+                        ("TELECONSEILLE ", "TÉLÉCONSEILLER "), ("BUSNESS", "BUSINESS")):
+        t = re.sub(re.escape(faux), juste, t + " ", flags=re.I).strip()
+    t = re.sub(r"^TELECONSEILLE$", "TÉLÉCONSEILLER", t, flags=re.I)
+    if t:
+        o["titre"] = t[0].upper() + t[1:]
     if re.match(r"educarri", o["employeur"] or "", re.I):
         # Offre déposée sur EduCarrière sans nom d'employeur. Si le texte nomme l'entreprise
         # (« LE SURSAUT recrute… »), c'est elle : il faut son vrai logo. Sinon, recruteur confidentiel.
