@@ -21,6 +21,9 @@ PAYS_ETRANGERS = [
     "canada", "portugal", "espagne", "allemagne", "ghana", "nigeria", "kenya", "rwanda", "madagascar",
     "mauritanie", "liberia", "sierra leone", "centrafrique", "djibouti", "comores", "dubaï", "dubai",
     "qatar", "arabie", "luxembourg", "suisse", "italie", "royaume-uni", "usa", "états-unis",
+    "dakar", "lomé", "lome", "cotonou", "porto-novo", "abomey", "bamako", "ouagadougou", "conakry",
+    "niamey", "douala", "yaoundé", "yaounde", "libreville", "kinshasa", "brazzaville", "accra", "lagos",
+    "n'djamena", "nouakchott", "monrovia", "freetown",
 ]
 
 # Abidjan vit à l'heure UTC toute l'année.
@@ -61,6 +64,12 @@ def est_cote_divoire(o):
             return False
         return True
     # Posts LinkedIn : le lieu indiqué (ou à défaut le texte) doit citer la Côte d'Ivoire.
+    # Un post dont l'en-tête (titre, « recrute à », 📍) situe le poste à l'étranger est écarté.
+    tete = " ".join(o.get("texte", "").splitlines()[:4]).lower()
+    lignes_lieu = " ".join(re.findall(r"📍[^\n]*|recrute (?:à|au|en) [^\n.,]*", o.get("texte", ""), re.I)).lower()
+    for zone in (lignes_lieu, tete):
+        if any(re.search(rf"\b{re.escape(p)}\b", zone) for p in PAYS_ETRANGERS) and not any(v in zone for v in VILLES_CI):
+            return False
     t = (o.get("lieu") or o.get("texte", "")).lower()
     if any(v in t for v in VILLES_CI):
         if o.get("lieu") and any(re.search(rf"\b{re.escape(p)}\b", o["lieu"].lower()) for p in PAYS_ETRANGERS) \

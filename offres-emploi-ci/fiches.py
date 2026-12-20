@@ -107,13 +107,29 @@ def cle_employeur(nom):
     return re.sub(r"[^a-z0-9]+", "", n)
 
 
+LOGO_RC = ("wix:image://v1/3126f7_ed7371efb82646b8ac085a4fa1e9f650~mv2.jpg/"
+           "emploi-logo-recruteur-confidentiel.jpg#originWidth=600&originHeight=600")
+RE_CONFIDENTIEL = re.compile(r"^(?:|recruteur confidentiel|confidentiel|anonyme|un cabinet(?: de [a-z ]+)?|"
+                             r"une entreprise(?: [a-z ]+)?|une (?:soci[eé]t[eé]|structure|ong|organisation)(?: [a-z ]+)?|"
+                             r"cabinet de recrutement|client confidentiel)$", re.I)
+
+
+def confidentiel(employeur):
+    """Vrai si le recruteur ne se nomme pas (offre confidentielle ou nom inconnu)."""
+    return bool(RE_CONFIDENTIEL.match(sans_accents((employeur or "").strip()).lower()))
+
+
 def fiche(o, visuels, logos=None):
     fam_cle, fam_lib = famille(o.get("secteur", ""), o["titre"])
     o["employeur"] = (o["employeur"] or "").replace("\\'", "'")  # EduCarrière échappe parfois l'apostrophe
     o["titre"] = o["titre"].replace("\\'", "'")
     if re.match(r"educarri", o["employeur"] or "", re.I):
         o["employeur"] = ""  # offre déposée sur EduCarrière par un recruteur qui ne se nomme pas
-    emp = o["employeur"] or "Recruteur confidentiel"
+    # Règle HSA : le nom de l'organisation est toujours écrit entièrement en majuscules.
+    o["employeur"] = re.sub(r"\s+", " ", o["employeur"]).strip().upper()
+    if o["employeur"]:
+        o["titre"] = re.sub(re.escape(o["employeur"]), o["employeur"], o["titre"], flags=re.I)
+    emp = o["employeur"] or "RECRUTEUR CONFIDENTIEL"
     v = ville(o)
     type_ = type_contrat(o["titre"], o.get("texte", ""), o.get("emploi_type", ""))
     titre_court = coupe(o["titre"], 90)
@@ -164,8 +180,15 @@ def fiche(o, visuels, logos=None):
                      + (f"Date limite : {lim_txt}. " if not o["limite_estimee"] else "")
                      + "Détails et candidature sur HSA.", 155)
     contact = " – ".join(o["emails"][:1] + o["telephones"][:1]) or (o["liens"][0] if o["liens"] else "")
-    # Logo de l'entreprise (EduCarrière ou tuile au nom de l'entreprise) ; visuel du secteur en dernier recours.
-    logo = (logos or {}).get(cle_employeur(emp)) or visuels.get(fam_cle) or visuels.get("autres")
+    # Règle HSA : l'image est toujours le vrai logo de l'organisation (trouvé sur son site, LinkedIn,
+    # ses réseaux ou Google). Seule exception : recruteur confidentiel ou nom inconnu -> image « RC ».
+    # Jamais de visuel de secteur, d'image générique ou de logo fabriqué. Sans vrai logo, l'offre attend.
+    if confidentiel(o["employeur"]):
+        logo = LOGO_RC
+    else:
+        logo = (logos or {}).get(cle_employeur(emp))
+        if not logo:
+            return None, fam_cle
     data = {
         "title_fld": titre[:200],
         "titreDeLopportunit": titre[:200],
@@ -224,7 +247,7 @@ def main():
     # Une offre qui expire aujourd'hui ou demain n'est plus utile au lecteur : on la saute.
     from datetime import timedelta
     demain2 = (date.fromisoformat(today) + timedelta(days=2)).isoformat()
-    lot, rejets, vues = [], {}, set()
+    lot, rejets, vues, sans_logo = [], {}, set(), set()
     offres = []
     for f in a:
         offres += json.loads(Path(f).read_text())
@@ -248,13 +271,17 @@ def main():
             rej("doublon d'une offre déjà publiée"); continue
         sigs.add(sig); vues.add(o["cle"])
         data, fam = fiche(o, visuels, logos)
+        if data is None:
+            # Pas encore de vrai logo : l'offre attend qu'on le trouve (liste dans le rapport).
+            rej("en attente du logo de l'organisation"); sans_logo.add(o["employeur"]); vues.discard(o["cle"])
+            continue
         lot.append({"cle": o["cle"], "signature": sig, "date_limite": o["date_limite"], "famille": fam, "data": data})
         if len(lot) >= maxi:
             break
     out_f.write_text(json.dumps(lot, ensure_ascii=False))
     rapport = {"fiches": len(lot), "rejets": rejets,
                "par_source": {s: sum(1 for x in lot if x["cle"].startswith(s)) for s in ("educarriere", "linkedin")},
-               "par_famille": {}}
+               "par_famille": {}, "logos_a_trouver": sorted(sans_logo)}
     for x in lot:
         rapport["par_famille"][x["famille"]] = rapport["par_famille"].get(x["famille"], 0) + 1
     out_f.with_suffix(".rapport.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1))

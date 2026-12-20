@@ -46,9 +46,10 @@ async () => {
         neuf.seoJsonLd = JSON.stringify(jp);
       }
     } catch (e) {}
-    // Titre et lien de page inchangés : l'adresse des fiches déjà indexées ne bouge pas.
-    delete neuf.title_fld;
-    return { id: i.id, data: { ...i.data, ...neuf } };
+    // Les champs de lien de page (link-…) sont repris tels quels : l'adresse des fiches déjà indexées
+    // ne bouge pas, même si le titre change (ex. nom de l'organisation passé en majuscules).
+    const liens = Object.fromEntries(Object.entries(i.data).filter(([k]) => k.startsWith("link-")));
+    return { id: i.id, data: { ...i.data, ...neuf, ...liens } };
   });
   let ok = 0;
   const erreurs = [];

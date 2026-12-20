@@ -30,18 +30,33 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    puis suivre `linkedin_extraire.js` (défilement, puis extraction). Garder les fichiers de résultat.
    Si l'ordinateur n'est pas connecté, publier EduCarrière seul et le dire dans le compte rendu.
    `python3 linkedin.py <résultats...> --sortie /tmp/li.json`
-4. **Fiches** :
-   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/li.json`
+4. **Logos des employeurs** — RÈGLE ABSOLUE : l'image de chaque offre est toujours le vrai logo de
+   l'organisation. Seule exception : recruteur confidentiel ou nom inconnu → image « RC »
+   (`emploi-logo-recruteur-confidentiel.jpg`, déjà dans `fiches.py`). Jamais de visuel de secteur,
+   d'image générique, de tuile au nom de l'entreprise ni de logo fabriqué.
+   - Chercher le logo dans cet ordre : logo EduCarrière de l'offre, page LinkedIn officielle de
+     l'entreprise (vérifier qu'il s'agit bien d'elle : ville, site, secteur ; refuser les pages
+     « À propos » créées automatiquement), site officiel, page Facebook, Google Images.
+   - Télécharger, regarder l'image (logo net, bonne entreprise, pas déformé), la centrer dans un carré
+     600x600 sur fond blanc, l'envoyer (generate-upload-url + curl PUT) et ajouter son
+     `wix:image://v1/<id>/<nom>#originWidth=600&originHeight=600` dans `logos-wix.json`
+     (clé = `cle_employeur(nom)`). Copier aussi dans `/mnt/project-files/offres-emploi-ci/logos-wix.json`.
+   - `fiches.py` met de côté toute offre dont l'organisation n'a pas encore de vrai logo et en donne la
+     liste dans `lot.rapport.json` (`logos_a_trouver`). Chercher ces logos, puis relancer `fiches.py`.
+5. **Fiches** :
+   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/li.json`
+   Le type d'opportunité (Stage, CDI, CDD, Consultance…, sinon « Emploi ») va dans le champ `prix`
+   (affiché en haut de la carte et dans la fiche), le nom de l'entreprise dans `nomEtPrnoms` (rubrique Responsable).
    Contrôler `lot.rapport.json` et relire une dizaine de titres : pas de titre tronqué ou absurde,
    pas de métier exclu (chauffeur, gardien, ménagère, vendeuse, livreur, etc.), pas de demande d'argent.
-5. **Publication** : `python3 emballer.py lot.json lot.png` ; ExecuteWixAPI `generate-upload-url`
+6. **Publication** : `python3 emballer.py lot.json lot.png` ; ExecuteWixAPI `generate-upload-url`
    (dossier `/offres-emploi-ci/lots`) ; `curl -X PUT --data-binary @lot.png -H "Content-Type: image/png" <url>` ;
    exécuter `wix_publier.js` en remplaçant `MEDIA_ID` par l'identifiant renvoyé.
    Puis `python3 registre_maj.py registre.json lot.json` et copier le lot dans `lots/`.
    Supprimer ensuite le fichier PNG du lot dans la médiathèque Wix.
-6. **Vérification** : ouvrir la page Emploi et deux fiches sur mobile (Playwright, iPhone) : la page
+7. **Vérification** : ouvrir la page Emploi et deux fiches sur mobile (Playwright, iPhone) : la page
    s'affiche, les liens de candidature et de source répondent, le bloc JSON-LD JobPosting n'est pas vide.
-7. **Compte rendu** (moins de 80 mots) : offres publiées par source, offres supprimées, total en ligne,
+8. **Compte rendu** (moins de 80 mots) : offres publiées par source, offres supprimées, total en ligne,
    usage CMS, problème éventuel.
 
 ## Règles de tri (validées par l'utilisateur)
@@ -60,3 +75,8 @@ Offres hors Côte d'Ivoire, offres expirées ou qui expirent sous 2 jours, annon
 - Le bac à sable Wix ne lit pas les sites externes : le lot passe par une image PNG de la médiathèque.
 - LinkedIn : défilement uniquement dans des appels attendus ; pas de défilement en tâche de fond.
 - EduCarrière est parfois très lent : relancer plus tard plutôt que d'insister.
+
+## Mise à jour de fiches déjà en ligne
+
+Régénérer les fiches avec `fiches.fiche()` (liste `[{cle, data}]`), emballer, envoyer, puis exécuter
+`wix_maj.js` : il garde l'identifiant, le titre (donc l'adresse) et l'URL des données structurées.
