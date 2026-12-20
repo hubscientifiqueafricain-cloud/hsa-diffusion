@@ -119,12 +119,31 @@ def confidentiel(employeur):
     return bool(RE_CONFIDENTIEL.match(sans_accents((employeur or "").strip()).lower()))
 
 
+MOTS_NON_NOMS = re.compile(r"^(?:contexte|avis|notre|nous|elle|il|on|abidjan|docteur|soci[eé]t[eé]|entreprise|l[’']entreprise|direction|"
+                           r"cabinet|vtc|qhse|une?|dans|pour|afin|important|urgent|offre|poste|livreur|qui|recrutement|profil|logistics|a la|march[eé])\b", re.I)
+RE_NOM_RECRUTE = re.compile(r"((?:[A-Z0-9][\w&'’\-\.]*\s+){0,5}?[A-Z0-9][\w&'’\-\.]*)\s+(?:recrute|RECRUTE|recherche|RECHERCHE)\b")
+
+
+def employeur_dans_texte(texte):
+    """Nom de l'entreprise quand le texte d'une annonce sans employeur dit « X recrute »."""
+    for m in RE_NOM_RECRUTE.finditer((texte or "")[:500]):
+        nom = re.sub(r"\s+", " ", m.group(1)).strip(" .-")
+        nom = re.sub(r"^\d+\.\s*", "", nom)
+        nom = re.sub(r"^(?:la soci[eé]t[eé]|l[’']entreprise|le cabinet|la structure|le groupe)\s+", "", nom, flags=re.I)
+        if len(nom) < 3 or MOTS_NON_NOMS.match(nom):
+            continue
+        return nom
+    return ""
+
+
 def fiche(o, visuels, logos=None):
     fam_cle, fam_lib = famille(o.get("secteur", ""), o["titre"])
     o["employeur"] = (o["employeur"] or "").replace("\\'", "'")  # EduCarrière échappe parfois l'apostrophe
     o["titre"] = o["titre"].replace("\\'", "'")
     if re.match(r"educarri", o["employeur"] or "", re.I):
-        o["employeur"] = ""  # offre déposée sur EduCarrière par un recruteur qui ne se nomme pas
+        # Offre déposée sur EduCarrière sans nom d'employeur. Si le texte nomme l'entreprise
+        # (« LE SURSAUT recrute… »), c'est elle : il faut son vrai logo. Sinon, recruteur confidentiel.
+        o["employeur"] = employeur_dans_texte(o.get("texte", ""))
     # Règle HSA : le nom de l'organisation est toujours écrit entièrement en majuscules.
     o["employeur"] = re.sub(r"\s+", " ", o["employeur"]).strip().upper()
     if o["employeur"]:
