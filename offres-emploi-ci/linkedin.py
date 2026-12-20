@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from commun import (offre_vide, nettoyer, est_cote_divoire, extraire_contacts, trouver_date_limite,
+from commun import (offre_vide, nettoyer, est_cote_divoire, extraire_contacts, trouver_date_limite, lire_date,
                     RE_ARNAQUE, VILLES_CI)
 
 JOURS_SANS_LIMITE = 21  # durée d'affichage d'une offre sans date limite publiée
@@ -220,6 +220,13 @@ def analyser(p, maintenant):
     m = re.search(r"(?:niveau|dipl[ôo]me|formation)\s*:?\s*(bac\s*\+\s*\d|bts|dut|licence|master|bac\b)", t, re.I)
     o["niveau"] = nettoyer(m.group(1)).upper().replace(" ", "") if m else ""
     dp = date_post(p.get("age", ""), maintenant)
+    # Un relais LinkedIn cite parfois la date de l'offre d'origine (« Publiée le : 18 décembre ») :
+    # on garde la plus ancienne, pour que l'en-tête de la fiche et le texte disent la même chose.
+    mo = re.search(r"publi[ée]e? le\s*:?\s*([^\n]{4,30})", t, re.I)
+    if mo:
+        d_orig = lire_date(mo.group(1), dp)
+        if d_orig and d_orig < dp and dp - d_orig <= timedelta(days=30):
+            dp = d_orig
     o["date_publication"] = dp.isoformat()
     dl = trouver_date_limite(t, dp)
     if not dl:
