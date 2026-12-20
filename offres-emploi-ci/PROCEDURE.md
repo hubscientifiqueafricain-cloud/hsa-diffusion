@@ -37,6 +37,12 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    - Chercher le logo dans cet ordre : logo EduCarrière de l'offre, page LinkedIn officielle de
      l'entreprise (vérifier qu'il s'agit bien d'elle : ville, site, secteur ; refuser les pages
      « À propos » créées automatiquement), site officiel, page Facebook, Google Images.
+     Pour une offre venue d'un post LinkedIn : ouvrir le post ; s'il est publié par la page de
+     l'entreprise (ou de sa filiale qui recrute), son avatar est le logo. Si le post vient d'un
+     agrégateur, lire le texte (site, e-mail, activité) pour retrouver la bonne page.
+   - Raccourci : `site-media/v1/files/import` avec l'URL publique du logo (LinkedIn, Wikimedia…)
+     fait télécharger l'image par Wix lui-même, sans passer par le conteneur.
+   - Si aucun logo n'existe nulle part (petite structure sans présence en ligne), ne pas publier l'offre.
    - Télécharger, regarder l'image (logo net, bonne entreprise, pas déformé), la centrer dans un carré
      600x600 sur fond blanc, l'envoyer (generate-upload-url + curl PUT) et ajouter son
      `wix:image://v1/<id>/<nom>#originWidth=600&originHeight=600` dans `logos-wix.json`
