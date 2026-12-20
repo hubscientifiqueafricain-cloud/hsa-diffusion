@@ -9,6 +9,7 @@ Usage : fiches.py --registre registre.json --visuels visuels-wix.json [--logos l
 Écrit le lot (liste de {cle, signature, date_limite, data}) et un rapport des rejets à côté.
 """
 import html as _html, json, re, sys
+from urllib.parse import urlparse
 from datetime import date
 from pathlib import Path
 
@@ -26,6 +27,43 @@ SITE = "https://www.hubscientifiqueafricain.com"
 SIGNATURE_HSA = "HSA, le réseau social scientifique n°1 dédié à la valorisation des résultats de la recherche"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
+
+
+# Liens qui ne permettent pas de postuler : pages de relais, réseaux sociaux à connexion obligatoire,
+# formulaires qui exigent un compte, serveurs injoignables.
+RE_LIEN_INUTILE = re.compile(r"hubscientifique|educarriere|linkedin\.com|facebook|forms\.gle|192\.99\.63\.95", re.I)
+SITES_OFFICIELS = ("careers.un.org", "www.academictransfer.com", "www.jobs.ac.uk")
+
+
+
+def sans_markdown(h):
+    """Convertit le Markdown brut laissé dans les annonces (**gras**, ### titres, puces * + -) en HTML
+    et retire les émojis perdus à l'import (« ???? »)."""
+    h = re.sub(r"\*\*([^*<]+?)\*\*", r"<strong>\1</strong>", h).replace("**", "")
+    h = re.sub(r"(<p[^>]*>)\s*(<strong>)?\s*#{1,6}\s+", r"\1<strong>", h)
+    h = re.sub(r"<strong>([^<]*)</strong>([^<]*)</strong>", r"<strong>\1\2</strong>", h)
+    h = re.sub(r"(<p[^>]*>)\s*(<strong>)?\s*[*+]\s+", lambda m: m.group(1) + "• " + (m.group(2) or ""), h)
+    h = re.sub(r"(<p[^>]*>)\s*-\s+", r"\1• ", h)
+    h = re.sub(r"\?{2,}\s*", "", h)
+    h = re.sub(r"(\d)\?(\s)", r"\1e\2", h)
+    h = re.sub(r"<strong><strong>(.*?)</strong></strong>", r"<strong>\1</strong>", h)
+    return re.sub(r"<p><strong>((?:(?!</strong>).)*)</p>", r"<p><strong>\1</strong></p>", h)
+
+def lien_candidature(o):
+    """Lien du bouton « Postuler » : le site de candidature officiel s'il existe, sinon l'e-mail
+    de candidature (mailto:), sinon la page source de l'offre (qui a son propre bouton Postuler)."""
+    src = o["lien_source"]
+    dom = urlparse(src).hostname or ""
+    if dom in SITES_OFFICIELS:
+        return src
+    liens = [u for u in o["liens"] if u.startswith("http") and u != src and not RE_LIEN_INUTILE.search(u)]
+    if dom != "www.linkedin.com" and liens:
+        return liens[0]
+    if dom == "www.linkedin.com" and o["liens"] and o["liens"][0].startswith("http") and not o["emails"]:
+        return o["liens"][0]
+    if o["emails"]:
+        return "mailto:" + o["emails"][0]
+    return src
 
 def date_fr(iso):
     d = date.fromisoformat(iso)
@@ -207,6 +245,7 @@ def fiche(o, visuels, logos=None):
                      + (f"Date limite : {lim_txt}. " if not o["limite_estimee"] else "")
                      + "Détails et candidature sur HSA.", 155)
     contact = " – ".join(o["emails"][:1] + o["telephones"][:1]) or (o["liens"][0] if o["liens"] else "")
+    lien_postuler = lien_candidature(o)
     # Règle HSA : l'image est toujours le vrai logo de l'organisation (trouvé sur son site, LinkedIn,
     # ses réseaux ou Google). Seule exception : recruteur confidentiel ou nom inconnu -> image « RC ».
     # Jamais de visuel de secteur, d'image générique ou de logo fabriqué. Sans vrai logo, l'offre attend.
@@ -224,7 +263,7 @@ def fiche(o, visuels, logos=None):
         "dateDeDbut": {"$date": o["date_publication"] + "T00:00:00Z"},
         "dateDeFin": {"$date": limite + "T23:59:59Z"},
         "brveDescription": breve,
-        "description_fld": "\n".join(fiche_html),
+        "description_fld": sans_markdown("\n".join(fiche_html)),
         "contact": contact[:200],
         "prix": type_,  # la case « prix » de la carte et de la fiche affiche le type d'opportunité
         "nomEtPrnoms": emp[:120],  # rubrique « Responsable » : le nom de l'entreprise
@@ -234,6 +273,7 @@ def fiche(o, visuels, logos=None):
         "ville": v,
         "niveau": o.get("niveau") or "",
         "sourceOffre": o["lien_source"],
+        "lienPostuler": lien_postuler,  # cible du bouton « Postuler à cette offre »
         "cleSource": o["cle"],
         "image_fld": logo,
         "logo": logo,
