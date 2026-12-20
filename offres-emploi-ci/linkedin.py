@@ -116,7 +116,10 @@ def lire_titre_employeur(t):
     employeur = propre(employeur.split(":")[-1])
     if len(employeur.split()) > 7 or re.search(r"[;?]|^(?:garder|nous|notre|vous)\b", employeur, re.I):
         employeur = ""
-    employeur = re.sub(r"^(?:la|le|les)\s+", "", employeur)
+    employeur = re.sub(r"^(?:allo[,!. ]*)+", "", employeur, flags=re.I).strip(" .,!")
+    employeur = re.sub(r"^(?:la|le|les)\s+|^l['’]\s*(?:agence\s+)?", "", employeur, flags=re.I)
+    titre = re.sub(r"^(?:son|sa|ses|leur|leurs|du|de la|des|un|une)\s+", "", titre, flags=re.I)
+    titre = titre[:1].upper() + titre[1:]
     if re.search(r"^(?:recrut|offre|emploi)|[;?]", titre, re.I) or len(titre) < 5 or titre[:1].islower():
         titre = ""
     return titre[:110], employeur[:80]
