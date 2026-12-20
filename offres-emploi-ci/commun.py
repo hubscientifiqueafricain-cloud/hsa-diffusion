@@ -149,6 +149,7 @@ METIERS_ECARTES = [
     r"manutentionnaire", r"[ée]chafaudeur", r"carreleur", r"ma[çc]on", r"peintre en b[âa]timent", r"ferrailleur",
     r"soudeur", r"plombier", r"menuisier", r"monteur[- ]poseur", r"aide[- ]", r"domestique", r"pompiste",
     r"h[ôo]tesse", r"coffrage", r"concierge", r"standardiste", r"employ[ée]e? de maison", r"agent(?:e)? de propret[ée]", r"boulanger", r"p[âa]tissier",
+    r"technicien", r"m[ée]canicien", r"[ée]lectricien", r"climaticien",
     r"coiffeu", r"esth[ée]ticienne", r"couturi[èe]re", r"tailleur", r"barman", r"commis",
 ]
 RE_ECARTE = re.compile(r"\b(?:" + "|".join(METIERS_ECARTES) + r")", re.I)
@@ -166,6 +167,9 @@ def dans_perimetre(o):
     titre = sans_accents(o.get("titre", "")).lower().replace("\u2019", "'")
     if RE_GARDE_FORCE.search(titre):
         return True, ""
+    if re.search(r"nettoyage|menage|entretien des locaux", titre):
+        return False, "métier hors périmètre"
+    # Techniciens et petits métiers : hors périmètre (sauf niveau ingénieur, chef ou responsable).
     if RE_ECARTE.search(o.get("titre", "").replace("\u2019", "'")) or RE_ECARTE.search(titre):
         # « Chef de chantier », « Responsable des achats » restent ; « Chef plombier » est un métier écarté.
         if not re.search(r"\b(ingenieur|responsable|directeur|manager|coordonnat|superviseur|chef de (projet|service|chantier)|charge(?:e|s|es)?\b)", titre):

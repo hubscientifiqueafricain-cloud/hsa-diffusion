@@ -49,6 +49,18 @@ def sans_markdown(h):
     h = re.sub(r"<strong><strong>(.*?)</strong></strong>", r"<strong>\1</strong>", h)
     return re.sub(r"<p><strong>((?:(?!</strong>).)*)</p>", r"<p><strong>\1</strong></p>", h)
 
+def format_tel(t):
+    """Numéro ivoirien local (10 chiffres) -> « +225 XX XX XX XX XX » ; sinon numéro nettoyé."""
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", t).strip()
+    d = re.sub(r"\D", "", t)
+    if not t.startswith("+"):
+        if re.fullmatch(r"225\d{10}", d):
+            d = d[3:]
+        if re.fullmatch(r"0\d{9}", d):
+            return "+225 " + " ".join(re.findall(r"\d\d", d))
+    return t
+
+
 def lien_candidature(o):
     """Lien du bouton « Postuler » : le site de candidature officiel s'il existe, sinon l'e-mail
     de candidature (mailto:), sinon la page source de l'offre (qui a son propre bouton Postuler)."""
@@ -244,7 +256,9 @@ def fiche(o, visuels, logos=None):
     seo_desc = coupe(f"Emploi {v} : {emp} recrute {titre_court}. "
                      + (f"Date limite : {lim_txt}. " if not o["limite_estimee"] else "")
                      + "Détails et candidature sur HSA.", 155)
-    contact = " – ".join(o["emails"][:1] + o["telephones"][:1]) or (o["liens"][0] if o["liens"] else "")
+    # Rubrique « Nous contacter » : la ligne téléphone (champ contact) ne contient qu'un numéro,
+    # la ligne e-mail (nouveauChamp1) l'adresse e-mail. Jamais d'URL ni de texte dans le champ téléphone.
+    contact = format_tel(o["telephones"][0]) if o["telephones"] else "Non communiqué"
     lien_postuler = lien_candidature(o)
     # Règle HSA : l'image est toujours le vrai logo de l'organisation (trouvé sur son site, LinkedIn,
     # ses réseaux ou Google). Seule exception : recruteur confidentiel ou nom inconnu -> image « RC ».
@@ -280,6 +294,10 @@ def fiche(o, visuels, logos=None):
     }
     if o["emails"]:
         data["nouveauChamp1"] = o["emails"][0]
+    elif o["telephones"]:
+        data["nouveauChamp1"] = "Pas d'e-mail public – contactez le recruteur au numéro ci-dessous"
+    else:
+        data["nouveauChamp1"] = "Pas d'e-mail public – postulez avec le bouton « Postuler à cette offre »"
     # Données structurées Google for Jobs (l'URL de la page est ajoutée après l'insertion).
     jp = {
         "@context": "https://schema.org", "@type": "JobPosting",
