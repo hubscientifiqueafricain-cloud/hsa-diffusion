@@ -180,3 +180,39 @@ def signature(titre, employeur):
     mots = sorted({m for m in t.split() if m not in vides and len(m) > 1})
     emp = re.sub(r"[^a-z0-9 ]", " ", sans_accents((employeur or "").lower())).split()
     return " ".join(mots) + "|" + (emp[0] if emp else "")
+
+
+# Type d'opportunité affiché sur la carte et la fiche (champ « prix » de la collection).
+_CONTRATS = [
+    (r"\bstages?\b|stagiaires?|\binterns?(?:hip)?\b", "Stage"),
+    (r"alternance|apprenti", "Alternance"),
+    (r"\bCDI\b|dur[ée]e ind[ée]termin[ée]e|permanent contract", "CDI"),
+    (r"\bCDD\b|dur[ée]e d[ée]termin[ée]e|fixed[- ]term", "CDD"),
+    (r"consultant|consultance|freelance|prestataire|\bTDR\b|termes de r[ée]f[ée]rence", "Consultance"),
+    (r"int[ée]rim", "Intérim"),
+    (r"volontaire|volontariat|\bVSC\b|\bVNU\b|\bUNV\b|b[ée]n[ée]volat", "Volontariat"),
+]
+_CONTRATS_TEXTE = [
+    (r"\bCDI\b|[Dd]ur[ée]e ind[ée]termin[ée]e", "CDI"),
+    (r"\bCDD\b|[Dd]ur[ée]e d[ée]termin[ée]e", "CDD"),
+    (r"[Cc]ontrat de (?:consultance|prestation)|[Mm]ission de consultance", "Consultance"),
+    (r"(?:recrut\w*|recherch\w*)\s+(?:un |une |des |\(?\d+\)? )?(?:jeunes? )?stagiaires?|[Cc]ontrat de stage|[Ss]tage (?:pr[ée]-?embauche|professionnel|acad[ée]mique|de fin)", "Stage"),
+    (r"\b[Ii]nt[ée]rim\b", "Intérim"),
+    (r"\bVSC\b|[Vv]olontariat", "Volontariat"),
+]
+_TYPES_JSONLD = {"INTERN": "Stage", "PART_TIME": "Temps partiel", "CONTRACTOR": "Consultance",
+                 "TEMPORARY": "CDD", "VOLUNTEER": "Volontariat"}
+
+
+def type_contrat(titre, texte="", emploi_type=""):
+    """Stage, CDI, CDD, Consultance… ; « Emploi » quand l'offre ne le précise pas."""
+    trouve = [(m.start(), lib) for motif, lib in _CONTRATS for m in [re.search(motif, titre, re.I)] if m]
+    if trouve:
+        return min(trouve)[1]
+    # Dans le corps, seuls les termes de contrat sans ambiguïté comptent (« stagiaires » ou
+    # « consultants » y désignent souvent des collègues, pas le poste).
+    trouve = [(m.start(), lib) for motif, lib in _CONTRATS_TEXTE for m in [re.search(motif, texte[:3000])] if m]
+    if trouve:
+        return min(trouve)[1]
+    et = emploi_type if isinstance(emploi_type, str) else (emploi_type or [""])[0]
+    return _TYPES_JSONLD.get(et, "Emploi")

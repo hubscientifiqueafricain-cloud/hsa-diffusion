@@ -70,8 +70,10 @@ def analyser(url, h):
     corps = [l for l in lignes[d:f] if l not in ("-->",)]
     adr = (jp.get("jobLocation") or {}).get("address") or {}
     o = offre_vide("educarriere", str((jp.get("identifier") or {}).get("value") or re.search(r"offre-(\d+)", url).group(1)))
-    o["titre"] = nettoyer(jp.get("title", ""))
-    o["employeur"] = nettoyer((jp.get("hiringOrganization") or {}).get("name", ""))
+    o["titre"] = nettoyer(jp.get("title", "")).replace("\\'", "'")
+    o["employeur"] = nettoyer((jp.get("hiringOrganization") or {}).get("name", "")).replace("\\'", "'")
+    o["logo_url"] = (jp.get("hiringOrganization") or {}).get("logo") or ""
+    o["emploi_type"] = jp.get("employmentType") or ""
     o["lieu"] = nettoyer(adr.get("streetAddress") or "")
     o["zone"] = nettoyer(adr.get("addressLocality") or "")
     o["pays_code"] = adr.get("addressCountry") or ""

@@ -2,9 +2,10 @@
 """Fusionne les offres collectées, applique le périmètre et l'anti-doublon, et fabrique les fiches CMS
 de la collection Wix « Ajout opportunité » (id Ajouterunepublication), page Emploi.
 
-Usage : fiches.py --registre registre.json --visuels visuels-wix.json --sortie lot.json [--max 400] offres1.json offres2.json ...
+Usage : fiches.py --registre registre.json --visuels visuels-wix.json [--logos logos-wix.json] --sortie lot.json [--max 400] offres1.json offres2.json ...
 - registre.json : {cle: {...}} des offres déjà publiées (et signatures) ; lu seulement ici.
 - visuels-wix.json : {famille: "wix:image://v1/..."} (ids Wix des visuels par famille).
+- logos-wix.json : {cle_employeur(nom): "wix:image://v1/..."} (logos des entreprises importés dans Wix).
 Écrit le lot (liste de {cle, signature, date_limite, data}) et un rapport des rejets à côté.
 """
 import html as _html, json, re, sys
@@ -12,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from commun import dans_perimetre, signature, aujourdhui, nettoyer, RE_ARNAQUE
+from commun import dans_perimetre, signature, aujourdhui, nettoyer, RE_ARNAQUE, type_contrat, sans_accents
 from secteurs import famille
 
 
@@ -52,8 +53,34 @@ def ville(o):
     return "Côte d'Ivoire"
 
 
+J = '<p style="text-align: justify;">'
+ESPACE = "<p><br></p>"
+# Rubriques usuelles d'une offre : chacune devient un intertitre précédé d'un espace.
+RE_RUBRIQUE = re.compile(
+    r"^(?:\W{0,3}\s*)(?:vos |les |nos |principales? |\d+[.)]\s*)?(?:missions?|responsabilit|t[aâ]ches|activit[ée]s|attributions|r[ôo]le|"
+    r"profil|qualifications?|comp[ée]tences|exigences|crit[èe]res|conditions|avantages|r[ée]mun[ée]ration|ce que nous offrons|"
+    r"dossiers?|pi[èe]ces|candidature|modalit[ée]s|comment postuler|qui sommes|[àa] propos|about|pr[ée]sentation|contexte|"
+    r"description du poste|poste|objectifs?|formation|exp[ée]riences?|savoir|aptitudes|lieu|date limite|nous recherchons|"
+    r"requirements|responsibilities|qualifications|how to apply|what we offer)", re.I)
+
+
+def _lien(e):
+    e = re.sub(r"(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener nofollow">\1</a>', e)
+    return re.sub(r"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})", r'<a href="mailto:\1">\1</a>', e)
+
+
+def est_rubrique(l):
+    if len(l) >= 70 or l.startswith(("-", "•", "·", "*")):
+        return False
+    lettres = re.sub(r"[^A-Za-zÀ-ÿ]", "", l)
+    # « Lieu : Abidjan » est une information, pas un intertitre.
+    if re.search(r"\s:\s*\S", l) and not lettres.isupper():
+        return False
+    return (len(lettres) >= 4 and lettres.isupper()) or l.endswith(":") or bool(RE_RUBRIQUE.match(l) and len(l) < 45)
+
+
 def paragraphes(texte):
-    """Texte brut de l'offre -> HTML simple (titres de rubrique en gras, puces conservées)."""
+    """Texte brut de l'offre -> HTML en rubriques espacées (intertitres en gras, paragraphes justifiés)."""
     out = []
     for l in texte.split("\n"):
         l = l.strip()
@@ -62,22 +89,33 @@ def paragraphes(texte):
         l = re.sub(r"(?:^|\s)#[\wÀ-ÿ]+", "", l).strip()
         if not l:
             continue
-        e = html.escape(l)
-        e = re.sub(r"(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener nofollow">\1</a>', e)
-        e = re.sub(r"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})", r'<a href="mailto:\1">\1</a>', e)
-        if len(l) < 60 and (l.isupper() or l.endswith(":")) and not l.startswith(("-", "•", "·")):
-            out.append(f"<p><strong>{e}</strong></p>")
+        e = _lien(html.escape(l))
+        if est_rubrique(l):
+            if out and out[-1] != ESPACE:
+                out.append(ESPACE)
+            titre = l.rstrip(" :")
+            out.append(f"<p><strong>{_lien(html.escape(titre))}</strong></p>")
         else:
-            out.append(f"<p>{e}</p>")
-    return "\n".join(out[:120])
+            out.append(f"{J}{e}</p>")
+    return "\n".join(out[:140])
 
 
-def fiche(o, visuels):
+def cle_employeur(nom):
+    """Nom d'employeur normalisé, pour retrouver son logo d'une source à l'autre."""
+    n = sans_accents(nom or "").lower()
+    n = re.sub(r"\b(?:groupe|group|sa|sarl|sas|ci|cote d'ivoire|côte d'ivoire|plc|ltd)\b", " ", n)
+    return re.sub(r"[^a-z0-9]+", "", n)
+
+
+def fiche(o, visuels, logos=None):
     fam_cle, fam_lib = famille(o.get("secteur", ""), o["titre"])
+    o["employeur"] = (o["employeur"] or "").replace("\\'", "'")  # EduCarrière échappe parfois l'apostrophe
+    o["titre"] = o["titre"].replace("\\'", "'")
+    if re.match(r"educarri", o["employeur"] or "", re.I):
+        o["employeur"] = ""  # offre déposée sur EduCarrière par un recruteur qui ne se nomme pas
     emp = o["employeur"] or "Recruteur confidentiel"
     v = ville(o)
-    stage = bool(re.search(r"\bstage|stagiaire", o["titre"], re.I)) or o.get("contrat") == "Stage"
-    type_ = "Stage" if stage else "Offre d'emploi"
+    type_ = type_contrat(o["titre"], o.get("texte", ""), o.get("emploi_type", ""))
     titre_court = coupe(o["titre"], 90)
     titre = f"{titre_court} – {emp}" if o["employeur"] else f"{titre_court} – {v}"
     limite = o["date_limite"]
@@ -93,29 +131,31 @@ def fiche(o, visuels):
         post.append(f'<li><p>En ligne : <a href="{html.escape(u)}" target="_blank" rel="noopener nofollow">{html.escape(u)}</a></p></li>')
     for t in o["telephones"]:
         post.append(f"<li><p>Par téléphone ou WhatsApp : {html.escape(t)}</p></li>")
-    fiche_html = [
-        "<p><strong>📋 Fiche du poste</strong></p>",
+    cles = [
+        "<p><strong>📋 Informations clés du poste</strong></p>",
         f"<p><strong>🏢 Employeur :</strong> {html.escape(emp)}</p>",
         f"<p><strong>💼 Poste :</strong> {html.escape(o['titre'])}</p>",
+        f"<p><strong>📄 Type d'opportunité :</strong> {type_}</p>",
         f"<p><strong>📍 Lieu :</strong> {html.escape(o.get('lieu') or v)}</p>",
         f"<p><strong>🗂️ Secteur :</strong> {html.escape(o.get('secteur') or fam_lib)}</p>",
     ]
     if o.get("niveau"):
-        fiche_html.append(f"<p><strong>🎓 Niveau demandé :</strong> {html.escape(o['niveau'])}</p>")
-    fiche_html += [
-        f"<p><strong>📄 Type :</strong> {type_}</p>",
+        cles.append(f"<p><strong>🎓 Niveau demandé :</strong> {html.escape(o['niveau'])}</p>")
+    cles += [
         f"<p><strong>🗓️ Publiée le :</strong> {date_fr(o['date_publication'])}</p>",
         (f"<p><strong>⛔ Date limite :</strong> {lim_txt}</p>" if not o["limite_estimee"] else
          f"<p><strong>⛔ Date limite :</strong> non précisée par le recruteur (offre affichée jusqu'au {lim_txt})</p>"),
-        "<p><br></p>", "<p><strong>📝 L'offre</strong></p>", paragraphes(o["texte"]), "<p><br></p>",
-        "<p><strong>🚀 Comment postuler ?</strong></p>",
-        "<ul>" + "".join(post) + "</ul>" if post else "<p>Suivez les instructions de l'offre ci-dessus.</p>",
-        "<p><br></p>",
-        f'<p><strong>Source :</strong> offre publiée sur <a href="{html.escape(o["lien_source"])}" target="_blank" rel="noopener">{src}</a>'
+    ]
+    fiche_html = cles + [
+        ESPACE, ESPACE, "<p><strong>📝 L'offre</strong></p>", ESPACE, paragraphes(o["texte"]),
+        ESPACE, ESPACE, "<p><strong>🚀 Comment postuler ?</strong></p>",
+        "<ul>" + "".join(post) + "</ul>" if post else f"{J}Suivez les instructions de l'offre ci-dessus.</p>",
+        ESPACE,
+        f'{J}<strong>Source :</strong> offre publiée sur <a href="{html.escape(o["lien_source"])}" target="_blank" rel="noopener">{src}</a>'
         + (f" (relayée par {html.escape(o['relais'])})" if o.get("relais") and o["source"] == "linkedin" else "") + ".</p>",
-        "<p><strong>⚠️ Attention :</strong> un recrutement ne doit jamais être payant. Ne versez jamais d'argent "
+        f"{J}<strong>⚠️ Attention :</strong> un recrutement ne doit jamais être payant. Ne versez jamais d'argent "
         "(frais de dossier, de formation ou de visite médicale) à un recruteur. Signalez toute demande suspecte à HSA.</p>",
-        "<p><br></p>",
+        ESPACE,
         f"<p><strong>{SIGNATURE_HSA}.</strong></p>",
         f'<p>👉 <a href="{SITE}">Rejoins HSA</a> : opportunités, réseau et visibilité pour les talents africains.</p>',
     ]
@@ -124,7 +164,8 @@ def fiche(o, visuels):
                      + (f"Date limite : {lim_txt}. " if not o["limite_estimee"] else "")
                      + "Détails et candidature sur HSA.", 155)
     contact = " – ".join(o["emails"][:1] + o["telephones"][:1]) or (o["liens"][0] if o["liens"] else "")
-    img = visuels.get(fam_cle) or visuels.get("autres")
+    # Logo de l'entreprise (EduCarrière ou tuile au nom de l'entreprise) ; visuel du secteur en dernier recours.
+    logo = (logos or {}).get(cle_employeur(emp)) or visuels.get(fam_cle) or visuels.get("autres")
     data = {
         "title_fld": titre[:200],
         "titreDeLopportunit": titre[:200],
@@ -135,7 +176,8 @@ def fiche(o, visuels):
         "brveDescription": breve,
         "description_fld": "\n".join(fiche_html),
         "contact": contact[:200],
-        "prix": "Gratuit",
+        "prix": type_,  # la case « prix » de la carte et de la fiche affiche le type d'opportunité
+        "nomEtPrnoms": emp[:120],  # rubrique « Responsable » : le nom de l'entreprise
         "seoTitre": seo_titre,
         "seoDescription": seo_desc,
         "secteur": fam_lib,
@@ -143,8 +185,8 @@ def fiche(o, visuels):
         "niveau": o.get("niveau") or "",
         "sourceOffre": o["lien_source"],
         "cleSource": o["cle"],
-        "image_fld": img,
-        "logo": img,
+        "image_fld": logo,
+        "logo": logo,
     }
     if o["emails"]:
         data["nouveauChamp1"] = o["emails"][0]
@@ -155,7 +197,8 @@ def fiche(o, visuels):
         # Wix vide tout le bloc JSON-LD s'il contient une balise : description en texte brut.
         "description": re.sub(r"\s+", " ", breve + " " + re.sub(r"[<>]", " ", o["texte"]))[:4000].strip(),
         "datePosted": o["date_publication"], "validThrough": limite + "T23:59:59+00:00",
-        "employmentType": "INTERN" if stage else "FULL_TIME",
+        "employmentType": {"Stage": "INTERN", "Consultance": "CONTRACTOR", "CDD": "TEMPORARY", "Intérim": "TEMPORARY",
+                           "Volontariat": "VOLUNTEER", "Temps partiel": "PART_TIME"}.get(type_, "FULL_TIME"),
         "hiringOrganization": {"@type": "Organization", "name": emp},
         "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": v if v not in ("Côte d'Ivoire", "Intérieur du pays") else "Abidjan", "addressCountry": "CI"}},
         "industry": fam_lib, "directApply": False,
@@ -174,6 +217,8 @@ def main():
     maxi = int(opt("--max", "400"))
     reg = json.loads(reg_f.read_text()) if reg_f.exists() else {}
     visuels = json.loads(vis_f.read_text())
+    logos_f = opt("--logos")
+    logos = json.loads(Path(logos_f).read_text()) if logos_f and Path(logos_f).exists() else {}
     sigs = {v.get("signature") for v in reg.values() if isinstance(v, dict)}
     today = aujourdhui()
     # Une offre qui expire aujourd'hui ou demain n'est plus utile au lecteur : on la saute.
@@ -202,7 +247,7 @@ def main():
         if sig in sigs:
             rej("doublon d'une offre déjà publiée"); continue
         sigs.add(sig); vues.add(o["cle"])
-        data, fam = fiche(o, visuels)
+        data, fam = fiche(o, visuels, logos)
         lot.append({"cle": o["cle"], "signature": sig, "date_limite": o["date_limite"], "famille": fam, "data": data})
         if len(lot) >= maxi:
             break
