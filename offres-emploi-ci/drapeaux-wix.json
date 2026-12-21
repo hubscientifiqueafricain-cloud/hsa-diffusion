@@ -1,0 +1,66 @@
+{
+ "ci": {
+  "pays": "Côte d'Ivoire",
+  "drapeau": "wix:image://v1/3126f7_dc5fc81ff0b849a3af1158247cec6d3c~mv2.png/drapeau-ci.png#originWidth=160&originHeight=160"
+ },
+ "ch": {
+  "pays": "Suisse",
+  "drapeau": "wix:image://v1/3126f7_3935ca4b7b074cddb434863d20d7dbdd~mv2.png/drapeau-ch.png#originWidth=160&originHeight=160"
+ },
+ "at": {
+  "pays": "Autriche",
+  "drapeau": "wix:image://v1/3126f7_8d07a382db364f7c914cec7b3ff075d9~mv2.png/drapeau-at.png#originWidth=160&originHeight=160"
+ },
+ "nl": {
+  "pays": "Pays-Bas",
+  "drapeau": "wix:image://v1/3126f7_e914f06fabd54a27bebf1be7b620fdf1~mv2.png/drapeau-nl.png#originWidth=160&originHeight=160"
+ },
+ "et": {
+  "pays": "Éthiopie",
+  "drapeau": "wix:image://v1/3126f7_f3d9b29946f942f5b185604c38558ec3~mv2.png/drapeau-et.png#originWidth=160&originHeight=160"
+ },
+ "ke": {
+  "pays": "Kenya",
+  "drapeau": "wix:image://v1/3126f7_3464e502967246d99a0776c8bc9fbec7~mv2.png/drapeau-ke.png#originWidth=160&originHeight=160"
+ },
+ "fr": {
+  "pays": "France",
+  "drapeau": "wix:image://v1/3126f7_ac5389a862764a8baad517f8b2a669c6~mv2.png/drapeau-fr.png#originWidth=160&originHeight=160"
+ },
+ "gb": {
+  "pays": "Royaume-Uni",
+  "drapeau": "wix:image://v1/3126f7_a05f4eb548fb4452ae168bfe3234c16f~mv2.png/drapeau-gb.png#originWidth=160&originHeight=160"
+ },
+ "nz": {
+  "pays": "Nouvelle-Zélande",
+  "drapeau": "wix:image://v1/3126f7_494740162cee4d94a8beb0c4facec665~mv2.png/drapeau-nz.png#originWidth=160&originHeight=160"
+ },
+ "ug": {
+  "pays": "Ouganda",
+  "drapeau": "wix:image://v1/3126f7_e6850346278d4feb89ec7b4f1c87e7a7~mv2.png/drapeau-ug.png#originWidth=160&originHeight=160"
+ },
+ "cd": {
+  "pays": "RD Congo",
+  "drapeau": "wix:image://v1/3126f7_e475c6bb8c614972aba92c5c038d17c5~mv2.png/drapeau-cd.png#originWidth=160&originHeight=160"
+ },
+ "zm": {
+  "pays": "Zambie",
+  "drapeau": "wix:image://v1/3126f7_e6737cef4ef646b7a8350f7d5204dac4~mv2.png/drapeau-zm.png#originWidth=160&originHeight=160"
+ },
+ "ga": {
+  "pays": "Gabon",
+  "drapeau": "wix:image://v1/3126f7_381baf8e00734aa6b6952873314b9604~mv2.png/drapeau-ga.png#originWidth=160&originHeight=160"
+ },
+ "za": {
+  "pays": "Afrique du Sud",
+  "drapeau": "wix:image://v1/3126f7_cddbc37ab86b4b8fb86c6384a1af7df2~mv2.png/drapeau-za.png#originWidth=160&originHeight=160"
+ },
+ "be": {
+  "pays": "Belgique",
+  "drapeau": "wix:image://v1/3126f7_b6d6531fef4e4d30878f05f02674b829~mv2.png/drapeau-be.png#originWidth=160&originHeight=160"
+ },
+ "eg": {
+  "pays": "Égypte",
+  "drapeau": "wix:image://v1/3126f7_8a137f48a4de4c56ad9ffe0786739ae6~mv2.png/drapeau-eg.png#originWidth=160&originHeight=160"
+ }
+}

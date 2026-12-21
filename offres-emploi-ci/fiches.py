@@ -103,6 +103,27 @@ def ville(o):
     return "Côte d'Ivoire"
 
 
+# Drapeau rond du pays (petit cercle à droite de la date limite sur la carte Emploi).
+DRAPEAUX = json.loads((Path(__file__).parent / "drapeaux-wix.json").read_text(encoding="utf-8"))
+PAYS_MOTS = [
+    ("ch", r"suisse|gen[èe]ve|berne|zurich|lausanne"), ("at", r"autriche|vienne"),
+    ("nl", r"pays-bas|la haye|delft|eindhoven|groningue|wageningen|amsterdam|utrecht|nim[èe]gue|rotterdam|leyde"),
+    ("et", r"[ée]thiopie|addis"), ("ke", r"kenya|nairobi"), ("fr", r"france|paris|lyon|marseille"),
+    ("gb", r"royaume-uni|londres|cambridge|glasgow|southampton|[ée]dimbourg|leeds|coventry|manchester|oxford"),
+    ("nz", r"nouvelle-z[ée]lande|christchurch"), ("ug", r"ouganda|entebbe|kampala"),
+    ("cd", r"rd congo|kinshasa|goma|beni"), ("zm", r"zambie|lusaka"), ("ga", r"gabon|libreville"),
+    ("za", r"afrique du sud|pretoria|johannesburg"), ("be", r"belgique|bruxelles"), ("eg", r"[ée]gypte|caire"),
+]
+
+
+def pays_drapeau(v):
+    """(pays, drapeau wix) d'après la ville affichée ; Côte d'Ivoire par défaut."""
+    for code, motif in PAYS_MOTS:
+        if re.search(rf"(?<![\w-])(?:{motif})(?![\w-])", v or "", re.I) and code in DRAPEAUX:
+            return DRAPEAUX[code]["pays"], DRAPEAUX[code]["drapeau"]
+    return DRAPEAUX["ci"]["pays"], DRAPEAUX["ci"]["drapeau"]
+
+
 J = '<p style="text-align: justify;">'
 ESPACE = "<p><br></p>"
 # Rubriques usuelles d'une offre : chacune devient un intertitre précédé d'un espace.
@@ -285,6 +306,8 @@ def fiche(o, visuels, logos=None):
         "seoDescription": seo_desc,
         "secteur": fam_lib,
         "ville": v,
+        "pays": pays_drapeau(v)[0],
+        "drapeau": pays_drapeau(v)[1],
         "niveau": o.get("niveau") or "",
         "sourceOffre": o["lien_source"],
         "lienPostuler": lien_postuler,  # cible du bouton « Postuler à cette offre »
