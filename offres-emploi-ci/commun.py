@@ -150,7 +150,7 @@ METIERS_ECARTES = [
     r"soudeur", r"plombier", r"menuisier", r"monteur[- ]poseur", r"aide[- ]", r"domestique", r"pompiste",
     r"h[ôo]tesse", r"coffrage", r"concierge", r"standardiste", r"employ[ée]e? de maison", r"agent(?:e)? de propret[ée]", r"boulanger", r"p[âa]tissier",
     r"technicien", r"m[ée]canicien", r"[ée]lectricien", r"climaticien",
-    r"coiffeu", r"esth[ée]ticienne", r"couturi[èe]re", r"tailleur", r"barman", r"commis", r"chargeur", r"tourneur", r"rayonniste", r"[ée]lectrom[ée]canicien",
+    r"coiffeu", r"esth[ée]ticienne", r"couturi[èe]re", r"tailleur", r"barman", r"commis", r"chargeur", r"tourneur", r"rayonniste", r"m[ée]tiers de bouche", r"partenaire commercial", r"responsable de salle", r"[ée]lectrom[ée]canicien",
 ]
 RE_ECARTE = re.compile(r"\b(?:" + "|".join(METIERS_ECARTES) + r")", re.I)
 RE_GARDE_FORCE = re.compile(r"t[ée]l[ée]conseill|t[ée]l[ée]-conseill|t[ée]l[ée]op[ée]rat|conseiller client|centre d'appels?|call ?center", re.I)
