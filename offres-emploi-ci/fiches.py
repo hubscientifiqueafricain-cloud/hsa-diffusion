@@ -236,7 +236,7 @@ def fiche(o, visuels, logos=None):
     titre = f"{titre_court} – {emp}" if o["employeur"] else f"{titre_court} – {v}"
     limite = o["date_limite"]
     lim_txt = date_fr(limite)
-    src = "EduCarrière" if o["source"] == "educarriere" else "LinkedIn"
+    src = SOURCES.get(o["source"], o["source"])
     breve = coupe(f"{emp} recrute : {titre_court}, à {v}. " +
                   (f"Candidature jusqu'au {lim_txt}." if not o["limite_estimee"] else "Postulez rapidement."), 200)
     # Comment postuler
@@ -340,6 +340,9 @@ def fiche(o, visuels, logos=None):
     return data, fam_cle
 
 
+SOURCES = {"educarriere": "EduCarrière", "novojob": "Novojob", "linkedin": "LinkedIn"}
+
+
 def main():
     a = sys.argv[1:]
     def opt(n, d=None):
@@ -362,7 +365,8 @@ def main():
     for f in a:
         offres += json.loads(Path(f).read_text())
     # EduCarrière d'abord (offre complète et vérifiée), puis LinkedIn.
-    offres.sort(key=lambda o: (o["source"] != "educarriere", o.get("date_limite", "")))
+    ordre = list(SOURCES)
+    offres.sort(key=lambda o: (ordre.index(o["source"]) if o["source"] in ordre else 9, o.get("date_limite", "")))
     def rej(r): rejets[r] = rejets.get(r, 0) + 1
     for o in offres:
         if o["cle"] in reg or o["cle"] in vues:
@@ -390,7 +394,7 @@ def main():
             break
     out_f.write_text(json.dumps(lot, ensure_ascii=False))
     rapport = {"fiches": len(lot), "rejets": rejets,
-               "par_source": {s: sum(1 for x in lot if x["cle"].startswith(s)) for s in ("educarriere", "linkedin")},
+               "par_source": {s: sum(1 for x in lot if x["cle"].startswith(s)) for s in SOURCES},
                "par_famille": {}, "logos_a_trouver": sorted(sans_logo)}
     for x in lot:
         rapport["par_famille"][x["famille"]] = rapport["par_famille"].get(x["famille"], 0) + 1
