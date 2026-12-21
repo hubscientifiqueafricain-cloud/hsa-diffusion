@@ -113,6 +113,15 @@ PAYS_MOTS = [
     ("nz", r"nouvelle-z[ée]lande|christchurch"), ("ug", r"ouganda|entebbe|kampala"),
     ("cd", r"rd congo|kinshasa|goma|beni"), ("zm", r"zambie|lusaka"), ("ga", r"gabon|libreville"),
     ("za", r"afrique du sud|pretoria|johannesburg"), ("be", r"belgique|bruxelles"), ("eg", r"[ée]gypte|caire"),
+    ("us", r"[ée]tats-unis|new york|washington"), ("gm", r"gambie|banjul"), ("lb", r"liban|beyrouth|naqoura"),
+    ("sd", r"soudan(?! du sud)|abyei|khartoum"), ("cl", r"chili|santiago"), ("th", r"tha[iï]lande|bangkok"),
+    ("jo", r"jordanie|amman"), ("it", r"italie|rome|brindisi|turin|florence"), ("tr", r"turquie|istanbul|ankara"),
+    ("co", r"colombie|bogota"), ("ve", r"venezuela|caracas"), ("de", r"allemagne|bonn|berlin|munich|hambourg"),
+    ("es", r"espagne|madrid|valence|barcelone"), ("af", r"afghanistan|kaboul"), ("kr", r"cor[ée]e du sud|s[ée]oul|incheon"),
+    ("sy", r"syrie|damas"), ("xk", r"kosovo|pristina"), ("bs", r"bahamas|nassau"), ("mx", r"mexique|mexico"),
+    ("pe", r"p[ée]rou|lima"), ("dk", r"danemark|copenhague"), ("pa", r"panama"), ("br", r"br[ée]sil|brasilia"),
+    ("bt", r"bhoutan|thimphou"), ("id", r"indon[ée]sie|jakarta"), ("al", r"albanie|tirana"),
+    ("sv", r"salvador"), ("ge", r"g[ée]orgie|tbilissi"),
 ]
 
 

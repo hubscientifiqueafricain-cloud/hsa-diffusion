@@ -62,5 +62,117 @@
  "eg": {
   "pays": "Égypte",
   "drapeau": "wix:image://v1/3126f7_8a137f48a4de4c56ad9ffe0786739ae6~mv2.png/drapeau-eg.png#originWidth=160&originHeight=160"
+ },
+ "us": {
+  "pays": "États-Unis",
+  "drapeau": "wix:image://v1/3126f7_0d6dcf0302c9433ea16e0c0736f4c14c~mv2.png/drapeau-us.png#originWidth=160&originHeight=160"
+ },
+ "gm": {
+  "pays": "Gambie",
+  "drapeau": "wix:image://v1/3126f7_fb28a06fa5384dd99d310b939953fb3a~mv2.png/drapeau-gm.png#originWidth=160&originHeight=160"
+ },
+ "lb": {
+  "pays": "Liban",
+  "drapeau": "wix:image://v1/3126f7_3fb2f8e731d448b687ffa176e31013a8~mv2.png/drapeau-lb.png#originWidth=160&originHeight=160"
+ },
+ "sd": {
+  "pays": "Soudan",
+  "drapeau": "wix:image://v1/3126f7_23f93ca9bf74461f8cde8edddfec62c4~mv2.png/drapeau-sd.png#originWidth=160&originHeight=160"
+ },
+ "cl": {
+  "pays": "Chili",
+  "drapeau": "wix:image://v1/3126f7_7fc22bd07e7e4a899dce9486170bcfc6~mv2.png/drapeau-cl.png#originWidth=160&originHeight=160"
+ },
+ "th": {
+  "pays": "Thaïlande",
+  "drapeau": "wix:image://v1/3126f7_8ce4f53cf7a14cf38e78c40fb9fb706a~mv2.png/drapeau-th.png#originWidth=160&originHeight=160"
+ },
+ "jo": {
+  "pays": "Jordanie",
+  "drapeau": "wix:image://v1/3126f7_6c3c3b6aa3e741258879d66d6be18a9c~mv2.png/drapeau-jo.png#originWidth=160&originHeight=160"
+ },
+ "it": {
+  "pays": "Italie",
+  "drapeau": "wix:image://v1/3126f7_8c3d7c7d8b7344f29c6cdc59cc30f638~mv2.png/drapeau-it.png#originWidth=160&originHeight=160"
+ },
+ "tr": {
+  "pays": "Turquie",
+  "drapeau": "wix:image://v1/3126f7_8f82476e4cd14e0c8bcd0e9a993e3ee3~mv2.png/drapeau-tr.png#originWidth=160&originHeight=160"
+ },
+ "co": {
+  "pays": "Colombie",
+  "drapeau": "wix:image://v1/3126f7_a1e670bc065a41de8b1ee7ded1aad401~mv2.png/drapeau-co.png#originWidth=160&originHeight=160"
+ },
+ "ve": {
+  "pays": "Venezuela",
+  "drapeau": "wix:image://v1/3126f7_109c7ccf2cbc49b68b4a20c49e9ecf85~mv2.png/drapeau-ve.png#originWidth=160&originHeight=160"
+ },
+ "de": {
+  "pays": "Allemagne",
+  "drapeau": "wix:image://v1/3126f7_179c2ca7642f4b759685445773599943~mv2.png/drapeau-de.png#originWidth=160&originHeight=160"
+ },
+ "es": {
+  "pays": "Espagne",
+  "drapeau": "wix:image://v1/3126f7_034b6b9685cc4ee2abfa1446a1c62a95~mv2.png/drapeau-es.png#originWidth=160&originHeight=160"
+ },
+ "af": {
+  "pays": "Afghanistan",
+  "drapeau": "wix:image://v1/3126f7_a4752b9c4ebc426291913e2db47ed316~mv2.png/drapeau-af.png#originWidth=160&originHeight=160"
+ },
+ "kr": {
+  "pays": "Corée du Sud",
+  "drapeau": "wix:image://v1/3126f7_1fbe40d39cfb42abb533588fe7393747~mv2.png/drapeau-kr.png#originWidth=160&originHeight=160"
+ },
+ "sy": {
+  "pays": "Syrie",
+  "drapeau": "wix:image://v1/3126f7_1707a73b441d44a893b5f0f7aa0050a5~mv2.png/drapeau-sy.png#originWidth=160&originHeight=160"
+ },
+ "xk": {
+  "pays": "Kosovo",
+  "drapeau": "wix:image://v1/3126f7_025c573ced4f4897a5dccbaf497fcffa~mv2.png/drapeau-xk.png#originWidth=160&originHeight=160"
+ },
+ "bs": {
+  "pays": "Bahamas",
+  "drapeau": "wix:image://v1/3126f7_fa3234c4aeff4cceb9844718fd0feda2~mv2.png/drapeau-bs.png#originWidth=160&originHeight=160"
+ },
+ "mx": {
+  "pays": "Mexique",
+  "drapeau": "wix:image://v1/3126f7_7953f463b2cd4c648cd3d641e38c0e43~mv2.png/drapeau-mx.png#originWidth=160&originHeight=160"
+ },
+ "pe": {
+  "pays": "Pérou",
+  "drapeau": "wix:image://v1/3126f7_36c3c4746b4e468d94d58c64fece7405~mv2.png/drapeau-pe.png#originWidth=160&originHeight=160"
+ },
+ "dk": {
+  "pays": "Danemark",
+  "drapeau": "wix:image://v1/3126f7_cc10802e926b4a4182e1e4f17982ce69~mv2.png/drapeau-dk.png#originWidth=160&originHeight=160"
+ },
+ "pa": {
+  "pays": "Panama",
+  "drapeau": "wix:image://v1/3126f7_b8c7baa13b0f4a998fdc1343653fdd82~mv2.png/drapeau-pa.png#originWidth=160&originHeight=160"
+ },
+ "br": {
+  "pays": "Brésil",
+  "drapeau": "wix:image://v1/3126f7_c6aeb520bf184db59b2410ee1ff0b03e~mv2.png/drapeau-br.png#originWidth=160&originHeight=160"
+ },
+ "bt": {
+  "pays": "Bhoutan",
+  "drapeau": "wix:image://v1/3126f7_d8e2ba3df3214e27ad3f68bce1d4b6dc~mv2.png/drapeau-bt.png#originWidth=160&originHeight=160"
+ },
+ "id": {
+  "pays": "Indonésie",
+  "drapeau": "wix:image://v1/3126f7_712d13e54fd24bbbbf5e0e0e4e24f375~mv2.png/drapeau-id.png#originWidth=160&originHeight=160"
+ },
+ "al": {
+  "pays": "Albanie",
+  "drapeau": "wix:image://v1/3126f7_23c7483c7fb6419a9994112c4ed0a21e~mv2.png/drapeau-al.png#originWidth=160&originHeight=160"
+ },
+ "sv": {
+  "pays": "Salvador",
+  "drapeau": "wix:image://v1/3126f7_ce09c647a773443880bb6a15118f661a~mv2.png/drapeau-sv.png#originWidth=160&originHeight=160"
+ },
+ "ge": {
+  "pays": "Géorgie",
+  "drapeau": "wix:image://v1/3126f7_aee6108ce49d4283b8a420b1f4c34c9d~mv2.png/drapeau-ge.png#originWidth=160&originHeight=160"
  }
 }
