@@ -182,7 +182,7 @@ LOGO_RC = ("wix:image://v1/3126f7_ed7371efb82646b8ac085a4fa1e9f650~mv2.jpg/"
            "emploi-logo-recruteur-confidentiel.jpg#originWidth=600&originHeight=600")
 RE_CONFIDENTIEL = re.compile(r"^(?:|recruteur confidentiel|confidentiel|anonyme|un cabinet(?: de [a-z ]+)?|"
                              r"une entreprise(?: [a-z ]+)?|une (?:soci[eé]t[eé]|structure|ong|organisation)(?: [a-z ]+)?|"
-                             r"cabinet de recrutement|client confidentiel)$", re.I)
+                             r"cabinet de recrutement|client confidentiel|entreprise|l[\'’]entreprise)$", re.I)
 
 
 def confidentiel(employeur):
