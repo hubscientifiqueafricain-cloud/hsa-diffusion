@@ -30,6 +30,11 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    puis suivre `linkedin_extraire.js` (défilement, puis extraction). Garder les fichiers de résultat.
    Si l'ordinateur n'est pas connecté, publier EduCarrière seul et le dire dans le compte rendu.
    `python3 linkedin.py <résultats...> --sortie /tmp/li.json`
+3 bis. **Novojob et AfriCarrières** (ajoutés le 21/12/2026, robots.txt autorisent la collecte) :
+   `python3 novojob.py registre.json /tmp/nj.json 30 0.4` et `python3 africarrieres.py registre.json /tmp/ac.json 15 0.4`.
+   Leurs dates limites sont souvent estimées (30 jours après publication) : la fiche dit alors « Postulez rapidement ».
+   Sur AfriCarrières, un « recruteur » qui est un secteur (« Commerce/Ventes »…) devient recruteur confidentiel.
+   Emploi.ci et GoAfrica renvoient 403 (protection anti-robot) : ne pas les contourner.
 4. **Logos des employeurs** — RÈGLE ABSOLUE : l'image de chaque offre est toujours le vrai logo de
    l'organisation. Seule exception : recruteur confidentiel ou nom inconnu → image « RC »
    (`emploi-logo-recruteur-confidentiel.jpg`, déjà dans `fiches.py`). Jamais de visuel de secteur,
@@ -50,7 +55,7 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    - `fiches.py` met de côté toute offre dont l'organisation n'a pas encore de vrai logo et en donne la
      liste dans `lot.rapport.json` (`logos_a_trouver`). Chercher ces logos, puis relancer `fiches.py`.
 5. **Fiches** :
-   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/li.json`
+   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/nj.json /tmp/ac.json /tmp/li.json`
    Le type d'opportunité (Stage, CDI, CDD, Consultance…, sinon « Emploi ») va dans le champ `prix`
    (affiché en haut de la carte et dans la fiche), le nom de l'entreprise dans `nomEtPrnoms` (rubrique Responsable).
    Contrôler `lot.rapport.json` et relire une dizaine de titres : pas de titre tronqué ou absurde,
