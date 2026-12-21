@@ -225,6 +225,8 @@ def fiche(o, visuels, logos=None):
         o["employeur"] = employeur_dans_texte(o.get("texte", ""))
     # Règle HSA : le nom de l'organisation est toujours écrit entièrement en majuscules.
     o["employeur"] = re.sub(r"\s+", " ", o["employeur"]).strip().upper()
+    if confidentiel(o["employeur"]):
+        o["employeur"] = ""  # « ENTREPRISE », « Confidentiel »… : recruteur confidentiel
     if o["employeur"]:
         o["titre"] = re.sub(re.escape(o["employeur"]), o["employeur"], o["titre"], flags=re.I)
     emp = o["employeur"] or "RECRUTEUR CONFIDENTIEL"
