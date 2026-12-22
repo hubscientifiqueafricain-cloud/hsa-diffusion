@@ -10,8 +10,10 @@ qui entache la crédibilité de HSA : recruteur identifiable, contact ou lien de
 pas de demande d'argent, pas d'adresse e-mail anonyme pour un grand groupe, pas de promesse irréaliste.
 PRIORITÉ CÔTE D'IVOIRE (utilisateur, 22/12/2026) : les offres basées en Côte d'Ivoire passent en premier ;
 les offres à l'étranger ne viennent qu'en complément.
-Limite CMS : arrêter d'ajouter des offres quand l'usage du site approche 3 400 (ne jamais retirer une offre
-encore valable sans accord de l'utilisateur).
+STOCKAGE GROUPÉ (depuis le 22/12/2026, voir NOUVEAU-MODE-PUBLICATION.md) : on publie toujours dans
+Ajouterunepublication avec cleSource ; chaque heure (h+20) le site range les offres de plus d'une heure dans
+EmploiStock et retire celles dont la date limite est passée. La limite d'usage CMS n'est plus un frein :
+au plus 1 000 offres par heure de publication. Ne jamais retirer une offre encore valable sans accord de l'utilisateur.
 
 Tous les messages à l'utilisateur sont en français. Aucun service payant.
 
@@ -25,8 +27,8 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
 ## Étapes
 
 1. **Nettoyage** : exécuter `wix_nettoyer.js` avec ExecuteWixAPI. Il supprime les offres dont la date limite
-   est passée et renvoie l'usage CMS du site. Si l'usage dépasse 3 400 sur 4 000, publier au plus
-   `4 000 - 400 - usage` offres aujourd'hui et le signaler.
+   est passée (dans la collection ; le stock est nettoyé par le site) et renvoie l'usage CMS, qui reste bas.
+   Une offre déjà rangée ne se corrige plus avec wix_maj.js : la republier (même cleSource, même titre).
    Registre absent : exécuter `wix_etat.js`, puis `python3 registre_depuis_cms.py <fichier résultat> registre.json`.
 2. **EduCarrière** (dans le conteneur, 15 à 40 min selon la lenteur du site) :
    `nohup python3 educarriere.py registre.json /tmp/ec.json 60 0.5 > /tmp/ec.out 2> /tmp/ec.log &`

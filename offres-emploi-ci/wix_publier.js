@@ -39,6 +39,11 @@ async () => {
     if (items.length < 1000) break;
     offset += 1000;
   }
+  // Depuis le 22 déc. 2026, les offres de plus d'une heure sont rangées par paquets dans EmploiStock
+  // (champ donnees = JSON des fiches, chaque fiche a sa clé dans « cle ») : les compter aussi.
+  const st = await wix.request({ method: "POST", url: "https://www.wixapis.com/data/v2/items/query", body: {
+    dataCollectionId: "EmploiStock", query: { filter: { genre: "fiches" }, paging: { limit: 1000 } } } });
+  (st.data.dataItems || []).forEach(i => { JSON.parse(i.data.donnees || "[]").forEach(f => f.cle && deja.add(f.cle)); });
   const aInserer = lot.filter(x => !deja.has(x.cle));
   const res = { lot: lot.length, deja: lot.length - aInserer.length, inserees: {}, erreurs: [] };
   for (let i = 0; i < aInserer.length; i += 100) {
