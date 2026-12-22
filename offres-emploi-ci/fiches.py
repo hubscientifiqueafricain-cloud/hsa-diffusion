@@ -122,6 +122,7 @@ PAYS_MOTS = [
     ("pe", r"p[ée]rou|lima"), ("dk", r"danemark|copenhague"), ("pa", r"panama"), ("br", r"br[ée]sil|brasilia"),
     ("bt", r"bhoutan|thimphou"), ("id", r"indon[ée]sie|jakarta"), ("al", r"albanie|tirana"),
     ("sv", r"salvador"), ("ge", r"g[ée]orgie|tbilissi"),
+    ("cn", r"chine|p[ée]kin|beijing|shanghai"), ("iq", r"irak|bagdad|erbil"), ("cf", r"centrafrique|bangui"),
 ]
 
 

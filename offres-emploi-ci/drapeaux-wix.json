@@ -174,5 +174,17 @@
  "ge": {
   "pays": "Géorgie",
   "drapeau": "wix:image://v1/3126f7_aee6108ce49d4283b8a420b1f4c34c9d~mv2.png/drapeau-ge.png#originWidth=160&originHeight=160"
+ },
+ "cn": {
+  "pays": "Chine",
+  "drapeau": "wix:image://v1/3126f7_0fc9aaf1c1964671b563fdb692ac7673~mv2.png/drapeau-cn.png#originWidth=160&originHeight=160"
+ },
+ "iq": {
+  "pays": "Irak",
+  "drapeau": "wix:image://v1/3126f7_d15371622a4e4f1e9ecfbf5cf418179e~mv2.png/drapeau-iq.png#originWidth=160&originHeight=160"
+ },
+ "cf": {
+  "pays": "Centrafrique",
+  "drapeau": "wix:image://v1/3126f7_013fa4c297404b67b4819b016c6f3d31~mv2.png/drapeau-cf.png#originWidth=160&originHeight=160"
  }
 }
