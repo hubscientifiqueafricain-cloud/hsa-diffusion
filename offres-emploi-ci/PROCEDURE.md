@@ -3,8 +3,15 @@
 Page du site : https://www.hubscientifiqueafricain.com/ajout-opportunite (page « Emploi »).
 Collection Wix : `Ajouterunepublication` (site `57eee5dd-c841-4dd0-bed9-bb4b17c73aac`).
 Sources : EduCarrière (site public) et posts LinkedIn (pas la rubrique Emplois de LinkedIn).
-Objectif : au moins 200 offres par jour si les sources en fournissent autant ; chaque offre est supprimée
-dès que sa date limite est passée.
+Objectif (utilisateur, 22/12/2026) : jusqu'à 500 offres par jour si les sources en fournissent autant ; chaque offre
+est supprimée dès que sa date limite est passée.
+QUALITÉ D'ABORD (utilisateur, 22/12/2026) : aucune offre douteuse ou fausse. Mieux vaut moins d'offres qu'une offre
+qui entache la crédibilité de HSA : recruteur identifiable, contact ou lien de candidature cohérent avec l'employeur,
+pas de demande d'argent, pas d'adresse e-mail anonyme pour un grand groupe, pas de promesse irréaliste.
+PRIORITÉ CÔTE D'IVOIRE (utilisateur, 22/12/2026) : les offres basées en Côte d'Ivoire passent en premier ;
+les offres à l'étranger ne viennent qu'en complément.
+Limite CMS : arrêter d'ajouter des offres quand l'usage du site approche 3 400 (ne jamais retirer une offre
+encore valable sans accord de l'utilisateur).
 
 Tous les messages à l'utilisateur sont en français. Aucun service payant.
 
@@ -36,6 +43,9 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    Leurs dates limites sont souvent estimées (30 jours après publication) : la fiche dit alors « Postulez rapidement ».
    Sur AfriCarrières, un « recruteur » qui est un secteur (« Commerce/Ventes »…) devient recruteur confidentiel.
    Emploi.ci et GoAfrica renvoient 403 (protection anti-robot) : ne pas les contourner.
+3 ter. **Jobivoire** (ajouté le 22/12/2026, sitemap public, vraies dates limites et logos des recruteurs) :
+   `python3 jobivoire.py registre.json /tmp/jv.json 600 0.4`. Beaucoup d'offres doublonnent EduCarrière :
+   fiches.py les écarte. Contrôler les titres (métiers manuels, serveurs, ouvriers : hors périmètre).
 4. **Logos des employeurs** — RÈGLE ABSOLUE : l'image de chaque offre est toujours le vrai logo de
    l'organisation. Seule exception : recruteur confidentiel ou nom inconnu → image « RC »
    (`emploi-logo-recruteur-confidentiel.jpg`, déjà dans `fiches.py`). Jamais de visuel de secteur,
@@ -56,7 +66,7 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    - `fiches.py` met de côté toute offre dont l'organisation n'a pas encore de vrai logo et en donne la
      liste dans `lot.rapport.json` (`logos_a_trouver`). Chercher ces logos, puis relancer `fiches.py`.
 5. **Fiches** :
-   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/nj.json /tmp/ac.json /tmp/aej.json /tmp/li.json`
+   `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/nj.json /tmp/ac.json /tmp/aej.json /tmp/li.json /tmp/jv.json`
    Le type d'opportunité (Stage, CDI, CDD, Consultance…, sinon « Emploi ») va dans le champ `prix`
    (affiché en haut de la carte et dans la fiche), le nom de l'entreprise dans `nomEtPrnoms` (rubrique Responsable).
    Contrôler `lot.rapport.json` et relire une dizaine de titres : pas de titre tronqué ou absurde,

@@ -350,7 +350,7 @@ def fiche(o, visuels, logos=None):
     return data, fam_cle
 
 
-SOURCES = {"educarriere": "EduCarrière", "novojob": "Novojob", "africarrieres": "AfriCarrières", "aej": "Agence Emploi Jeunes", "linkedin": "LinkedIn"}
+SOURCES = {"educarriere": "EduCarrière", "novojob": "Novojob", "africarrieres": "AfriCarrières", "aej": "Agence Emploi Jeunes", "linkedin": "LinkedIn", "jobivoire": "Jobivoire"}
 
 
 def main():
