@@ -71,6 +71,7 @@ Tous les messages à l'utilisateur sont en français. Aucun service payant.
    `python3 fiches.py --registre registre.json --visuels visuels-wix.json --logos logos-wix.json --sortie lot.json --max 600 /tmp/ec.json /tmp/nj.json /tmp/ac.json /tmp/aej.json /tmp/li.json /tmp/jv.json`
    Le type d'opportunité (Stage, CDI, CDD, Consultance…, sinon « Emploi ») va dans le champ `prix`
    (affiché en haut de la carte et dans la fiche), le nom de l'entreprise dans `nomEtPrnoms` (rubrique Responsable).
+   Une offre écartée à la relecture va dans `rejets.json` (clé de l'offre) : fiches.py ne la repropose plus.
    Contrôler `lot.rapport.json` et relire une dizaine de titres : pas de titre tronqué ou absurde,
    pas de métier exclu (chauffeur, gardien, ménagère, vendeuse, livreur, etc.), pas de demande d'argent.
 6. **Publication** : `python3 emballer.py lot.json lot.png` ; ExecuteWixAPI `generate-upload-url`

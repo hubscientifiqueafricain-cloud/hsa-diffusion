@@ -366,6 +366,9 @@ def main():
     logos_f = opt("--logos")
     logos = json.loads(Path(logos_f).read_text()) if logos_f and Path(logos_f).exists() else {}
     sigs = {v.get("signature") for v in reg.values() if isinstance(v, dict)}
+    # Offres écartées à la relecture (qualité, hors périmètre) : jamais reproposées.
+    rej_f = reg_f.with_name("rejets.json")
+    ecartees = set(json.loads(rej_f.read_text())) if rej_f.exists() else set()
     today = aujourdhui()
     # Une offre qui expire aujourd'hui ou demain n'est plus utile au lecteur : on la saute.
     from datetime import timedelta
@@ -381,6 +384,8 @@ def main():
     for o in offres:
         if o["cle"] in reg or o["cle"] in vues:
             rej("déjà publiée"); continue
+        if o["cle"] in ecartees:
+            rej("écartée à la relecture"); continue
         ok, r = dans_perimetre(o)
         if not ok:
             rej(r); continue
