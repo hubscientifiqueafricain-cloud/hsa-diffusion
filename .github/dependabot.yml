@@ -1,0 +1,14 @@
+# Alertes et mises à jour automatiques des dépendances (audit sécurité HSA, 30/12/2026).
+# Dependabot ouvre une pull request quand une bibliothèque Python ou une action GitHub est périmée.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
