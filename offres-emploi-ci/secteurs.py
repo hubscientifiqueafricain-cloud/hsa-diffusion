@@ -5,7 +5,7 @@ from commun import sans_accents
 # (clé, libellé affiché, couleur d'accent, motifs reconnus dans le secteur + l'intitulé)
 FAMILLES = [
     ("relation-client", "Relation client", "#E8A317", r"teleconseil|tele-conseil|teleoperat|centre d.appel|call ?center|relation client|service client|conseiller client"),
-    ("informatique", "Informatique et numérique", "#2F80ED", r"informati|developp?eur|devops|\bdata\b|digital|numerique|reseau|telecom|cyber|\bsoc\b|logiciel|\bit\b|\bweb\b|systeme d.information|cloud|\bia\b|ftth|fibre optique|technolog|securite (?:informatique|l\d)|analyste securite|service desk|flutter|mobile developer"),
+    ("informatique", "Informatique et numérique", "#2F80ED", r"informati|(?<!business )(?<!agent )developp?eur(?! (?:commercial|de produits|d.affaires))|devops|\bdata\b|digital|numerique|reseau|telecom|cyber|\bsoc\b|logiciel|\bit\b|\bweb\b|systeme d.information|cloud|\bia\b|ftth|fibre optique|technolog|securite (?:informatique|l\d)|analyste securite|service desk|flutter|mobile developer"),
     ("finance", "Finance, comptabilité et audit", "#27AE60", r"compta|financ|audit|banque|bancaire|banking|tresor|fiscal|controle de gestion|controleur|credit|assurance|microfinance|caisse d.epargne|recouvrement|\bdaf\b|risque|clientele des particuliers"),
     ("sante", "Santé et pharmacie", "#EB5757", r"sante|medec|medical|pharma|epidemio|infirmi|sage-femme|clinique|hopital|biolog|laborantin|nutrition"),
     ("commerce", "Commerce et vente", "#D35400", r"commerci|vente|\bsales\b|vendeu|business develop|clientele|key account|chef de produit|achat|distribution|negoce|immobili|attache|delegue"),
